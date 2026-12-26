@@ -24,6 +24,7 @@ input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);bo
 .flag{color:var(--warn);font-weight:500;font-size:15.5px;margin-top:4px}.nat{color:var(--ok);font-size:14.5px}.acts{display:flex;gap:4px 14px;flex-wrap:wrap}.acts button{font-size:15.5px}.on{font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips label{position:relative;border:1px solid var(--line);border-radius:6px;padding:9px 12px;min-height:44px;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;cursor:pointer;margin:0}.chips label:has(:checked){background:var(--a);color:var(--on);border-color:var(--a)}.chips label:has(:focus-visible){outline:3px solid var(--gold)}
 .g2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:10px}.g2 label,.lab{font-weight:700;display:block}.g2 select{margin-top:4px;font-weight:400}.next{margin:22px 0 70px;width:100%}
+.tit{font:400 24px/1.2 "Young Serif",Georgia,serif;color:var(--a);padding:30px 0 0;margin:0}
 .part{border-top:1px solid var(--line)}.part>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none}.part>summary::-webkit-details-marker{display:none}.part>summary b{font:400 21px/1.2 "Young Serif",Georgia,serif;color:var(--a)}.part>summary span{white-space:nowrap}.part[open]>summary{position:static}
 .take{background:var(--field);border-radius:6px;padding:10px 12px;margin-top:10px;font-size:16px}
 dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:720px;height:92dvh;max-height:92dvh;margin:auto auto 0;border-radius:12px 12px 0 0;overflow:hidden}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b0820b3}dialog.small{height:fit-content;overflow-y:auto}
@@ -3368,6 +3369,674 @@ geants-collines 4/1/4/-/1,8/3/7/2,5 c2=3 c3=4
 `;
 
 </script><script>
+/* Tous les arbres sauf le pouvoir (Romain, 26/12, 15 h 02 : « Fais tout le reste de l'outil »).
+   « ! » onglet|préfixe|domaine du moteur|fiche ; « % » partie ; « @ » question|texte|maximum|domaine|aide|condition d'ouverture ; « > » liste déjà existante posée là.
+   Réponse : Nom : phrase {conditions}, séparées par « ; ». Condition d'ouverture : « a1:2,3 » l'une de ces réponses, « a1:!1 » aucune de celles-là, « & » et, « / » ou.
+   Ne pas changer l'ordre des réponses : les conversions les lisent par numéro. Ajouter à la fin. */
+const ARBRES = `
+!Esprit|es|Valeurs et vivre ensemble|culture
+%Le caractère
+>ethos1
+>ethos2
+>admire
+>meprise
+%Les valeurs
+>groupe
+>risque
+>regles
+@a1|Qu'est-ce qui retient de mal agir ?|2
+Le regard des autres : On perdrait la face {+tribu,bande} ; La honte des siens : Toute la famille serait salie {+tribu,past,chef} ; Sa propre conscience : On ne pourrait plus se regarder ; Le sacré : Quelque chose le saurait ; La loi : On serait puni {+etat,cite =ecriture} ; La vengeance : On le paierait {+past,O} ; L'affection : On ne veut pas faire de peine {+bande,fam}
+@a2|Comment parle-t-on ?|1
+Franchement : On dit ce qu'on pense {+O,bande} ; Avec détour : On laisse deviner {+etat,E} ; Peu : Les mots se pèsent {+chasse,N} ; Beaucoup : Bien parler est un art {+cite,marc} ; En se moquant : Le rire dit tout {+B}
+@a3|Vers quel temps regarde-t-on ?|1
+Le jour même : Demain se débrouillera {+chasse,B} ; La saison qui vient : On prépare toujours la suivante {+semi,cult} ; Les générations à venir : On plante pour ses petits-enfants {+N,E} ; Le passé : Tout a déjà été mieux fait {+tribu,G} ; Le progrès : Demain sera meilleur {+urb ~8}
+%Les spécificités
+
+!Société|so|Organisation|culture
+%Les rangs
+@a1|Y a-t-il des rangs ?|1
+Tous égaux, et on y veille : Celui qui s'élève est ramené au sol {+bande,B,chasse !etat(un État sans aucun rang)} ; Égaux, mais certains sont plus écoutés : Du prestige, pas de pouvoir {+tribu,bande,semi} ; Des rangs qui se gagnent et se perdent : La place dépend de ce qu'on fait {+tribu,chef,O ~1} ; Des rangs de naissance : On naît grand ou petit {+chef,etat ~3 !bande(rare dans les petites bandes)} ; Des groupes fermés : On y naît, travaille et se marie {+etat ~5 !bande/fam(trop peu de monde)} ; Des ordres : Chacun a ses droits et ses devoirs {+etat ~5 !bande/fam(trop peu de monde)}
+@a2|Qu'est-ce qui donne le rang ?|99|||a1:!1
+L'âge {+tribu,N,G,E} ; La naissance {+chef,etat} ; La richesse {+cite,marc =surplus} ; Les exploits {+O,tribu,past} ; Le savoir {+E,cite} ; Les armes {+past,chef,O} ; Le lien au sacré {+chef,etat} ; Le service du pouvoir {+etat =etat} ; La générosité {+tribu,trop} ; Le métier {+cite,urb ~4} ; La pureté {+etat ~5} ; L'ancienneté sur la terre {+cult,tribu ~4}
+@a3|Peut-on changer de rang ?|99|||a1:3,4,5,6
+Non ; Par le mariage ; Par la guerre ; Par la fortune {=surplus} ; Par le savoir {+etat ~5} ; Par le service du sacré ; Par faveur ou adoption ; On peut seulement tomber
+@a4|Que fait-on de celui qui se croit au-dessus ?|99|||a1:1,2
+On se moque de lui {+bande,B} ; On l'oblige à partager ; On l'évite ; On le charge de dépenses, jusqu'à ce qu'il n'ait plus rien {+tribu} ; On le frappe ou on le tue, en dernier recours ; Rien
+@a5|À quoi se voit le rang ?|99|||a1:!1
+Au vêtement ; Aux parures ; À la maison {+cite,etat ~4} ; À la façon de parler ; À la place qu'on occupe à table ou en assemblée ; Au nom ou au titre {+etat} ; À la suite qui l'accompagne {+chef,etat} ; À la tombe ; À rien
+@a6|Quel est l'écart entre riches et pauvres ?|1|Partage et échanges
+Presque aucun {+bande,chasse} ; Faible {+tribu,semi,cult} ; Net {+chef,past =surplus} ; Immense {+etat,cite =surplus ~5}
+%Libres et non-libres
+@b1|Y a-t-il des gens non libres ?|1
+Non {+bande,chasse,B} ; Quelques-uns {+tribu,chef ~3} ; Beaucoup {+etat,cite =surplus ~5 !bande/fam/chasse(trop de bouches à nourrir)}
+@b2|Pourquoi ne sont-ils pas libres ?|99|||b1:2,3
+Pris à la guerre ; Pour dette ; Nés ainsi ; Punis ; Achetés au loin {+marc,etat ~4} ; Vendus par leur famille ; Attachés à une terre {+cult =agri ~5} ; Par choix, contre la nourriture ou la protection
+@b3|Que font-ils ?|99|||b1:2,3
+La maison ; Les champs et les troupeaux ; Les mines et les ateliers {~5} ; La guerre {~6} ; L'administration {=ecriture,etat} ; Servir le sacré ; Montrer la richesse du maître
+@b4|Peuvent-ils devenir libres ?|99|||b1:2,3
+Non ; En se rachetant ; Si le maître le veut ; Au bout d'un temps fixé ; En étant adoptés ; Leurs enfants naissent libres ; En fuyant assez longtemps
+%Les femmes et les hommes
+@c1|Comment les tâches sont-elles partagées ?|1|Rôles selon le sexe et l'âge
+Selon le goût et le talent {+B,E} ; Différentes, de même poids {+bande,chasse} ; Différentes, et l'une compte plus {+past,etat} ; Chaque métier a un sexe {+cult,urb ~4}
+@c2|Qui a la parole en public ?|1|Rôles selon le sexe et l'âge
+Tous {+bande,B,E} ; Surtout les hommes {+past,etat} ; Surtout les femmes {+G} ; Chacun dans son domaine {+tribu}
+@c3|Vivent-ils ensemble ?|1|Rôles selon le sexe et l'âge
+Oui, partout ; Séparés à certains moments : Repas, rites, naissances ; Séparés presque toujours : Deux mondes sous un même nom {+etat,tribu}
+@c4|N'y a-t-il que deux places ?|99|Rôles selon le sexe et l'âge
+Oui, deux seulement ; Une troisième place est reconnue ; On peut prendre la place de l'autre ; La place se choisit à l'âge adulte ; La place change avec l'âge
+@c5|À qui sont les biens ?|1|Rôles selon le sexe et l'âge
+À chacun les siens ; Surtout aux femmes {+G} ; Surtout aux hommes {+past} ; Au couple ; À toute la famille {+N}
+%Les âges
+@d1|Que font les anciens ?|99
+Ils gouvernent {+N,tribu} ; Ils conseillent ; Ils gardent la mémoire {+E,bande} ; Ils gardent les enfants {+B,G} ; Ils guident les déplacements {+G,chasse,past} ; Ils tiennent les terres et les biens {+cult,N =agri} ; Ils servent les morts et le sacré ; Rien de particulier
+@d2|Comment sont-ils traités ?|1
+Avec respect {+N,E,G} ; Avec crainte ; Comme tout le monde {+B,O} ; À part, visités et nourris ; À la charge de leur famille ; Par la charité {+urb,cite ~5} ; Laissés en arrière quand il le faut {+froid,chasse}
+@d3|Y a-t-il des groupes d'âge ?|1
+Non ; Des étapes marquées, sans groupe ; Des générations qui avancent ensemble {+past,savane}
+@d4|Où vivent les jeunes avant de s'unir ?|1
+Chez leurs parents ; Dans une maison des jeunes {+tribu =village} ; Avec les guerriers {+past,O} ; Placés dans une autre famille {+chef} ; À l'école {+etat =ecriture} ; Là où il y a du travail {+urb,cite ~5}
+%Les métiers et les groupes
+@e1|Y a-t-il des spécialistes ?|1
+Chacun sait tout faire {+bande,fam,chasse !urb/cite/etat/marc(aucun métier dans une société si grande)} ; Quelques-uns, à côté du reste {+tribu,semi,peche} ; De vrais métiers {+chef,cite =surplus ~4 !bande/fam(des métiers à plein temps dans un si petit groupe)} ; Des quartiers et des villages entiers {+urb,etat =ville}
+@e2|Comment passe un métier ?|1|||e1:2,3,4
+En famille {+N} ; De maître à élève ; Par un corps de métier {+urb,cite =ville ~7} ; Par une école {+etat =ecriture ~7} ; Librement {+B}
+@e3|Quels métiers sont tenus à part ?|99|||e1:2,3,4
+Aucun ; Le forgeron {=metal} ; Le boucher et le tanneur {~4} ; Celui qui touche les morts ; Le bourreau {+etat ~5} ; Le marchand {~4} ; Le musicien et l'acteur ; Le guérisseur ; Le pêcheur ou le chasseur {~4} ; Les métiers des étrangers {~5}
+@e4|Quels groupes comptent, en dehors de la famille ?|99
+Aucun {+fam,bande} ; Les classes d'âge {+past} ; Des sociétés secrètes {+trop,tribu} ; Des confréries de guerriers {+O,past} ; Des sociétés de femmes {+G} ; Des corps de métier {+urb =ville ~7} ; Des confréries de culte {~5} ; Le quartier ou le voisinage {+cite,urb =village} ; Deux moitiés du peuple {+tribu} ; Les fidèles d'un puissant {+chef,etat ~4}
+@e5|Qui aide les faibles, les malades et les orphelins ?|99
+Leur famille ; Tout le groupe {+bande,tribu,B} ; Le temple {~4} ; Le pouvoir {+etat =etat} ; Les riches, par devoir {=surplus} ; Leur corps de métier {~7} ; Personne
+%Les spécificités
+
+!Justice|ju|Organisation|culture
+%La règle
+@a1|D'où vient la règle ?|99
+De la coutume {+bande,tribu} ; De la parole des anciens {+N,tribu} ; Des décisions du chef {+chef} ; Du sacré ; D'une loi écrite {+etat,cite =ecriture} ; D'un accord entre les gens {+B,cite} ; Des jugements passés {+etat =ecriture ~7}
+@a2|La règle est-elle la même pour tous ?|99
+Oui, pour tous ; Elle change selon le rang {+etat,chef} ; Elle change selon le peuple ou l'espèce {+etat ~5} ; Elle change entre femmes et hommes ; Elle change selon la croyance {+etat ~7} ; Elle change selon le lieu ; Elle ne protège pas l'étranger
+@a3|Quelles fautes sont les plus graves ?|99
+Tuer ; Voler {+past,cult} ; Mentir ou trahir un serment ; Refuser de partager {+bande,B} ; Trahir les siens ; S'unir à qui il ne faut pas ; Briser un interdit sacré ; Nuire en secret : On parle de mauvais sorts ; Fuir au combat {+O,past} ; Manquer à un hôte {+past,aride} ; Ne pas payer sa dette {=surplus} ; Se révolter {+etat} ; Gâcher l'eau, le gibier ou le feu {+aride,froid}
+%Régler un conflit
+@b1|Que fait-on d'abord ?|1
+On parle jusqu'à l'apaisement {+bande,tribu,E} ; L'un des deux s'en va {+chasse,bande} ; On demande à un médiateur {+tribu,past} ; On se moque et on tourne le dos au fautif {+B,bande} ; On paie le tort {+past,tribu} ; On se bat, selon des règles {+O} ; On se venge {+past,chef} ; On laisse le sacré désigner le coupable {+tribu,chef} ; On va devant quelqu'un qui juge {+chef,etat,cite,N}
+@b2|Et si cela ne suffit pas ?|1|||b1:+
+On parle jusqu'à l'apaisement ; L'un des deux s'en va ; On demande à un médiateur ; On tourne le dos au fautif ; On paie le tort ; On se bat, selon des règles ; On se venge ; On laisse le sacré désigner le coupable ; On va devant quelqu'un qui juge
+@b3|Jusqu'où va la vengeance ?|1|||b1:7/b2:7
+Un coup pour un coup, puis c'est fini ; Sur le coupable seulement ; Sur n'importe lequel des siens ; Sans fin, de père en fils
+@b4|Qu'est-ce qui l'arrête ?|99|||b1:7/b2:7
+Un prix payé ; Un médiateur ; Un mariage ; L'ordre d'un chef ; Un rite de paix ; L'épuisement ; L'oubli, à force de temps
+@b5|Quel est ce combat ?|1|||b1:6/b2:6
+Un duel armé ; Une lutte à mains nues ; Des coups donnés chacun son tour ; Un duel de mots ou de chants ; Deux champions, à la place des autres ; Une mêlée où tout le monde se soulage
+%Juger
+@c1|Qui juge ?|99|||b1:9/b2:9
+Les anciens {+N,tribu} ; Le chef ou le souverain {+chef,etat} ; L'assemblée {+cite,B} ; Les prêtres {+chef,etat} ; Des juges de métier {+etat =ecriture,etat} ; Les gens du même métier {+urb =ville ~7} ; Un voisin respecté {+tribu} ; Des gens tirés au sort {+cite =ville ~6} ; Des juges que nul ne connaît {+cite,etat ~7}
+@c2|Comment prouve-t-on ?|99|||b1:8,9/b2:8,9
+Par des témoins ; Par un serment ; Par des proches qui se portent garants ; Par l'aveu ; Par l'aveu forcé {+etat ~5} ; Par une épreuve du sacré ; Par des écrits et des sceaux {=ecriture} ; En examinant les lieux et les traces {+chasse} ; Par la réputation
+@c3|Le jugement est-il public ?|1|||b1:9/b2:9
+Oui, tout le monde écoute ; Seulement les intéressés ; Non, il est secret {+etat ~5}
+@c4|Peut-on contester ?|1|||b1:9/b2:9
+Non ; Devant un juge plus haut {+etat =etat} ; Devant le souverain {+etat} ; Devant l'assemblée ; Devant le sacré
+@c5|L'intention compte-t-elle ?|1
+Oui : Un accident n'est pas un crime ; Un peu : Le prix est plus bas ; Non : Seul le tort compte
+%Punir et pardonner
+@d1|Quelles peines ?|99
+Réparer ou rendre ; Une amende {+chef,etat =surplus} ; La honte publique ; Le silence et la mise à l'écart {+bande,B} ; Le bannissement {+tribu,cite} ; La mise hors la loi : N'importe qui peut le tuer {+tribu} ; Les coups ; La mutilation {+etat ~5} ; L'enfermement {+etat,cite ~5} ; La servitude {~3} ; La perte de son rang {+chef,etat} ; La mort
+@d2|Qui paie la faute ?|1
+Le coupable seul ; Sa famille {+tribu,past} ; Tout son groupe
+@d3|Qui fait appliquer la peine ?|99
+La victime et ses proches {+tribu,past} ; Tout le monde {+bande,B} ; Les gardes du chef {+chef,etat ~4} ; Une police {+cite,etat =ville} ; Un bourreau {+etat ~5} ; La peur du sacré
+@d4|Comment est-on pardonné ?|99
+Par la victime ; Par un rite ; Par le souverain {+etat,chef} ; En se réfugiant dans un lieu d'asile {~3} ; Avec le temps ; Jamais
+%Les spécificités
+
+!Famille|fa|Parenté et mariage|culture
+%La parenté
+@a1|De qui est-on l'enfant ?|1
+De la lignée de sa mère {+G,cult} ; De la lignée de son père {+N,past} ; Des deux côtés {+E,B,chasse} ; Les filles de leur mère, les fils de leur père ; Chaque côté transmet une chose différente ; Du lieu où l'on est né ; Du groupe entier {+B,bande} ; D'une maison, même sans lien de sang {+chef,etat =village} ; De celui qu'on choisit en devenant adulte {+B} ; D'un parent désigné à la naissance
+@a2|Que transmet la lignée ?|99
+Le nom ; Les biens {=surplus} ; La terre {=agri} ; Le rang {+chef,etat} ; Le métier {~4} ; Les ancêtres à honorer ; Des interdits ; Le devoir de vengeance {+past,tribu}
+@a3|Jusqu'où compte-t-on ses parents ?|1
+Le foyer {+urb,fam} ; Les cousins proches {+bande} ; Tout le clan {+tribu,N} ; Un ancêtre commun très lointain {+past,chef}
+@a4|Devient-on parent sans le sang ?|99
+Non ; Par l'adoption ; En jurant fraternité ; Par le parrainage ; Par le lait partagé ; Par le nom partagé ; En vivant ensemble assez longtemps
+%Le mariage
+@b1|Combien d'époux ?|1
+Un seul à la fois ; Plusieurs épouses {+past,chef} ; Plusieurs époux {+mont} ; L'un et l'autre sont possibles ; Un époux principal, des unions secondaires {+etat,chef ~4} ; Il n'y a pas de mariage
+@b2|Pour combien de temps ?|1|||b1:!6
+Pour la vie {+N,E} ; Tant que cela va {+bande,chasse,B} ; Quelques saisons ; Au-delà de la mort ; À l'essai d'abord ; Plusieurs unions prévues, selon l'âge
+@b3|Qui choisit ?|1|||b1:!6
+Les époux ; Les époux, avec l'accord des familles ; Les familles, avec l'accord des époux ; Les familles seules {+chef,etat} ; Les anciens ou le chef ; Une épreuve ou un travail à accomplir {+O,tribu}
+@b4|Avec qui ?|99|||b1:!6
+Peu importe ; Hors de son clan {+tribu} ; Dans son groupe ; Un cousin ou une cousine ; Quelqu'un de son rang {+etat,chef} ; Quelqu'un de très loin ; Jamais quelqu'un du même nom ; Quelqu'un de la même croyance {~5} ; Une autre espèce est possible
+@b5|À quel âge ?|1|||b1:!6
+Promis dès l'enfance ; Dès que le corps le permet ; Jeune adulte ; Tard, une fois établi {+urb,cult ~7} ; L'un jeune, l'autre bien plus âgé
+@b6|Que s'échangent les familles ?|99|||b1:!6
+Rien {+bande} ; On paie la famille de l'épouse {+past,cult ~3} ; L'épouse apporte des biens {+etat,cite =surplus ~5} ; Le fiancé travaille chez ses beaux-parents {+tribu} ; Une sœur contre une sœur ; Des cadeaux des deux côtés ; Un contrat écrit {=ecriture}
+@b7|Peut-on se séparer ?|1|||b1:!6
+Librement {+bande,chasse} ; Avec une bonne raison ; En rendant les biens ; Un seul des deux le peut ; Non
+@b8|Que devient le conjoint d'un mort ?|99|||b1:!6
+Il se remarie comme il veut ; Il épouse un frère ou une sœur du mort {+past,tribu} ; Il attend longtemps ; Il reste seul ; Il retourne chez les siens ; Il se remarie vite
+@b9|Tout le monde s'unit-il ?|99|||b1:!6
+Oui ; Non, par choix ; Les cadets restent seuls {=agri ~4} ; Ceux qui servent le sacré restent seuls ; Les pauvres ne le peuvent pas {=surplus}
+%Le foyer
+@c1|Où vit le couple ?|1
+Chez la famille de l'épouse {+G,cult} ; Chez la famille de l'époux {+N,past} ; Chez l'oncle maternel de l'époux ; Dans un foyer neuf {+urb} ; Là où il veut {+B,chasse} ; Tantôt chez l'un, tantôt chez l'autre ; Chacun chez soi ; Chez les beaux-parents d'abord, ailleurs ensuite
+@c2|Qui vit sous le même toit ?|1
+Le couple et ses enfants ; Trois générations {+N,cult} ; Des frères ou des sœurs et leurs familles ; Plusieurs familles {+tribu,peche} ; Une mère et ses enfants {+G} ; Les hommes d'un côté, les femmes et les enfants de l'autre {+tribu} ; La famille et ceux qui travaillent pour elle {+etat,urb ~5}
+@c3|Qui dirige le foyer ?|1
+Le père {+N,past} ; La mère {+G} ; Les deux {+E,B} ; Le plus âgé ; La femme la plus âgée {+G} ; L'oncle maternel ; Personne en particulier {+B}
+%Les enfants
+@d1|Qui les élève ?|99|Enfants
+La mère ; Le père {+B,E,N} ; Tout le groupe {+B,bande} ; Les grands-parents {+G} ; Les frères et sœurs aînés ; L'oncle maternel ; Une autre famille ; Une nourrice {+etat ~5} ; Un maître {~4} ; L'école {+cite,etat =ecriture} ; Le pouvoir, dans un camp {+etat ~6} ; Le temple {~5}
+@d2|Comment ?|1|Enfants
+En liberté, sans gronder {+bande,chasse} ; Par l'exemple ; Par des récits et des conseils {+E} ; Par la discipline {+N,etat} ; Par les coups {+etat,O}
+@d3|Combien en veut-on ?|1|Enfants
+Le plus possible {+cult,past} ; Bien espacés {+chasse,bande} ; Peu {+urb,E} ; Selon la nourriture {+B}
+@d4|Et l'enfant qu'on n'attendait pas ?|99|Enfants
+Il est accueilli ; Il est confié à d'autres ; Il est laissé au temple {~5} ; Il est abandonné, quand on ne peut pas le nourrir ; On évite d'en avoir trop ; On préfère les garçons ; On préfère les filles
+@d5|Quand commence-t-il à travailler ?|1|Enfants
+En jouant, dès qu'il marche ; Vers la moitié de l'enfance ; Quand son corps change ; Une fois adulte {+etat ~5}
+%L'héritage
+@e1|À qui vont les biens ?|1
+À tous les enfants ; Aux fils {+past} ; Aux filles {+G} ; À l'aîné {+N =agri} ; Au plus jeune, qui est resté ; Aux enfants de la sœur ; Les biens des femmes aux filles, ceux des hommes aux fils ; Au groupe {+bande,B} ; Au mort : on les détruit ou on les enterre {+bande} ; À qui le mort l'a voulu {=ecriture ~5}
+@e2|Et sans enfant ?|1
+On adopte ; Aux parents les plus proches ; Au conjoint ; Au groupe ; Au chef {+chef,etat} ; Au temple {~5}
+@e3|Que garde le conjoint survivant ?|1
+Tout ; Une part ; L'usage, jusqu'à sa mort ; Ce qu'il avait apporté ; Rien
+%Les spécificités
+
+!Échanges|ec|Partage et échanges|culture
+%Posséder et partager
+@a1|À qui est la terre ?|1
+À personne {+chasse,bande} ; Au groupe qui s'en sert {+tribu,semi,peche} ; Au clan ou à la famille {+cult,N} ; À chacun, et elle se vend {+cite,urb =ecriture ~5} ; Au souverain {+etat =etat} ; Au temple {+cite ~5} ; À des seigneurs {+etat =agri ~7} ; Au village, qui la redistribue {+cult =agri} ; Aux ancêtres ou aux esprits
+@a2|À qui sont les objets ?|1
+Presque tout circule {+bande,B} ; À chacun ses outils, le reste se prête {+tribu} ; À chacun ce qu'il a {+cite,urb}
+@a3|Avec qui partage-t-on la nourriture ?|1
+Avec tous, c'est obligatoire {+bande,chasse,B} ; Avec ses parents {+tribu} ; Avec les voisins, en cas de besoin {+cult} ; Avec son foyer seulement {+urb} ; Le chef la reçoit et la rend {+chef}
+@a4|Où sont les réserves ?|1
+Il n'y en a pas {+chasse,bande} ; Dans chaque foyer {+cult =village} ; En commun {+tribu,B =village} ; Chez le chef, au temple ou au palais {+chef,etat =surplus}
+%Travailler
+@b1|Pour qui travaille-t-on ?|99
+Pour les siens ; Pour ses voisins, qui rendront {+cult,tribu} ; Pour son chef, quelques jours {+chef,etat ~4} ; Pour un maître {~4} ; Pour un salaire {+urb,cite =surplus ~5} ; Pour rembourser {=surplus} ; Pour le temple {~4} ; Pour le client {+urb,marc =ville}
+@b2|Que vaut le travail des mains ?|1
+C'est une fierté {+N,urb} ; C'est nécessaire, sans plus {+chasse} ; C'est le lot des autres {+etat ~5}
+%Échanger
+@c1|Comment les biens passent-ils de main en main ?|99||La première réponse est la principale.
+Très peu {+fam,bande !marc/urb/cite/etat(presque aucun échange dans une société si grande)} ; Par des dons qu'il faudra rendre {+bande,tribu} ; Par le chef ou le temple, qui reçoit et redistribue {+chef,etat ~3} ; Par le troc {+tribu,marc} ; Au marché {+cite,urb,marc =surplus} ; Par le tribut {+etat,chef ~4} ; Par des défis : on gagne en donnant plus {+peche,chef,cote}
+@c2|Et avec les gens lointains ?|99|||c1:!1
+Rien ; De proche en proche ; Par un partenaire attitré, dans chaque groupe {+tribu} ; Par des expéditions ; Par des caravanes {+past,aride,marc =animal ~4} ; Par bateau {+cote,ile,marc =navigation} ; Des marchands étrangers viennent ; Par des comptoirs au loin {+marc,cite ~5}
+@c3|Quand se tient le marché ?|1|||c1:4,5
+Une fois l'an, avec une trêve {+tribu,past} ; À jours fixes {+cult =village} ; Tous les jours {+urb,cite =ville} ; Quand quelqu'un passe
+@c4|Qui échange ?|99|||c1:!1
+Tout le monde ; Surtout les femmes ; Surtout les hommes ; Des marchands de métier {+marc,cite =surplus} ; Le chef seul {+chef} ; Des étrangers installés {~5} ; Des compagnies, qui partagent les risques {+marc =ecriture,monnaie ~8}
+@c5|Comment se rencontre-t-on ?|1|||c1:!1
+Face à face ; Sans se voir : On dépose, on s'éloigne ; Dans un lieu neutre ; Dans un lieu surveillé par le pouvoir {+etat,cite ~5} ; Par un intermédiaire
+%Compter
+@d1|Avec quoi paie-t-on ?|99|||c1:!1
+On ne paie pas {+bande} ; En bêtes {+past =elevage} ; En grain {+cult =agri} ; En coquillages ou en perles {+cote,ile} ; En sel ; En étoffes ou en peaux ; En métal pesé {=metal} ; En pièces {+cite,etat =monnaie} ; En papier {=imprimerie,monnaie} ; En pierres ou en objets précieux ; En personnes {~4} ; En dettes notées {=ecriture}
+@d2|Qui fixe les prix ?|1|||c1:4,5
+La coutume ; Le marchandage ; Le pouvoir {+etat ~5} ; Ce que chacun veut bien donner ; Compter entre soi est une insulte {+bande,B}
+@d3|Et les dettes ?|1
+On n'en parle pas, mais on s'en souvient {+bande,tribu} ; On rend ce qu'on a reçu ; On rend davantage {=surplus} ; Prêter pour gagner est interdit {~5} ; Le chef les efface parfois {+etat =ecriture ~5} ; Qui ne rend pas perd sa liberté {=surplus}
+@d4|Y a-t-il des poids et mesures ?|1
+Aucun {+bande} ; Chaque lieu a les siens {+cult,tribu ~4} ; Les mêmes partout, et contrôlés {+etat =etat}
+%La richesse
+@e1|Que fait-on de sa richesse ?|1
+On la donne {+tribu,bande} ; On la cache {+cult} ; On la montre {+chef,cite} ; On l'accumule {+marc,urb =surplus} ; On la dépense en fêtes {+chef,trop} ; On l'emporte dans la tombe
+%Les spécificités
+
+!Guerre|gu|Organisation|culture
+%Faire la guerre
+@a1|Quelle place a la guerre ?|1
+On l'évite à tout prix {+E,bande} ; On se défend, sans attaquer {+N,cult} ; Des raids, de temps en temps {+tribu,bande} ; Elle revient chaque année {+past,chef,O} ; On vit pour conquérir {+etat =surplus ~5 !bande/fam(trop peu de monde)}
+@a2|Pourquoi se bat-on ?|99|||a1:!1
+Pour venger un mort {+tribu,past} ; Pour la terre ou l'eau {+cult} ; Pour les bêtes et les biens {+past} ; Pour prendre des gens ; Pour l'honneur {+O,past} ; Pour le sacré ; Parce que le chef l'ordonne {+etat,chef} ; Pour une route ou un gisement {+marc,etat ~4} ; Pour obtenir un tribut {+etat ~4} ; Pour trouver des épouses ; Parce que c'est la saison
+@a3|Qui en décide ?|1|||a1:!1
+Celui qui trouve des gens pour le suivre {+bande,tribu} ; Une assemblée {+B,cite} ; Un chef de guerre {+tribu,O} ; Le souverain {+etat,chef} ; Les femmes peuvent dire non {+G} ; Les présages ; Les anciens {+N}
+%Combattre
+@b1|Qui se bat ?|99|||a1:!1
+Tous les adultes {+bande,B} ; Les hommes ; Les femmes aussi ; Les jeunes {+past,tribu} ; Des guerriers de naissance {+chef,etat ~4} ; Des soldats de métier {+etat =surplus,etat !bande/fam/tribu(trop peu de monde)} ; Des hommes payés, venus d'ailleurs {+cite,etat =surplus ~5} ; Des non-libres {~6} ; Des alliés
+@b2|Comment ?|99|||a1:!1
+Par surprise {+chasse,trop,bande,B} ; La nuit {+B} ; En ligne, face à face {+cite,etat ~4} ; Par champions {+chef} ; De loin, à l'arc ou à la fronde ; À cheval ou sur une monture {+past =monture} ; En char {=roue,monture} ; Sur l'eau {+cote,ile =navigation} ; Par le siège {+etat =ville} ; Avec des machines ou de la poudre {+etat =poudre} ; Selon un ordre convenu : On s'arrête aux premiers blessés
+@b3|Comment apprend-on à se battre ?|1|||a1:!1
+On ne l'apprend pas ; En chassant {+chasse} ; Par les jeux et les aînés {+tribu,O} ; Lors de l'initiation {+past} ; Dans un camp, tous les jours {+etat ~6}
+@b4|D'où viennent les armes ?|1|||a1:!1
+Ce sont celles de la chasse {+chasse,bande} ; Chacun a les siennes ; Les riches ont mieux {=metal} ; Le pouvoir les fournit {+etat =etat}
+@b5|Comment mange l'armée ?|1|||a1:3,4,5
+Chacun porte sa nourriture ; Sur le pays traversé ; Avec ses troupeaux {+past =elevage} ; Par des convois et des réserves {+etat =surplus,etat}
+@b6|Comment protège-t-on les siens ?|99
+On fuit ou on se cache {+bande,chasse,B} ; On fait le guet ; Par un fossé ou une palissade {=village} ; Par des murailles {+cite,etat =village ~4} ; Par un refuge en hauteur {+mont} ; Par une frontière gardée {+etat =etat} ; Par des alliances ; Par le renom
+%Les règles de la guerre
+@c1|Qu'est-ce qui est interdit ?|99|||a1:!1
+Rien ; Se battre certains jours ; Toucher aux femmes et aux enfants ; Toucher aux lieux sacrés ; Attaquer sans prévenir ; Certaines armes ; Continuer après le premier mort ; Se battre entre parents ; Détruire les arbres, les puits ou les champs
+@c2|Que fait-on des prisonniers ?|99|||a1:!1
+On les adopte {+tribu} ; On les échange ou on les rend contre paiement ; On les asservit {~3} ; On les offre au sacré {+chef,etat} ; On les tue ; On les relâche ; On les prend dans l'armée {+etat ~5}
+@c3|Que rapporte-t-on du combat ?|99|||a1:!1
+Rien ; Les armes de l'ennemi ; Une part de son corps ; Des biens et des bêtes ; Une marque sur sa propre peau ; Un récit ou un chant
+@c4|Comment fait-on la paix ?|99
+Par un serment ou un traité ; Par des mariages ; En payant les morts ; Par une fête ou un rite ; En échangeant des enfants {~4} ; Par un médiateur ; Quand l'un des deux est soumis ; Quand tout le monde est épuisé
+%Les guerriers
+@d1|Comment voit-on celui qui se bat ?|1
+Comme tout le monde ; Avec admiration {+O,past} ; Il forme un rang à part {+chef,etat ~4} ; Avec crainte : il doit se purifier ; Avec mépris {+E}
+@d2|Que fait-on à son retour ?|99|||a1:!1
+Rien ; On le purifie ; On le fête ; On ne lui pose pas de questions ; On lui donne une part du butin ; On lui donne une terre {+etat ~6}
+@d3|Et celui qui a fui ?|1|||a1:!1
+On le comprend {+B,bande} ; On se moque de lui ; On le tient à l'écart ; On le punit ; On le tue {+etat,O}
+%Les spécificités
+
+!Les autres|au|Voisins et autres espèces|culture
+%L'étranger
+@a1|Quand un inconnu arrive ?|1
+On l'accueille aussitôt {+past,aride,tribu} ; On l'observe, puis on l'accueille {+bande} ; On le salue de loin {+E} ; On s'en méfie {+N,cult} ; On le chasse ; On se cache {+B,bande} ; On le met à l'épreuve {+O}
+@a2|À quoi a-t-il droit ?|99|||a1:!5
+À manger et à boire ; À un toit ; À la protection de son hôte ; À un cadeau ; À la justice, comme tous {~5} ; À un temps limité ; À rien
+@a3|Où dort-il ?|1|||a1:!5
+Chez l'habitant ; Dans une maison pour les hôtes {=village} ; Hors du camp ou du village ; Dans un quartier à part {+cite,urb =ville} ; À l'auberge {+urb,cite =ville}
+@a4|Que lui demande-t-on ?|99|||a1:!5
+Rien ; De s'annoncer de loin ; De laisser ses armes ; D'apporter un cadeau ; De payer {+cite,etat =surplus} ; De montrer un signe ou un écrit {+etat ~5} ; De rester à l'écart un moment ; De donner des nouvelles ; De suivre les usages
+@a5|Peut-il rester ?|1
+Non ; En s'unissant à quelqu'un ; S'il est adopté et reçoit un nom {+tribu} ; Au bout de très longtemps {+cite} ; Oui, librement {+B,urb} ; Oui, mais au-dessous des autres {+etat ~4}
+%Les voisins
+@b1|Quels rapports avec les voisins ?|1
+Rares {+fam,bande} ; Des alliances {+tribu} ; Des échanges {+marc} ; Une rivalité qui a ses règles ; L'hostilité {+O,past} ; Ils nous dominent {~4} ; Nous les dominons {+etat ~4}
+@b2|Comment se voit-on soi-même ?|1|Valeurs et vivre ensemble
+Les seuls vrais gens {+bande,tribu} ; Un peuple parmi d'autres ; Meilleurs que les autres {+etat} ; Un peuple mêlé, et fier de l'être {+B,marc} ; Un peuple choisi ; Un petit peuple menacé
+@b3|Que fait-on des idées des autres ?|1|Valeurs et vivre ensemble
+On les refuse {+N} ; On les prend sans le dire ; On les refait à sa manière ; On les adopte volontiers {+B,marc}
+%Les autres espèces
+@c1|Quel contact a-t-on avec elles ?|1
+Aucun, on ignore qu'elles existent ; Des légendes seulement ; Quelques rencontres ; Des rapports réguliers {~2} ; On vit ensemble {+cite,etat ~4}
+@c2|Comment les voit-on ?|1|||c1:2,3,4,5
+Des gens comme nous ; Des cousins, dit un récit ; Des modèles ; Des curiosités ; Des êtres inquiétants ; Des inférieurs ; Des rivaux ; Des ennemis
+@c3|Que fait-on avec elles ?|99|||c1:3,4,5
+On échange ; On s'allie ; On travaille ensemble ou l'une pour l'autre ; On s'évite ; On se bat ; On s'étudie ; On obéit au même pouvoir {~4} ; On se soigne
+@c4|Peut-on s'unir à elles ?|1|Parenté et mariage||c1:3,4,5
+C'est impensable ; C'est interdit ; C'est toléré ; C'est reconnu, avec des règles ; C'est recherché
+@c5|De quelle espèce est l'enfant des deux ?|1|Parenté et mariage||c4:3,4,5
+De celle de sa mère ; De celle de son père ; Des deux ; Ni l'une ni l'autre : il a sa place à part ; Il choisit en grandissant
+@c6|La règle est-elle la même pour toutes ?|1|Organisation||c1:5
+Oui ; Chacune garde ses lois ; Non : certaines ont moins de droits
+%Les spécificités
+
+!Quotidien|qu|Cuisine|culture
+%Manger
+@a1|De quoi se nourrit-on ?|99||La première réponse est la base des repas.
+De viande {+chasse,past,froid} ; De poisson {+peche,cote,eau} ; De coquillages {+cote} ; De racines et de tubercules {+trop} ; De graines sauvages et de noix {+semi,temp} ; De grain cultivé {+cult =agri} ; De lait {+past =elevage} ; De fruits {+trop,medit} ; De champignons ; D'insectes {+trop,B} ; De légumes de jardin {=agri}
+@a2|Comment prépare-t-on ?|99
+Cru {+froid,O} ; Sur la braise ; Sur des pierres chaudes ; Dans la terre ; Bouilli {~3} ; Au four {=agri} ; Séché ou fumé ; Fermenté ; Frit {~5}
+@a3|Avec qui mange-t-on ?|1|Valeurs et vivre ensemble
+Tous ensemble {+bande,B} ; En foyer {+cult} ; Les femmes et les hommes à part ; Chacun selon son rang {+etat,chef} ; Chacun quand il a faim
+@a4|Qui cuisine ?|1|Rôles selon le sexe et l'âge
+Les femmes ; Les hommes ; Tous {+B,bande} ; Des cuisiniers {+etat,urb =surplus} ; Les anciens
+@a5|Qui est servi d'abord ?|1|Valeurs et vivre ensemble
+Personne ; Le plus âgé {+N,E,G} ; Les enfants {+B} ; L'invité {+past} ; Le chef {+chef} ; Celui qui a rapporté la nourriture {+chasse,O} ; Les hommes ; Les morts ou les dieux
+@a6|Et l'ivresse ?|1
+On ne la connaît pas ; Dans les rites seulement ; Aux fêtes ; Un peu tous les jours {=ferment} ; On la refuse
+>cuisine
+%Habiter
+@b1|Reste-t-on au même endroit ?|1|Habitat
+On déplace le camp {+chasse,past !cult/urb/cite(un camp qui bouge chez un peuple installé)} ; Deux ou trois lieux, selon la saison {+semi,peche,past} ; Un village fixe {+cult =village !chasse(un village fixe chez des chasseurs nomades)} ; Un village refait ailleurs au bout de quelques années {+trop,cult =village} ; Une ville {+urb,cite =ville !chasse/past/bande/fam/tribu(une ville pour un si petit peuple, ou un peuple nomade)} ; La maison voyage avec nous {+past,eau ~4}
+@b2|Comment sont placées les maisons ?|1|Habitat
+Loin les unes des autres {+fam} ; Par petits groupes {+bande} ; Serrées {+cite,tribu} ; Tous dans un même bâtiment ; Par quartiers {+urb =ville}
+@b3|En quoi sont-elles ?|99|Habitat
+En branches et en feuilles {+trop} ; En peaux ou en étoffe {+past,froid} ; En os ; En bois {+temp,taiga} ; En terre {+aride,savane} ; En brique {~4} ; En pierre {+mont,N} ; En neige {*froid} ; Creusées dans la roche {+N,mont} ; En roseaux {+marais,eau}
+@b4|Et à l'intérieur ?|1|Habitat
+Une seule pièce pour tous ; Des coins réservés ; Plusieurs pièces {=village} ; Plusieurs bâtiments autour d'une cour {=village ~4}
+@b5|Où sont les bêtes ?|1|Habitat
+Il n'y en a pas {+chasse} ; Dehors {=animal} ; Dans un enclos à côté {=elevage} ; Dans la maison {=animal}
+>habitat
+%Se vêtir
+@c1|Que cache-t-on ?|1|Corps et parure
+Presque rien {+trop,savane} ; Cela dépend de la saison ; Presque tout {+froid,etat} ; Tout, visage compris
+@c2|En quoi s'habille-t-on ?|99|Corps et parure
+En peaux et en cuir {+chasse,past} ; En fourrures {+froid,taiga} ; En écorce battue {+trop,ile} ; En fibres de plantes {=tissage} ; En laine {+past =elevage,tissage} ; En fil très fin {+etat =tissage ~5} ; En plumes {+trop} ; En herbes tressées
+@c3|Que dit le vêtement ?|99|Corps et parure
+Rien ; Si l'on est femme ou homme ; L'âge ; Le rang {+chef,etat} ; Le clan ou le village ; Le métier {~5} ; Si l'on est marié ; Le deuil ; La croyance {~5}
+@c4|La façon de s'habiller change-t-elle ?|1|Corps et parure
+Jamais {+bande,N} ; Lentement ; Sans cesse {+cite,etat ~7}
+>parure
+%Le corps
+@d1|Porte-t-on des marques durables ?|1|Corps et parure
+Aucune ; Quelques-uns en portent ; Tout le monde en porte {+tribu} ; Seulement ceux qu'on a punis ou pris {~5}
+@d2|Comment se tient-on propre ?|99|Corps et parure
+Par l'eau ; Par la vapeur {+froid,taiga} ; Par l'huile, la cendre ou la fumée {+aride} ; Peu : l'odeur est normale {+O} ; Selon des règles sacrées
+@d3|La nudité ?|1|Corps et parure
+Elle est ordinaire {+trop,bande} ; Dans certains lieux ; Elle se cache {+etat}
+@d4|Se touche-t-on ?|1|Corps et parure
+Beaucoup {+B,bande} ; Entre proches ; Le moins possible {+E}
+@d5|Montre-t-on ce qu'on ressent ?|1|Corps et parure
+Oui {+O,B} ; Le moins possible {+E,N} ; À des moments prévus pour cela
+@d6|Quand dort-on ?|1|Corps et parure
+La nuit, d'un trait ; La nuit, en deux fois ; La nuit, et au plus chaud du jour {+aride,savane,medit} ; Le jour {+B} ; Quand on a sommeil {+bande}
+@d7|Comment soigne-t-on ?|99|Corps et parure
+Par les plantes ; Par les mains : on remet, on masse ; Par des rites ; Par la chaleur ou le froid ; Par la saignée ; En ouvrant le corps ; Par des médecins formés {+etat,cite =ecriture} ; Par le repos ; En isolant le malade
+>corps
+%Les spécificités
+
+!Nature|na|Milieu marquant|culture
+%Le territoire
+@a1|Quel lien a-t-on avec sa terre ?|1
+On y passe {+chasse,past} ; On la connaît et on la partage {+tribu,bande} ; C'est la terre des ancêtres {+cult,N} ; C'est un bien {+urb,etat =agri} ; On l'a prise {+past,O} ; On l'a perdue
+@a2|Que fait-on du milieu ?|1
+On prend ce qui vient {+bande,chasse} ; On laisse repousser {+E} ; On l'entretient : feux, plants, éclaircies {+semi} ; On le transforme : terrasses, canaux, digues {+cult,etat =agri} ; On l'épuise, puis on s'en va
+@a3|Quelles limites se donne-t-on ?|99
+Aucune ; Des saisons ; Des lieux ; Des espèces protégées ; Des quantités ; Jamais les petits ni les mères
+@a4|Que fait-on les mauvaises années ?|99
+On part ailleurs {+chasse,past} ; On vit sur les réserves {=surplus} ; On mange ce qu'on ne mange pas d'habitude ; On demande aux voisins {+tribu,bande} ; On va prendre chez les autres {+past,O} ; On multiplie les rites ; On s'endette ou on se vend {=surplus} ; Le pouvoir ouvre ses greniers {+etat =etat}
+%Vivre du milieu
+@b1|D'où vient la nourriture ?|99|Chasse et pêche|La première réponse est la principale.
+De la chasse {+chasse} ; De la pêche {+peche} ; De la cueillette {+chasse,semi} ; Des champs {+cult =agri !chasse/peche(des champs chez un peuple qui vit de la nature)} ; Des jardins {+trop,cult =agri !chasse(des jardins chez des chasseurs)} ; Des troupeaux {+past =elevage !chasse/peche(des troupeaux chez un peuple qui vit de la nature)} ; De l'achat {+urb,marc =surplus}
+@b2|Comment chasse-t-on ?|99|Chasse et pêche||b1:1
+À l'affût ; À la poursuite {+savane,O} ; Par le piège {+B,taiga} ; En rabattant, tous ensemble {+prairie,froid} ; Avec un animal dressé {=animal} ; Au poison {+trop} ; La nuit {+B} ; Au plus près, à la lance {+N}
+@b3|Comment cultive-t-on ?|1|Plantes||b1:4,5
+En brûlant, puis en changeant de place {+trop,temp} ; Des champs fixes, qui se reposent ; Des champs irrigués {+aride,eau =irrigation} ; En terrasses {+mont} ; Tout mélangé, dans de petits jardins {+trop,B}
+@b4|Comment mène-t-on les bêtes ?|1|Animaux||b1:6
+On les suit {+prairie,froid} ; On monte et on descend avec les saisons {+mont,medit} ; On les garde près du village {=village} ; On les prête, pour se faire des alliés {+savane}
+%Les bêtes
+@c1|Que sont les bêtes ?|1|Animaux
+Des parents {+tribu,E} ; Des personnes, avec qui l'on traite {+chasse,taiga} ; Un don ; Une richesse {+past =elevage} ; Des choses utiles {+urb,cult} ; Des êtres au-dessous de nous {+etat ~5}
+@c2|Avec lesquelles vit-on ?|99|Animaux
+Aucune ; Le chien {=animal} ; Le bétail {=elevage} ; Une monture {=monture} ; Des oiseaux {=animal} ; De petits chasseurs de souris {=agri} ; De jeunes bêtes sauvages recueillies
+@c3|Peut-on tuer une bête ?|1|Animaux
+Librement ; Avec des excuses ou un rite {+chasse} ; Certaines, jamais ; Aucune {~5}
+>animaux
+%Les plantes
+@d1|Que voit-on dans une plante ?|1|Plantes
+Un être vivant, avec sa volonté {+E,tribu} ; Un pouvoir ; Une chose utile ; Une beauté {+E,etat}
+@d2|Et celles qui changent l'esprit ?|1|Plantes
+On ne les connaît pas ; Aux spécialistes seulement {+chasse} ; Pour tous, dans les rites {+trop} ; Tous les jours ; Elles sont interdites {+etat}
+>plantes
+%Les spécificités
+
+!Savoirs et arts|ex|Arts et signes|culture
+%Le savoir
+@a1|Qui garde le savoir ?|99
+Tout le monde {+bande,B} ; Les anciens {+E,N,G} ; Des conteurs {+tribu} ; Des spécialistes ; Les prêtres {+chef,etat} ; Les livres {=ecriture} ; Les maîtres de métier {~4}
+@a2|Sur quoi le garde-t-on ?|99
+La parole ; Le chant ; Des objets, des nœuds ou des entailles ; Des images ; L'écriture {+etat,cite =ecriture} ; Les lieux eux-mêmes {+bande}
+@a3|Est-il partagé ?|1
+Oui, avec tous {+B,bande} ; Selon l'âge ou le sexe {+tribu} ; Chaque famille ou métier garde ses secrets {+N ~3} ; Il se paie {+marc =surplus} ; Le pouvoir se le réserve {+etat =ecriture}
+@a4|Que fait-on de la nouveauté ?|1|Valeurs et vivre ensemble
+On la refuse {+N} ; On s'en méfie ; On l'essaie {+O,B} ; On la cherche {+B,urb}
+@a5|Comment apprend-on ?|1|Enfants
+En imitant {+bande} ; Auprès d'un maître {~3} ; Par l'initiation {+tribu} ; À l'école {+etat,cite =ecriture} ; Seul, en essayant {+O}
+@a6|À quoi sert l'écriture ?|99|||a2:5
+À compter ; À fixer la loi ; À parler au sacré ; À garder les récits ; À envoyer des nouvelles ; À étudier ; À protéger ou à maudire
+%Les récits
+@b1|À quoi servent les récits ?|99
+À expliquer ; À enseigner ; À amuser ; À prouver un droit {+chef,tribu} ; À honorer les morts ; À prévenir d'un danger ; À trouver son chemin {+bande}
+@b2|Qui raconte ?|99
+Tout le monde ; Les anciens {+E} ; Des conteurs ; Les mères ; Les prêtres ; Des acteurs {+cite ~6}
+@b3|Comment pense-t-on le passé ?|1|Valeurs et vivre ensemble
+Il tourne en rond ; Tout va de mal en pis ; Tout va de mieux en mieux {~8} ; C'est une suite de noms {+chef,etat} ; On n'en parle guère {+bande,B}
+>recits
+%Les arts
+@c1|À quoi servent les arts ?|99
+Au sacré ; À se parer ; À se souvenir ; Au plaisir ; À montrer sa puissance {+etat,chef} ; À échanger ; À dire qui l'on est
+@c2|Qui crée ?|1
+Tout le monde {+bande} ; Ceux qui sont doués ; Des artisans sans nom {+chef,etat ~4} ; Des maîtres connus {+cite,urb ~6} ; Les serviteurs d'un puissant {+etat ~5}
+@c3|Que représente-t-on ?|1
+Tout ; Surtout des bêtes {+chasse} ; Surtout des gens {+etat ~3} ; Des motifs seulement ; Tout, sauf le sacré {~5} ; Presque rien
+>arts
+@c4|Qui fait la musique ?|1|Musique, fêtes et jeux
+Tout le monde {+bande,B} ; Les femmes et les hommes ont chacun la leur ; Des spécialistes ; Des musiciens de métier {+cite,etat =surplus}
+>musique
+%Jouer et fêter
+@d1|À quoi servent les jeux ?|99|Musique, fêtes et jeux
+Au plaisir ; À s'entraîner {+O,past} ; À se mesurer entre groupes ; Au sacré ; À parier ; Aux enfants seulement
+>jeux
+@d2|Qu'est-ce qui décide des fêtes ?|99|Musique, fêtes et jeux
+Les saisons ; Le ciel ; Les travaux {+cult} ; La vie des gens ; Le sacré ; Le pouvoir {+etat ~4} ; La chance : une belle prise {+chasse}
+@d3|Avec qui fête-t-on ?|1|Musique, fêtes et jeux
+Tout le groupe ; Des groupes invités {+tribu} ; Chaque rang de son côté {+etat ~5} ; Chaque foyer
+@d4|Que permet la fête ?|99|Musique, fêtes et jeux
+Rien de spécial ; De se moquer des puissants {+chef,etat} ; De se rencontrer et de s'unir ; De manger sans compter ; De faire la paix ; D'échanger ; De se taire ensemble
+>fetes
+%Les spécificités
+
+!Passages|pa|Rites de passage|culture
+%Naître
+@a1|Où naît-on ?|1
+À l'écart ; Au foyer ; Parmi les femmes ; Dans un lieu fait pour cela {=village}
+@a2|Qui est là ?|99
+Personne ; Les femmes de la famille ; Une accoucheuse ; Le père {+B,E} ; Un guérisseur ou un prêtre ; Tout le monde {+B}
+@a3|Quand devient-on une personne ?|1
+Aussitôt ; En recevant un nom ; Au bout de quelques jours ; Quand on parle ou qu'on marche ; Quand on est inscrit {+etat =ecriture ~5}
+@a4|Qui donne le nom ?|1
+La mère {+G} ; Le père ; Un ancien {+N,E} ; Un parrain ; Un prêtre ou un devin ; Le groupe {+B} ; On le trouve soi-même, plus tard {+O} ; La famille
+@a5|Et les jumeaux ?|1|Enfants
+Ils sont comme les autres ; Ils sont une chance ; Ils font peur ; L'un des deux est élevé ailleurs
+>naissance
+%Devenir adulte
+@b1|Quand devient-on adulte ?|1
+Peu à peu, sans moment précis {+bande} ; Quand le corps change ; À un âge fixé {+etat} ; Après un exploit {+O,chasse} ; En s'unissant ; Au premier enfant
+@b2|Qui passe par un rite ?|1
+Personne ; Tous, ensemble ; Les garçons ; Les filles ; Chacun de son côté ; Quelques-uns seulement
+@b3|En quoi consiste-t-il ?|99|||b2:!1
+Une épreuve ; Un temps à l'écart ; Un savoir transmis ; Une marque sur le corps ; Un nouveau nom ; Un service à rendre ; Une fête ; Un voyage
+@b4|Qu'ouvre-t-il ?|99|||b2:!1
+Le droit de s'unir ; Le droit de parler ; Le droit de porter les armes ; Des biens à soi ; Des secrets ; Le travail des grands
+>adulte
+%S'unir
+@c1|Comment fête-t-on une union ?|1|Parenté et mariage||fa_b1:!6
+On ne la fête pas {+bande} ; Un repas ; Une grande fête {+tribu,cult} ; Plusieurs jours {+chef,etat}
+@c2|Qu'est-ce qui la rend vraie ?|99|Parenté et mariage||fa_b1:!6
+Vivre ensemble ; L'accord des familles ; Un ancien ou un chef ; Le sacré ; Un écrit {=ecriture} ; Des biens remis ; Un premier enfant
+>noces
+%Perdre quelqu'un
+@d1|Qui porte le deuil ?|99|Morts et deuil
+Personne ; Les proches ; Surtout le conjoint ; Surtout les femmes ; Tout le groupe {+bande,tribu} ; Des gens payés pour cela {+cite,etat =surplus}
+@d2|Combien de temps ?|1|Morts et deuil||d1:!1
+Quelques jours ; Une lune ou plus ; Un an ou plus ; Jusqu'à un second rite ; Toute la vie
+@d3|Comment le montre-t-on ?|99|Morts et deuil||d1:!1
+Par les pleurs ; Par le silence ; Sur le corps ou les cheveux ; Par le vêtement ; En cessant de travailler ; En se privant de certains plats ; En restant à l'écart ; Par une fête
+@d4|Que devient son lieu ?|1|Morts et deuil
+On y reste ; On s'en éloigne un temps ; On l'abandonne {+bande,chasse}
+@d5|Dit-on encore son nom ?|1|Morts et deuil
+Oui ; Pas avant un certain temps ; Jamais plus ; On le donne à un nouveau-né
+>deuil
+%Les spécificités
+
+!Le divin|di|Croyances (catégories)|religion
+%Ce en quoi l'on croit
+@a1|Qu'y a-t-il au-delà de ce qu'on voit ?|99||La première réponse est la principale.
+Des esprits, dans les lieux et les êtres {+chasse,bande,tribu} ; Les ancêtres {+cult,tribu,N} ; Des maîtres des animaux {+chasse,froid,taiga} ; Une force sans visage ; Plusieurs dieux {+chef,cite,etat ~3} ; Un dieu au-dessus des autres {+etat ~4} ; Un seul dieu {+etat,past ~6} ; Deux forces opposées {~5} ; Les astres {+cult} ; Le monde, vivant tout entier ; Des héros ou des saints {~4} ; Rien à prier : une voie à suivre {+etat ~6} ; On ne sait pas {~6}
+@a2|Comment les dieux s'arrangent-ils entre eux ?|1|||a1:5,6
+Chacun son domaine ; Comme une famille ; Comme une cour, avec des rangs {+etat} ; Chacun sa ville ou son peuple {+cite} ; Ils se disputent ; Il n'y a pas d'ordre
+@a3|Où est le sacré ?|99
+Partout, autour de nous {+chasse} ; En haut ; En bas ; Au loin : il s'est retiré ; En visite, à certaines saisons ; En chacun de nous ; Dans des lieux précis
+@a4|S'occupe-t-il de nous ?|1
+Non ; Si on le nourrit et l'honore ; Toujours : il voit tout {+etat ~4} ; Selon son humeur ; Oui, avec bonté
+@a5|Que veut-il ?|99|||a4:!1
+Des offrandes ; Le respect des interdits ; Des rites faits sans erreur ; Une conduite juste {~4} ; La foi {~5} ; Des fêtes et des chants ; Rien
+@a6|À quoi ressemble-t-il ?|99
+À des gens ; À des bêtes {+chasse} ; À un mélange des deux ; À rien : il n'a pas de forme ; À une lumière, un feu, un vent ; À une pierre, un arbre, une eau
+>puissances
+%Comment on le connaît
+@b1|D'où le tient-on ?|99
+On l'a toujours su {+bande,tribu} ; Des ancêtres ; Des rêves et des visions {+chasse} ; D'un fondateur {~5} ; D'un livre {=ecriture ~5} ; Des signes du monde ; De la réflexion {+cite ~6}
+@b2|Qui était le fondateur ?|1|||b1:4
+Une personne comme une autre ; Un être envoyé ou divin ; Il doit revenir ; Il y en a eu plusieurs
+@b3|À quoi sert cette croyance ?|99
+À vivre bien ; À avoir du gibier, des récoltes, la santé ; À tenir le monde en ordre ; À être sauvé après la mort {~5} ; À sortir du monde {~6} ; À rester unis ; À rejoindre le divin
+@b4|A-t-elle changé ?|1
+Jamais, dit-on ; Peu à peu, sans qu'on le dise ; Elle a été réformée {~6} ; Elle s'est mêlée à une autre ; Elle est née d'une autre {~5}
+%Le monde
+>origine
+>monde
+>especes_o
+@c1|Le monde finira-t-il ?|1
+Non ; Il recommence sans cesse ; Oui, une fois pour toutes {~5} ; Il s'use, il faut l'aider ; On n'y pense pas {+bande}
+%Les spécificités
+
+!La mort|mo|Morts et deuil|religion
+%L'âme
+@a1|Combien d'âmes a-t-on ?|1|Croyances (catégories)
+Aucune {~6} ; Une ; Deux ; Plusieurs ; Un morceau de celle du groupe
+@a2|Où est-elle ?|99|Croyances (catégories)||a1:!1
+Dans le souffle ; Dans le sang ; Dans les os ; Dans le nom ; Dans l'ombre ; Dans le ventre ou le foie ; Dans la tête ; Dans le cœur ; Hors du corps, cachée ; Dans une bête qui vit la même vie
+@a3|D'où vient-elle ?|1|Croyances (catégories)||a1:!1
+Elle naît avec le corps ; C'est un ancêtre qui revient ; Elle est prêtée, il faudra la rendre ; Elle se gagne en vivant ; Le divin la donne
+@a4|Peut-elle quitter un vivant ?|99|Croyances (catégories)||a1:!1
+Non ; Dans le sommeil ; Par la peur ; Dans la maladie ; Dans la transe ; Si quelqu'un la vole
+@a5|Qui en a une ?|99|Croyances (catégories)||a1:!1
+Nous ; Les autres espèces ; Les bêtes {+chasse} ; Les plantes ; Les pierres et les objets ; Pas encore les nouveau-nés
+%Après la mort
+@b1|Que devient-on ?|1
+Rien ; On va ailleurs ; On revient vivre ; On reste près des vivants ; On devient un ancêtre ou une puissance {+tribu,cult,N} ; On se fond dans le tout ; On attend un réveil {~5}
+@b2|Où va-t-on ?|1|||b1:2
+Sous la terre ; Au ciel ; De l'autre côté de l'eau {+cote,ile} ; Dans un pays semblable au nôtre ; Dans un pays à l'envers ; Tout près, derrière un voile ; Dans un lieu qui dépend de chacun
+@b3|En qui revient-on ?|1|||b1:3
+Dans sa famille ; En n'importe qui ; En bête ou en plante aussi ; Selon ce qu'on a fait {~5}
+@b4|De quoi cela dépend-il ?|99|||b1:!1
+De rien ; De ce qu'on a fait {~4} ; De la façon de mourir ; Des rites des vivants ; Du rang {+chef,etat ~4} ; De la foi {~5} ; Des épreuves du voyage
+@b5|Que font les morts aux vivants ?|99|||b1:!1
+Rien ; Ils les aident ; Ils peuvent leur nuire ; Ils demandent à être nourris ; Ils les conseillent ; Ils leur rendent visite
+%Le corps du mort
+@c1|Que fait-on du corps ?|1
+On le met en terre ; On le brûle ; On le confie à l'eau {+cote,eau,ile} ; On l'expose à l'air et aux bêtes {+mont,prairie} ; On le laisse où il est ; On le conserve {~3} ; On le dépose dans une grotte ou une tombe bâtie ; Cela dépend de la personne
+@c2|Où ?|1|||c1:1,2,4,6,7,8
+Loin des vivants ; Près de la maison, ou dessous {=village} ; Dans un lieu réservé aux morts ; Dans un lieu sacré ; Là où il est mort
+@c3|Que lui donne-t-on ?|99
+Rien ; Des objets à lui ; De la nourriture ; De la couleur ; Un animal ; D'autres personnes {+etat,chef ~4} ; Des objets faits pour lui
+@c4|Que laisse-t-on au-dessus ?|1|||c1:1,2,6,7,8
+Rien ; Une marque simple ; Selon son rang {+chef,etat} ; Un monument {+etat,chef =surplus}
+@c5|Y revient-on ?|99
+Non ; Pour le nourrir ou lui parler ; Pour reprendre ses os ; À une date fixe
+@c6|Seul ou avec d'autres ?|1|||c1:1,2,6,7,8
+Seul ; Avec sa famille ; Avec tous les siens ; Avec son conjoint
+%Les spécificités
+
+!La conduite|co|Croyances (catégories)|religion
+%Le bien et le mal
+@a1|Qui dit ce qui est bien ?|1
+Le divin {~4} ; Les ancêtres {+tribu,N} ; L'ordre du monde ; Les gens entre eux {+bande,B} ; Un texte {=ecriture ~5} ; Ce que chacun sent en lui ; La raison {+cite ~6} ; Personne ne se pose la question
+@a2|Qu'est-ce qui rend un acte mauvais ?|99
+Ce qu'on voulait ; Ce qu'on a causé ; La souillure ; La honte sur les siens {+past,chef} ; L'équilibre rompu {+chasse} ; Une règle brisée ; La souffrance donnée ; Ce qu'on n'a pas rendu ; Son rôle mal tenu {+etat}
+@a3|Qui voit la faute ?|1
+Personne ; Les autres ; Les esprits ou les ancêtres ; Un dieu voit tout {~4} ; Soi-même
+%La faute et la réparation
+@b1|Que se passe-t-il après une faute ?|99
+Rien : le malheur frappe au hasard ; La maladie ; La chasse ou la récolte échoue {+chasse,cult} ; Une catastrophe ; La honte ; L'oubli de son nom ; Les descendants paient ; On paie après la mort {~4} ; On renaît plus bas {~5} ; Les gens punissent au nom du sacré {~4} ; On est exclu des fidèles {~5} ; On erre après la mort
+@b2|Qui en souffre ?|1|||b1:!1
+Le fautif ; Sa famille ; Tout le groupe {+bande,tribu}
+@b3|Comment se rachète-t-on ?|99
+On ne peut pas ; En réparant ; En se purifiant ; En avouant ; Par une peine fixée d'avance {~5} ; Par un don {=surplus} ; En chargeant une bête ou un objet de la faute ; Par la grâce : on ne la mérite pas {~5}
+@b4|Qu'est-ce qu'un bon fidèle ?|99
+Celui qui fait les rites ; Celui qui se conduit bien ; Celui qui croit {~5} ; Celui qui sait ; Celui qui renonce ; Celui qui donne ; La question n'a pas de sens {+bande}
+>principes
+%Les spécificités
+
+!Organisation|or|Spécialistes du sacré|religion
+%Servir le sacré
+@a1|Y a-t-il des spécialistes ?|1
+Non, chacun s'en charge {+bande,fam} ; Quelques-uns, à côté du reste {+bande,tribu,chasse} ; Des gens qui ne font que cela {+chef,etat =surplus ~3} ; Un clergé, avec des rangs {+etat,cite =surplus,etat !bande/fam/tribu(trop peu de monde)}
+@a2|Qui peut l'être ?|99|||a1:!1
+Tout le monde ; Les anciens {+N,E} ; Les femmes ; Les hommes ; Une lignée {+chef} ; Le chef {+chef,etat} ; Des étrangers ; Des enfants ; Ceux qui ont renoncé aux biens et à la famille {~5}
+@a3|Comment le devient-on ?|99|||a1:!1
+En étant appelé : rêve, maladie, foudre {+chasse} ; Par un signe de naissance ; Par la naissance ; Par des années d'étude {~4} ; Par une initiation ; Chacun son tour ou par le sort ; Par l'élection {~6} ; Par la nomination {+etat =etat} ; En achetant la charge {=surplus ~5}
+@a4|De quoi vit-il ?|99|||a1:!1
+Comme tout le monde {+bande} ; De ce qu'on lui donne ; Des terres du sacré {=agri ~4} ; Le pouvoir le paie {=etat} ; Il mendie {~5} ; On le paie pour chaque rite
+@a5|Vit-il à part ?|1|||a1:!1
+Non ; Pendant les rites ; Il suit des règles particulières ; Dans une communauté fermée {~5}
+>specialistes
+%Transmettre
+@b1|Comment la croyance passe-t-elle ?|99
+En famille ; De maître à élève ; Par les conteurs {+tribu} ; Par les chants ; Par les images ; Par un texte {=ecriture} ; Par la transe {+chasse} ; Par le théâtre ou les masques ; En parlant à la foule {+cite ~5} ; Par l'école {=ecriture ~5} ; En faisant, sans expliquer
+@b2|À quel rythme ?|1
+Des rites rares et marquants {+bande,tribu} ; Des rites fréquents {+cite,etat ~4} ; Les deux
+@b3|Est-ce secret ?|1
+Non ; Une partie seulement {+tribu} ; On découvre par paliers
+@b4|Qui lit le texte ?|1|||b1:6
+Tous {=imprimerie} ; Les savants ; Il est récité, on ne le lit pas ; Plusieurs écoles, qui le lisent autrement ; Il est fermé aux autres
+@b5|Comment devient-on fidèle ?|99
+En naissant {+tribu,bande} ; Par un rite d'entrée ; En choisissant {~5} ; En étant convaincu {~5} ; En étant conquis {~6} ; En s'unissant à un fidèle
+%La communauté
+@c1|Jusqu'où s'étend-elle ?|1
+Un foyer ou un clan ; Un lieu et ses gens {+bande,tribu} ; Un peuple {+tribu,chef} ; Une cité ou un royaume {+cite,etat ~4} ; Plusieurs peuples {~5}
+@c2|Qui la suit ?|1
+Tout le monde ; Surtout les puissants {+etat ~4} ; Surtout les petites gens {+etat ~5} ; Surtout les femmes ; Surtout les hommes ; Des initiés ; Une minorité {~4}
+@c3|Que possède le sacré ?|99
+Rien {+bande} ; Des offrandes ; Des terres {=agri ~4} ; Des réserves de nourriture {=surplus} ; Un trésor {=surplus ~4} ; De quoi prêter {=surplus ~5}
+@c4|Est-elle unie ?|1
+Chaque lieu a ses façons {+bande,tribu} ; Des liens, sans chef ; Un chef au-dessus de tous {+etat ~5} ; Des assemblées décident {~5} ; Des branches rivales {~5}
+>re_n1
+>re_n2
+%Les autres croyances
+@d1|Que pense-t-on des autres croyances ?|1|Croyances (catégories)
+On ignore qu'il y en a {+bande} ; Elles sont vraies, chez les autres {+tribu,cite} ; Ce sont les mêmes puissances, sous d'autres noms {+etat ~4} ; Elles sont intéressantes ; Elles se trompent {~5} ; Elles souillent {~4}
+@d2|Que fait-on ?|99|Croyances (catégories)||d1:!1
+Rien : chacun les siennes ; On adopte leurs dieux et leurs rites ; On convainc {~5} ; On force {+etat ~6} ; On fait payer {+etat =etat ~7} ; On débat {~5} ; On poursuit ceux qui croient autrement {+etat ~6} ; On fait la guerre pour elle {~6} ; On cache la sienne ; On garde ses rites pour soi ; On cherche les tièdes parmi les siens {~6}
+@d3|Peut-on quitter la foi ?|1|Croyances (catégories)
+Oui ; C'est mal vu ; C'est puni {~6} ; C'est impensable {+bande,tribu}
+%Les spécificités
+
+!Pratique|pr|Pratiques sacrées|religion
+%Les rites
+@a1|Qui les fait ?|99
+Chacun pour soi ; Le foyer ; Tous ensemble {+bande,tribu} ; Un spécialiste, pour les autres ; Celui qui dirige {+chef,etat}
+@a2|Quand ?|99
+Chaque jour ; À jours fixes {~4} ; Aux saisons ; Quand il le faut {+chasse} ; Aux grands moments d'une vie
+@a3|Pourquoi ?|99
+Demander ; Remercier ; Nourrir le sacré ; Se purifier ; Guérir ; Savoir ce qui vient ; Être ensemble ; Rejoindre le divin ; Tenir le monde en ordre
+@a4|Que donne-t-on ?|99
+Rien ; De la nourriture ; Des objets ; Des bêtes ; Des personnes {+chef,etat} ; De soi : sang, faim, cheveux ; Des paroles et des chants ; De l'argent {=monnaie}
+@a5|Entre-t-on en transe ?|1
+Non ; Les spécialistes {+chasse,froid,taiga} ; Tous ceux que cela prend {+trop,savane}
+>rites
+%Les interdits
+@b1|Qui doit les respecter ?|1
+Tout le monde ; Ceux qui servent le sacré ; Certaines personnes, à certains moments ; Chaque clan a les siens {+tribu}
+@b2|Et si on les brise ?|1
+Rien de grave ; On se purifie ; On est puni par les gens ; Le malheur vient sur tous
+>interdits
+%Les lieux, les objets, les temps
+@c1|Où prie-t-on ?|99|Milieu marquant
+Dans la nature {+bande,chasse} ; Au foyer ; Dans un bâtiment fait pour cela {=village} ; Partout ; Près des morts
+>lieux
+@c2|Montre-t-on le sacré ?|1
+Oui, il a un visage ; Par des signes seulement ; Par des masques, qui sont lui {+tribu} ; Non, c'est interdit {~5} ; On n'y a jamais pensé
+>objets
+@c3|Qu'est-ce qui règle le calendrier ?|99
+Le Soleil ; La Lune ; Les étoiles ; Les saisons, les bêtes et les plantes {+chasse} ; Les travaux des champs {=agri} ; Des calculs {=ecriture} ; La vie des fondateurs {~5}
+>temps
+`;
+/* anciennes listes à un seul choix -> réponses. Une option absente d'ici, ou marquée « s », devient (ou reste) une spécificité */
+const VERS={
+egalite:{"Égalité stricte":"so_a1=1","Égalité souple":"so_a1=2","Rangs selon l'âge":"so_a1=3 so_a2=1","Rangs selon le mérite":"so_a1=3 so_a2=4","Rangs de naissance":"so_a1=4 so_a2=2","Castes fermées":"so_a1=5 so_a2=2 so_a3=1","Ordres reconnus":"so_a1=6","Libres et non-libres":"so_a1=4 so_b1=3","Rangs par la fortune":"so_a1=3 so_a2=3","Égaux en droit, pas en biens":"so_a1=2 so_a6=3 ju_a2=1","Hommes libres armés":"so_a1=6 so_a2=6","Noblesse d'argent":"so_a1=4 so_a2=3 so_a3=4","Maisons toutes pareilles":"so_a1=1 so_a6=1 s"},
+roles:{"Aucune différence":"so_c1=1 so_c2=1","Tâches différentes, même poids":"so_c1=2","Femmes au centre de la lignée":"so_c5=2","Hommes au premier plan":"so_c1=3 so_c2=2","Femmes au premier plan":"so_c1=3 so_c2=3","Deux mondes séparés":"so_c3=3","Rôles choisis à l'âge adulte":"so_c4=4","Rôles qui changent avec l'âge":"so_c4=5","Un troisième rôle reconnu":"so_c4=2","Le savoir ouvert à tous":"so_c1=1","Une moitié tient la maison, l'autre le champ":"so_c1=2 so_c2=4","Métiers réservés":"so_c1=4","Une femme peut devenir homme":"so_c4=3 s","Des femmes à cheval et armées":"gu_b1=3 s","Hommes tisserands, femmes potières":"so_c1=4 s","Les époux à la même table":"so_c3=1 s"},
+anciens:{"Ils gouvernent":"so_d1=1","Ils conseillent":"so_d1=2","Ils gardent la mémoire":"so_d1=3","Ils gardent les enfants":"so_d1=4","Ils guident les déplacements":"so_d1=5","Ils se retirent":"so_d2=4","Ils sont craints":"so_d2=2","Ils sont traités comme tous":"so_d1=8 so_d2=3","Ils portent le deuil du groupe":"so_d1=7","Ils tiennent les terres":"so_d1=6","Ils siègent":"so_d1=1","Ils dépendent de la charité":"so_d2=6"},
+filiation:{"Par la mère":"fa_a1=1","Par le père":"fa_a1=2","Par les deux":"fa_a1=3","Par le parent de même sexe":"fa_a1=4","Au choix de l'enfant":"fa_a1=9","Par le lieu de naissance":"fa_a1=6","Par le parrain":"fa_a1=10 fa_a4=4","Au groupe entier":"fa_a1=7","Par la maison":"fa_a1=8","Par l'adoption choisie":"fa_a4=2 fa_e1=10","Le père est l'oncle":"fa_a1=1 fa_d1=6 fa_b1=6","Double lignée, double héritage":"fa_a1=5 s","Le père n'y est pour rien":"fa_a1=1 s","Au premier qui paie":"fa_b6=2 s","Un registre fait foi":"fa_a1=2 s","Nom qui remonte":"s"},
+mariage:{"Couple pour la vie":"fa_b1=1 fa_b2=1","Couple souple":"fa_b1=1 fa_b2=2 fa_b7=1","Unions courtes":"fa_b1=1 fa_b2=3","Pas de couple":"fa_b1=6","Plusieurs épouses":"fa_b1=2","Plusieurs époux":"fa_b1=3","Mariage arrangé":"fa_b1=1 fa_b3=4","Mariage par essai":"fa_b1=1 fa_b2=5","Mariage hors du groupe obligatoire":"fa_b1=1 fa_b4=2","Mariage dans le groupe":"fa_b1=1 fa_b4=3","Union gagnée":"fa_b1=1 fa_b3=6","Deux unions, deux âges":"fa_b1=1 fa_b2=6","Mariage par contrat":"fa_b1=1 fa_b6=7","Mariage d'alliance entre maisons":"fa_b1=1 fa_b3=4 fa_b4=5","Un époux principal, des unions secondaires":"fa_b1=5","Mariage choisi par les époux":"fa_b1=1 fa_b3=1","Mariage tardif":"fa_b1=1 fa_b5=4","Célibat des cadets":"fa_b1=1 fa_b9=3","Visites de nuit":"fa_b1=6 fa_c1=7 s","La veuve épouse le frère":"fa_b8=2","Fiançailles d'enfants":"fa_b1=1 fa_b5=1","Mariage par échange de sœurs":"fa_b1=1 fa_b6=5","Trois frères, une épouse":"fa_b1=3 s","Règle du nom":"fa_b1=1 fa_b4=7","Alliance scellée par des bêtes et un torque":"fa_b1=1 fa_b6=6 s","Échange lointain":"fa_b1=1 fa_b4=6"},
+residence:{"Chez la famille de l'épouse":"fa_c1=1","Chez la famille de l'époux":"fa_c1=2","Là où l'on veut":"fa_c1=5","Un foyer neuf":"fa_c1=4 fa_c2=1","Tantôt l'un, tantôt l'autre":"fa_c1=6","Chacun chez soi":"fa_c1=7","Maison commune":"fa_c2=4","Le service d'abord":"fa_c1=8 fa_b6=4","Le grand domaine":"fa_c1=2 fa_c2=7","Au-dessus de l'atelier":"fa_c1=4 fa_c2=7","Quartier de la famille":"fa_c1=2 s","Maison des hommes":"fa_c2=6","Chez l'oncle":"fa_c1=3","Maison des jeunes":"so_d4=2","La tente est à l'épouse":"so_c5=2 s"},
+enfants:{"La mère surtout":"fa_d1=1","Les deux parents":"fa_d1=1,2","Tout le groupe":"fa_d1=3","Les grands-parents":"fa_d1=4","Les aînés":"fa_d1=5","L'oncle maternel":"fa_d1=6","Une autre famille":"fa_d1=7","Une maison des enfants":"so_d4=2","Un maître":"fa_d1=9","L'école":"fa_d1=10","Une nourrice":"fa_d1=8","Le camp des jeunes":"fa_d1=11","Le couvent ou le temple":"fa_d1=12","On ne gronde jamais":"fa_d2=1 s","Toujours porté":"fa_d1=1 s","Sevrage chez les grands-parents":"fa_d1=1,4 s","Allaité par toutes":"fa_d1=3 s","Des outils d'adulte dès trois ans":"fa_d5=1 s","Confié au clan rival":"fa_d1=7 s","Précepteur à domicile":"fa_d1=9 s"},
+etrangers:{"Accueil sacré":"au_a1=1 au_a2=1,2,3","Accueil chaleureux":"au_a1=1 au_a2=1","Accueil réglé":"au_a1=2 au_a2=6","Curiosité":"au_a1=1 au_a4=8","Troc sans contact":"au_a1=3 ec_c5=2","Réserve polie":"au_a1=3","Méfiance":"au_a1=4 au_a3=3","Refus":"au_a1=5","Adoption":"au_a1=2 au_a5=3","Lieu réservé":"au_a1=4 au_a3=2","Quartier réservé":"au_a1=4 au_a3=4","Lettres de passage":"au_a1=4 au_a4=6","Droit de cité difficile":"au_a5=4","Taxe d'entrée":"au_a1=2 au_a4=5","Auberges de route":"au_a1=2 au_a3=5","Quarantaine":"au_a1=4 au_a4=7","Le cri avant d'approcher":"au_a1=2 au_a4=2 s","L'épreuve de force à l'arrivée":"au_a1=7 s","Pleurs de bienvenue":"au_a1=1 s","L'invité ne remercie pas":"au_a1=1 s","Trois tasses":"au_a1=1 s","Le nez contre le nez":"au_a1=1 s","Défi à l'arrivée":"au_a1=7 s"},
+especes:{"Aucun contact":"au_c1=1","Des légendes seulement":"au_c1=2","Des gens comme nous":"au_c1=4 au_c2=1","Des cousins":"au_c1=4 au_c2=2","Des voisins utiles":"au_c1=4 au_c3=1","Des alliés de longue date":"au_c1=4 au_c3=2","Des rivaux":"au_c1=4 au_c2=7","Des êtres inquiétants":"au_c1=3 au_c2=5 au_c3=4","Des modèles":"au_c1=4 au_c2=3","Des inférieurs":"au_c1=4 au_c2=6","Des ennemis":"au_c1=4 au_c2=8 au_c3=5","Des conjoints possibles":"au_c1=4 au_c4=4","Sujets d'un même empire":"au_c1=5 au_c3=7 au_c6=2","Quartiers voisins":"au_c1=5 au_c3=4","Main-d'œuvre recherchée":"au_c1=4 au_c3=3","Objet d'étude":"au_c1=4 au_c2=4 au_c3=6"},
+conflit:{"La parole en cercle":"ju_b1=1","Le départ":"ju_b1=2","La compensation":"ju_b1=5","Le duel réglé":"ju_b1=6 ju_b5=1","Le duel de chants":"ju_b1=6 ju_b5=4","L'arbitre extérieur":"ju_b1=3","La vengeance réglée":"ju_b1=7 ju_b3=1","Le jugement d'un chef":"ju_b1=9 ju_c1=2","L'épreuve":"ju_b1=8 ju_c2=6","La moquerie":"ju_b1=4","Le silence":"ju_b1=4 ju_d1=4","Le mariage":"ju_b1=7 ju_b4=3","Le tribunal":"ju_b1=9 ju_c1=5 ju_c2=1","Le duel codifié":"ju_b1=6 ju_b5=1","Le procès public":"ju_b1=9 ju_c3=1","L'appel au souverain":"ju_b1=9 ju_c4=3","L'amende":"ju_b1=5 ju_d1=2","Le conseil du métier":"ju_b1=9 ju_c1=6","Le bannissement écrit":"ju_b1=9 ju_d1=5","Duel à la massue réglé":"ju_b1=6 ju_b5=3 s","La lance dans la cuisse":"ju_b1=7 ju_b3=2 s","L'eau bouillante":"ju_b1=8 ju_c2=6 s","Bagarre générale annuelle":"ju_b1=6 ju_b5=6 s","Assis devant sa porte":"s","Le tas de porcs":"ju_b1=5 s","Duel avant la bataille":"gu_b2=4 s","Mis hors la loi":"ju_d1=6","Bouche de pierre pour dénoncer":"ju_b1=9 ju_c1=9 ju_c3=3 s","Ennemi nourri avant d'être tué":"gu_c2=5 s","Poème qui tue une réputation":"ju_b1=6 ju_b5=4 s"},
+echanges:{"Presque aucun":"ec_c1=1","Le don attendu":"ec_c1=2","Le partenaire attitré":"ec_c1=2 ec_c2=3","La foire annuelle":"ec_c1=5 ec_c3=1","De proche en proche":"ec_c1=4 ec_c2=2","Le tribut":"ec_c1=6","Les expéditions":"ec_c1=4 ec_c2=4","Les caravanes":"ec_c1=4 ec_c2=5","Le marché permanent":"ec_c1=5 ec_c3=3","Le monopole":"ec_c1=4 ec_c4=5","Le défi de dons":"ec_c1=7","Marché réglé":"ec_c1=5 ec_c5=4 ec_d4=3","Monnaie frappée":"ec_c1=5 ec_d1=8","Lettres de change":"ec_c1=5 ec_d1=9","Compagnies de marchands":"ec_c1=5 ec_c4=7","Comptoirs lointains":"ec_c1=5 ec_c2=8","Corvée":"ec_c1=3 ec_b1=3","Greniers de l'État":"ec_c1=3 ec_a4=4","Foires franches":"ec_c1=5 ec_c3=1","Deux colliers en sens inverse":"ec_c1=2 ec_c2=3 s","Jade contre plumes":"ec_c1=4 s","Pierres-monnaies":"ec_c1=4 ec_d1=10 s","Coquillages comptés":"ec_c1=5 ec_d1=4","Sel en barres":"ec_c1=5 ec_d1=5","Cuivres brisés":"ec_c1=7 s","Coquillages de mille kilomètres":"ec_c1=2 ec_c2=2 s","Lingots en forme d'épée":"ec_c1=4 ec_d1=7 s","Vin contre esclaves":"ec_c1=4 ec_d1=11 s","Bourse":"ec_c1=5 ec_d1=12 s","Poids tous identiques":"ec_c1=5 ec_d4=3 s","Monnaie trop lourde":"ec_d1=7 s","Dette payable dans l'autre monde":"s","La flèche décide du propriétaire":"ec_a3=1 s","Poids en forme de proverbes":"ec_c1=5 ec_d1=7 s","Étoffes-monnaies":"ec_c1=5 ec_d1=6"},
+forme:{"Esprits partout":"di_a1=1","Maîtres des animaux":"di_a1=3","Culte des ancêtres":"di_a1=2","Totems":"di_a1=1 s","Force diffuse":"di_a1=4","Plusieurs dieux":"di_a1=5","Un dieu dominant":"di_a1=6","Un dieu unique":"di_a1=7","Deux principes opposés":"di_a1=8","Couple primordial":"di_a1=5 di_a2=2 s","Créateur parti":"di_a1=7 di_a3=4 di_a4=1","Astres":"di_a1=9","Héros divinisés":"di_a1=11","Terre vivante":"di_a1=10","Voie sans dieu":"di_a1=12","Doute organisé":"di_a1=13","Dieux de la cité":"di_a1=5 di_a2=4","Cour céleste":"di_a1=5 di_a2=3","Cultes à mystères":"di_a1=5 or_b3=3","Religion du livre":"di_a1=7 di_b1=5","Religion d'un sauveur":"di_a1=7 di_b1=4 di_b2=2","Religion de délivrance":"di_a1=12 di_b3=5","Syncrétisme":"di_a1=5 di_b4=4","Dieu horloger":"di_a1=7 di_a4=1","Philosophie devenue foi":"di_a1=12 di_b1=7","Dieu du souverain":"di_a1=6","Deux moitiés du monde":"di_a1=8","Religion des grands masques":"di_a1=1 di_a3=5 s","Culte du bateau à venir":"s","Dieux nés des vivants":"di_a1=5 s","Mille petits dieux et aucun grand":"di_a1=5 di_a2=6","Religion des profondeurs":"di_a1=1 di_a3=3 s","Mère des bêtes et des ventres":"di_a1=3 s","Dieux sans temples":"di_a1=5 pr_c1=1 s","Foi réformée":"di_a1=7 di_b4=3"},
+ame:{"Une seule âme":"mo_a1=2","Deux âmes":"mo_a1=3","Plusieurs âmes":"mo_a1=4","L'âme est le souffle":"mo_a1=2 mo_a2=1","L'âme est dans le sang":"mo_a1=2 mo_a2=2","L'âme est dans les os":"mo_a1=2 mo_a2=3","L'âme est le nom":"mo_a1=2 mo_a2=4","L'âme est l'ombre":"mo_a1=2 mo_a2=5","Âme partagée":"mo_a1=5","Âme double animale":"mo_a1=3 mo_a2=10","Âme prêtée":"mo_a1=2 mo_a3=3","L'âme se gagne":"mo_a1=2 mo_a3=4","Pas d'âme":"mo_a1=1","Âme-papillon":"mo_a1=2 mo_a4=2 s","Trois âmes et sept souffles":"mo_a1=4 s","Âme dans le foie":"mo_a1=2 mo_a2=6","Âme au sommet du crâne":"mo_a1=2 mo_a2=7","Âme extérieure":"mo_a1=2 mo_a2=9","Âme perdue par frayeur":"mo_a1=2 mo_a4=3"},
+apres:{"Rien":"mo_b1=1","Rejoindre les ancêtres":"mo_b1=5","Renaître dans la famille":"mo_b1=3 mo_b3=1","Renaître n'importe où":"mo_b1=3 mo_b3=3","Renaître selon ses actes":"mo_b1=3 mo_b3=4 mo_b4=2","Un pays semblable":"mo_b1=2 mo_b2=4","Un long voyage":"mo_b1=2 mo_b4=7","Un jugement":"mo_b1=2 mo_b4=2","Rester sur place":"mo_b1=4","Devenir étoile":"mo_b1=2 mo_b2=2","Retourner à la terre":"mo_b1=6","Se fondre dans le tout":"mo_b1=6","Errer, si le rite manque":"mo_b1=2 mo_b4=4 mo_b5=3","Selon la façon de mourir":"mo_b1=2 mo_b2=7 mo_b4=3","Attendre un réveil":"mo_b1=7","Une lumière à rejoindre":"mo_b1=6","Le pays à l'envers":"mo_b1=2 mo_b2=5","Descendre avec les poissons":"mo_b1=2 mo_b2=3 s","Neuf épreuves":"mo_b1=2 mo_b2=1 mo_b4=7 s","Labourer les champs du ciel":"mo_b1=2 mo_b2=4 s","La salle des guerriers":"mo_b1=2 mo_b4=3 s","Devenir ancêtre au bout d'un temps":"mo_b1=5 mo_b4=4","Colibri ou papillon":"mo_b1=3 mo_b3=3 mo_b4=3 s","Le pont étroit":"mo_b1=2 mo_b4=2 s","Sous la colline":"mo_b1=2 mo_b2=6 s"},
+funerailles:{"Mise en terre":"mo_c1=1","Mise en terre assis":"mo_c1=1 s","Sous les pierres":"mo_c1=1 mo_c4=2 s","Dans une grotte":"mo_c1=7","Crémation":"mo_c1=2","Exposé aux oiseaux":"mo_c1=4","Sur une plateforme":"mo_c1=4 s","Dans un arbre":"mo_c1=4 s","Confié à l'eau":"mo_c1=3","Laissé à la forêt":"mo_c1=5","Os rassemblés":"mo_c1=7 mo_c5=3 mo_c6=3","Corps conservé":"mo_c1=6","Tombeau monumental":"mo_c1=7 mo_c4=4","Partage symbolique":"mo_c1=2 s","Selon le rang":"mo_c1=8 mo_c4=3","Jarre enterrée":"mo_c1=1 s","Bateau enterré":"mo_c1=1 mo_c3=2 mo_c4=4 s","Pirogue sur pilotis":"mo_c1=4 s","Momie enfumée":"mo_c1=6 s","Tronc debout peint":"mo_c5=3 s","Glace ou neige":"mo_c1=5","Sable et silence":"mo_c1=1 mo_c4=1","Charnier commun festif":"mo_c1=1 mo_c5=3 mo_c6=3 s","Autel portatif":"mo_c1=2 s","Fosse d'ocre":"mo_c1=1 mo_c3=4 s","Urne-maison":"mo_c1=2 s","Tombeau de marbre à l'antique":"mo_c1=7 mo_c4=4 s","Chien dans la tombe":"mo_c1=1 mo_c3=5 s","Festin de tortues au bord de la fosse":"mo_c1=1 mo_c3=3 s","Stèle-immeuble":"mo_c1=1 mo_c4=4 s","Armée d'argile":"mo_c1=7 mo_c3=7 mo_c4=4 s","Tout-petit dans l'arbre":"mo_c1=8 s","Cercueil posé à ciel ouvert":"mo_c1=4 s","Sarcophage debout dans la falaise":"mo_c1=7 s","Petites pyramides serrées":"mo_c1=7 mo_c4=4 s"},
+morale:{"Les dieux s'en moquent":"co_a1=4 di_a4=1","Les ancêtres":"co_a1=2","Un dieu juge":"co_a1=1 co_a3=4","L'équilibre":"co_a1=3 co_a2=5","La pureté":"co_a2=3","L'honneur":"co_a1=4 co_a2=4","L'interdit brisé":"co_a2=6","Le regard des autres":"co_a1=4 co_a3=2","L'intention":"co_a2=1","Les conséquences":"co_a2=2","La souffrance":"co_a2=7","La dette":"co_a2=8","Un texte":"co_a1=5","La fonction":"co_a1=3 co_a2=9","Une loi inscrite en chacun":"co_a1=6 co_a3=5","La grâce":"co_a1=1 co_b3=8","La raison":"co_a1=7","Le cœur pesé contre une plume":"co_a1=1 co_a3=4 s"},
+punition:{"Aucune":"co_b1=1","La maladie":"co_b1=2","Le gibier s'en va":"co_b1=3 co_b2=3","La catastrophe":"co_b1=4 co_b2=3","La descendance paie":"co_b1=7 co_b2=2","Après la mort":"co_b1=8","Dans la vie suivante":"co_b1=9","Par les vivants":"co_b1=10","La honte":"co_b1=5","L'oubli":"co_b1=6","L'errance":"co_b1=12","La réparation suffit":"co_b3=2","La faute se transfère":"co_b3=7","Un lieu de peine":"co_b1=8","Pénitence fixée":"co_b3=5","Exclusion des fidèles":"co_b1=11","Rachat en argent":"co_b3=6","Trois morts pour une faute":"co_b1=10 s"},
+transmission:{"Rites rares et marquants":"or_b2=1","Rites fréquents":"or_b2=2","En famille":"or_b1=1","De maître à élève":"or_b1=2","Par les conteurs":"or_b1=3","Par la transe":"or_b1=7","Par des chants":"or_b1=4","Par des images":"or_b1=5 or_b3=2","Par un texte sacré":"or_b1=6 or_b2=2","Par des missionnaires":"or_b1=9 or_b5=4","Par paliers secrets":"or_b3=3","Par des écoles rivales":"or_b1=6 or_b4=4 or_c4=5","Par le livre imprimé":"or_b1=6 or_b4=1","Par des prédicateurs":"or_b1=9","Par le théâtre sacré":"or_b1=8","Par le calendrier":"or_b1=11"},
+servir:{"Tout le monde":"or_a1=1","Les anciens":"or_a1=2 or_a2=2","Celui qui a été appelé":"or_a1=2 or_a3=1","Les femmes":"or_a1=2 or_a2=3","Les hommes":"or_a1=2 or_a2=4","Une lignée":"or_a1=3 or_a2=5 or_a3=3","Ceux qui portent un signe":"or_a1=2 or_a3=2","Ceux qui renoncent":"or_a1=3 or_a2=9 or_a5=4","Des gens formés":"or_a1=3 or_a3=4","Le chef":"or_a1=2 or_a2=6","Des étrangers":"or_a1=3 or_a2=7","Chacun son tour":"or_a1=2 or_a3=6","Des enfants":"or_a1=2 or_a2=8","Des fonctionnaires":"or_a1=4 or_a3=8 or_a4=4","Ceux qui achètent la charge":"or_a1=3 or_a3=9","Des élus de la communauté":"or_a1=3 or_a3=7","Celui qui connaît le texte":"or_a1=3 or_a3=4"},
+pouvoir:{"Religion des opprimés":"or_c2=3","Religion des puissants":"or_c2=2","Le temple banquier":"or_c3=5,6","Terres du sacré":"or_c3=3"},
+autres:{"On ignore qu'il y en a":"or_d1=1","Chacun les siennes":"or_d1=2 or_d2=1","On adopte":"or_d1=2 or_d2=2","On traduit":"or_d1=3","Curiosité savante":"or_d1=4 or_d2=6","Pitié":"or_d1=5","Secret":"or_d1=2 or_d2=10","Conversion douce":"or_d1=5 or_d2=3","Conversion forcée":"or_d1=5 or_d2=4","Rejet":"or_d1=6","Persécution":"or_d1=5 or_d2=7","Impôt des non-croyants":"or_d1=5 or_d2=5","Dispute savante réglée":"or_d1=5 or_d2=6 s","Guerre sainte":"or_d1=5 or_d2=8","Réforme intérieure":"or_d1=5 or_d2=11","Paix des partis":"or_d1=5 or_d2=1 s","Foi cachée":"or_d1=5 or_d2=9","Inviter les dieux de l'ennemi":"or_d1=2 or_d2=2 s","Toutes les prières utiles":"or_d1=2 or_d2=1 s","Collectionner les dieux":"or_d1=3 or_d2=2 s"}};
+/* où vont les spécificités : anciennes listes, puis familles des traditions */
+const SPLISTE={egalite:'so',roles:'so',anciens:'so',filiation:'fa',mariage:'fa',residence:'fa',enfants:'fa',etrangers:'au',especes:'au',conflit:'ju',echanges:'ec',forme:'di',ame:'mo',apres:'mo',funerailles:'mo',morale:'co',punition:'co',transmission:'or',servir:'or',pouvoir:'or',autres:'or'};
+const SPNOM={egalite:'Rangs',roles:'Femmes et hommes',anciens:'Anciens',filiation:'Parenté',mariage:'Unions',residence:'Foyer',enfants:'Enfants',etrangers:'Accueil',especes:'Autres espèces',conflit:'Disputes et peines',echanges:'Façons d\'échanger',forme:'Formes particulières',ame:'L\'âme',apres:'Après la mort',funerailles:'Tombes et funérailles',morale:'Bien et mal',punition:'Fautes',transmission:'Transmission',servir:'Serviteurs du sacré',pouvoir:'Place dans la société',autres:'Face aux autres croyances'};
+const SPFAM={'Chasse et pêche':'na','Territoire et déplacement':'na','Guerre et honneur':'gu','Guerre des États':'gu','Hospitalité et échange':'au','Famille et lignée':'fa','Artisanat et savoir-faire':'ex','Savoirs':'ex','Savants et livres':'ex','Corps et caractère':'qu','Nourriture':'qu','Mort et ancêtres':'pa','Temps et mémoire':'ex','Rang et groupes':'so','Rapport à la nature':'na','Champs et villages':'na','Troupeaux et steppe':'na','Mer et grands voyages':'na','Identité':'es','Ville et métiers':'so','État et loi':'ju','Cour et grandes maisons':'so','Peuples sous un empire':'au'};
+/* contradictions : liste=numéro */
+const ALI={'egalite:Égalité stricte':'so_a1=1','egalite:Castes fermées':'so_a1=5','etrangers:Refus':'au_a1=5','etrangers:Accueil chaleureux':'au_a1=1','especes:Aucun contact':'au_c1=1','especes:Des légendes seulement':'au_c1=2','conflit:Le tribunal':'ju_c2=7',"ame:Pas d'âme":'mo_a1=1',"ame:L'âme est dans les os":'mo_a2=3','apres:Renaître selon ses actes':'mo_b3=4','apres:Un jugement':'mo_b4=2','apres:Rien':'mo_b1=1','funerailles:Crémation':'mo_c1=2','funerailles:Exposé aux oiseaux':'mo_c1=4','morale:Un dieu juge':'co_a3=4','punition:Après la mort':'co_b1=8','forme:Voie sans dieu':'di_a1=12','servir:Une lignée':'or_a2=5','servir:Des gens formés':'or_a3=4','servir:Tout le monde':'or_a1=1','filiation:Par la mère':'fa_a1=1','filiation:Par le père':'fa_a1=2','roles:Hommes au premier plan':'so_c2=2','roles:Femmes au premier plan':'so_c2=3'};
+const CONTRE=[['so_a1=1','so_b1=3','tous égaux, mais beaucoup de non-libres'],['so_a1=1','so_a6=4','tous égaux, mais un écart de richesse immense'],['so_a1=1','so_c1=3','tous égaux, sauf entre femmes et hommes'],['so_a1=1','ju_a2=2','tous égaux, mais la règle dépend du rang'],['gu_a1=1','ethos1:Belliqueux','un peuple belliqueux qui évite la guerre'],['gu_a1=1','ethos1:Conquérant','un peuple conquérant qui évite la guerre'],['gu_a1=1','gu_d1=2','on évite la guerre, mais on admire le guerrier'],['gu_d1=5','ethos1:Belliqueux','un peuple belliqueux qui méprise le guerrier'],['au_a1=5','au_a5=5','on chasse l\'étranger, mais il peut rester librement'],['au_a1=5','ethos1:Hospitalier','un peuple hospitalier qui chasse l\'étranger'],['na_c3=4','na_b1=1','on ne tue aucune bête, mais on vit de la chasse'],['na_c3=4','na_b1=2','on ne tue aucune bête, mais on vit de la pêche'],['na_c3=4','qu_a1=1','on ne tue aucune bête, mais on mange de la viande'],['na_c3=4','qu_a1=2','on ne tue aucune bête, mais on mange du poisson'],['na_a2=5','na_a3=3','on épuise le milieu, mais on protège des lieux'],['ec_a4=1','ec_a1=8','aucune réserve chez des cultivateurs'],['ec_c1=1','au_b1=3','presque pas d\'échanges, mais ils règlent les rapports avec les voisins'],['ec_a2=1','ec_e1=4','tout circule, mais on accumule'],['ec_a2=1','so_a6=4','tout circule, mais l\'écart de richesse est immense'],['ec_d3=4','ec_d3=3','prêter pour gagner est permis et interdit'],['so_a1=1','ec_a3=4','tous égaux, mais on ne partage pas la nourriture'],['fa_b3=1','fa_b5=1','les époux choisissent, mais ils sont promis dès l\'enfance'],['fa_b7=5','fa_b2=2','une union qui dure tant que cela va, mais sans séparation possible'],['fa_b7=5','fa_b2=3','une union de quelques saisons, mais sans séparation possible'],['fa_b7=1','fa_b2=1','une union pour la vie, mais on se sépare librement'],['fa_b4=2','fa_b4=3','hors du clan et dans le groupe'],['fa_a1=1','fa_e1=2','la lignée passe par la mère, mais les biens vont aux fils'],['fa_a1=2','fa_e1=3','la lignée passe par le père, mais les biens vont aux filles'],['fa_a1=2','fa_e1=6','la lignée passe par le père, mais on hérite de l\'oncle maternel'],['qu_c1=1','qu_d3=3','on ne cache presque rien, mais la nudité se cache'],['qu_c1=4','qu_d3=1','tout est couvert, mais la nudité est ordinaire'],['ex_a1=6','ex_a2=1','les livres gardent le savoir, mais il ne passe que par la parole'],['ex_a4=1','ethos1:Inventif','un peuple inventif qui refuse la nouveauté'],['ex_a4=1','ethos1:Avide de nouveau','un peuple avide de nouveau qui refuse la nouveauté'],['di_a1=12','di_a4=3','rien à prier, mais un regard qui voit tout'],['di_a1=12','co_a1=1','rien à prier, mais le divin dit ce qui est bien'],['di_a1=7','di_a1=5','un seul dieu et plusieurs dieux'],['di_a1=7','di_a1=6','un seul dieu et un dieu au-dessus des autres'],['di_a4=1','co_a3=4','un sacré indifférent qui voit pourtant la faute'],['di_a4=1','co_a1=1','un sacré indifférent qui dit pourtant ce qui est bien'],['mo_a1=1','mo_b1=2','aucune âme, mais on va ailleurs'],['mo_a1=1','mo_b1=3','aucune âme, mais on revient vivre'],['mo_b1=1','di_a1=2','les morts ne deviennent rien, mais on vénère les ancêtres'],['mo_b1=1','co_b1=8','rien après la mort, mais on y paie ses fautes'],['mo_b1=1','co_b1=12','rien après la mort, mais on y erre'],['mo_c1=2','mo_b1=7','le corps brûlé attend un réveil'],['or_a1=1','or_c4=3','aucun spécialiste, mais un chef de la foi'],['or_d1=1','or_d3=3','on ignore les autres croyances, mais quitter la foi est puni'],['or_b2=1','pr_a2=1','des rites rares, mais chaque jour'],['pr_c2=4','di_a6=1','le montrer est interdit, mais on sait à quoi il ressemble'],['pr_a4=5','co_a2=7','offrir des personnes, quand la souffrance est la faute']];
+/* guerre (gu_a1) / non libres (so_b1) / métiers (so_e1) des cultures prêtes. De mémoire, à vérifier ; « - » : inconnu ou trop débattu */
+const PRETS2=`egypte-ancienne 4/2/4;mesopotamie 4/2/4;vallee-de-l-indus -/-/4;minoens -/-/4;cucuteni-trypillia -/-/2;catal-hoyuk -/-/2;natoufiens -/-/1;magdaleniens -/-/1;grecs 4/3/4;spartiates 4/3/3;romains 5/3/4;etrusques 4/3/4;celtes 4/2/3;vikings 4/2/2;scythes 4/2/3;mongols 5/2/2;perses-achemenides 5/2/4;nabateens 2/2/3;garamantes 3/2/3;aksoum-et-ethiopie 4/2/3;mali-et-songhai 5/3/4;benin-et-yoruba 4/2/4;grand-zimbabwe -/-/3;dogon 2/-/3;san 1/1/1;maasai 4/1/2;himba 2/-/1;chine-imperiale 4/2/4;japon-feodal 4/2/4;jomon -/-/2;ainous 3/2/1;inde-classique 4/2/4;khmers 5/3/4;na-du-yunnan 2/2/2;toraja 3/2/2;kalash 2/-/2;sames 1/1/1;tchouktches-et-peuples-de-siberie 3/2/1;inuits 2/1/1;haidas-et-voisins 4/2/2;iroquois 4/2/1;lakotas 4/1/1;hopi-et-pueblos 2/1/2;cahokia -/-/3;mayas 4/2/4;azteques 5/2/4;incas 5/2/4;caral -/-/3;moche 4/-/4;chachapoyas 3/-/2;tupi-guaranis 4/2/1;polynesiens 4/2/3;maoris 4/2/2;rapa-nui 3/2/2;trobriandais 3/1/2;aborigenes-d-australie 3/1/1;guanches 3/-/2;byzantins 4/2/4;ottomans 5/2/4;venise 4/2/4;islande-medievale 3/2/2;cosaques 4/-/2;pheniciens-et-carthage 4/2/4;hittites 5/2/4;assyriens 5/2/4;hebreux 4/2/3;koush-et-meroe 4/2/4;touaregs 4/2/3;akan 4/2/4;kongo 4/2/3;zoulous 5/2/2;swahili 2/3/4;pygmees-aka-et-mbuti 1/1/1;arabes-abbassides 4/2/4;germains 4/2/2;slaves-et-rus 4/2/3;france-medievale 4/2/4;tibetains 3/2/3;coree-de-joseon 2/3/4;vietnamiens 4/2/4;javanais 4/2/4;ifugao 3/2/2;papous 4/1/2;fidjiens 4/2/2;micronesiens 3/1/2;olmeques -/-/3;teotihuacan -/-/4;muiscas 4/2/3;mapuches 4/2/2;yanomami 3/1/1;navajos 3/2/2;comanches 4/2/1;gravettiens -/-/1;batisseurs-de-megalithes -/-/2;hauts-elfes 2/1/4;elfes-sylvains 2/1/2;elfes-mers 2/1/4;gnomes 1/1/3;nains-montagnes 2/1/4;hobbits 1/1/2;nains-collines 2/1/3;royaume-chevaliers 4/2/4;cavaliers-plaines 4/1/2;gens-du-nord 4/2/2;nomades-desert 3/1/2;clans-orcs 4/2/2;orcs-chasseurs 3/1/1;gobelins-bricoleurs 1/1/4;gobelins-grottes 2/1/1;geants-glaces 1/1/1;geants-collines 2/1/2`;
+/* ce que dit déjà le mode de vie */
+const MODE_NA={chasse:'na_b1=1,3 qu_b1=1',peche:'na_b1=2,3',semi:'na_b1=3,1 qu_b1=2',cult:'na_b1=4 qu_b1=3',past:'na_b1=6 qu_b1=1',marc:'na_b1=7',urb:'na_b1=7,4 qu_b1=5'};
+
+</script><script>
 /* Cultures terrestres (25/12/2026, 20 h 18) : une réserve de briques, pas des modèles à copier. Écrit de mémoire par Claude.
    @Nom|période|région|résumé|k (connue) ou m (moins connue). Puis une brique par ligne :
    champ:Option existante        ou        champ:Nom|phrase|conditions  (option nouvelle, repère = nom de la culture)
@@ -4883,8 +5552,10 @@ for(const[t,txt]of[['culture',CULTURE],['religion',RELIGION],['trait',PIECE],['c
 /* cultures terrestres : chaque brique renvoie à une option, ou en crée une */
 const TER=[];for(const l of TERRE.trim().split('\n')){if(!l)continue;if(l[0]=='@'){const p=l.slice(1).split('|');TER.push({n:p[0],per:p[1],ou:p[2],d:p[3],connue:p[4]=='k',b:[]});continue}
  const i=l.indexOf(':'),[k,g='']=l.slice(0,i).split('#'),p=l.slice(i+1).split('|'),c=CH[k],t=TER.at(-1);let o=c.ops.find(x=>x.id==slug(p[0]));if(!o&&p.length>1){o={id:slug(p[0]),n:p[0],d:p[1],g,r:t.n,...conds(p[2])};c.ops.push(o)}t.b.push([k,slug(p[0]),p.length>1])}
+let F={},OPT={};
 /* ---- arbre du pouvoir (pouvoir.js) : chaque question est une liste ; elle ne s'ouvre que si les réponses d'avant l'appellent */
-const PO=k=>/^(po|lo)_/.test(k),SPF={};
+const PO=k=>/^(po|lo)_/.test(k),MEC=k=>/^[a-z]{2}_[a-z]\d/.test(k),SPF={};
+const PRISE=new Set;
 {const liste=(k,lab,max,gr,src,aide='',sec='Pouvoir')=>CH[k]={k,lab,sec,max,dom:'Organisation',aide,src:src||k,ops:[],fam:[],gr};
  for(const q of['b1','b2','b3','c1','c2','d1','e1','e2','e3','f1'])liste('lo_'+q,CH['po_'+q].lab+' (niveau local)',CH['po_'+q].max,"L'étage local",'po_'+q);
  liste('po_sp','Spécificités du pouvoir',99,'Les spécificités','','Facultatives. Elles donnent de la couleur sans rien changer au mécanisme.');
@@ -4892,32 +5563,53 @@ const PO=k=>/^(po|lo)_/.test(k),SPF={};
  CH.pouvoir.lab='Sa place dans la société';CH.pouvoir.ops=CH.pouvoir.ops.filter(o=>!LIENS[o.n]);
  const P=ORD.culture.filter(PO),i=P.indexOf('po_k5')+1;P.splice(i,0,...Object.keys(CH).filter(k=>k.startsWith('lo_')));P.push('po_sp');
  ORD.culture=ORD.culture.filter(k=>!PO(k)&&k!='decide');ORD.culture.splice(ORD.culture.indexOf('filiation'),0,...P);ORD.religion.splice(ORD.religion.indexOf('pouvoir'),0,'re_n1','re_n2');
- for(const[q,g,l]of SPECS){SPF['po_'+q]=g;CH.po_sp.fam.push(g);for(const n of l){let o=[...CH.traditions.ops,...CH.decide.ops].find(o=>o.n==n);if(o)CH.traditions.ops=CH.traditions.ops.filter(x=>x!=o);else if(n[0]=='É')o={id:slug(n),n,d:'On le soulève, on pourra le lâcher.',r:'Peuples germaniques',...conds('+tribu,O ~6')};else throw Error('spécificité sans option : '+n);CH.po_sp.ops.push({...o,g})}}
+ for(const[q,g,l]of SPECS){SPF['po_'+q]=g;CH.po_sp.fam.push(g);for(const n of l){let o=[...CH.traditions.ops,...CH.decide.ops].find(o=>o.n==n);if(o)PRISE.add(o);else if(n[0]=='É')o={id:slug(n),n,d:'On le soulève, on pourra le lâcher.',r:'Peuples germaniques',...conds('+tribu,O ~6')};else throw Error('spécificité sans option : '+n);CH.po_sp.ops.push({...o,g})}}
  CH.traditions.fam=CH.traditions.fam.map(g=>g=='Pouvoir et rang'?'Rang et groupes':g);CH.traditions.doms['Rang et groupes']=CH.traditions.doms['Pouvoir et rang'];for(const o of CH.traditions.ops)if(o.g=='Pouvoir et rang')o.g='Rang et groupes';
  for(const c of CONTRAIRES)for(const i of[0,1])c[i]={'decide:Un roi ou une reine':'po_b2:Roi ou reine','decide:Un chef héréditaire':'po_e1:Une règle de naissance, automatique','pouvoir:Le chef est sacré':'re_n1:Celui qui dirige est sacré'}[c[i]]||(c[i].startsWith('traditions:')&&CH.po_sp.ops.some(o=>o.n==c[i].slice(11))?'po_sp:'+c[i].slice(11):c[i])}
+/* ---- les autres arbres (arbres.js) : mêmes listes, condition d'ouverture écrite dans la question */
+const TITRE={},OLDK=[...Object.keys(VERS),'traditions'],VO=['mariage',...Object.keys(VERS).filter(k=>k!='mariage')],SPT={};
+{const T=[];let S,gr='',q;for(const l of ARBRES.trim().split('\n')){if(!l)continue;const p=l.slice(1).split('|');
+ if(l[0]=='!'){S={n:p[0],x:p[1],dom:p[2],t:p[3],ks:[]};T.push(S);TITRE[S.x]=S.n}
+ else if(l[0]=='%'){gr=l.slice(1);if(gr=='Les spécificités'){const k=S.x+'_sp';CH[k]={k,lab:'Spécificités : '+S.n.toLowerCase(),sec:S.n,max:99,dom:S.dom,aide:'Facultatives. Elles donnent de la couleur sans rien changer au mécanisme.',src:k,ops:[],fam:[],doms:{},gr};S.ks.push(k)}}
+ else if(l[0]=='>'){const c=CH[l.slice(1)];c.sec=S.n;c.gr=gr;S.ks.push(c.k)}
+ else if(l[0]=='@'){const k=S.x+'_'+p[0];q=CH[k]={k,lab:p[1].replace(/ \?/g,'\u00a0?'),sec:S.n,max:+p[2],dom:p[3]||S.dom,aide:p[4]||'',si:p[5]||'',src:k,ops:[],fam:[],gr};S.ks.push(k)}
+ else for(const x of l.split(' ; ')){const c=(x.match(/\{(.*)\}/)||[])[1]||'',t=x.replace(/\s*\{.*\}/,'').trim(),d=/^(Outils|Non|Rien|Oui) : /.test(t)?t.indexOf(' : '):t.indexOf(' : '),n=d<0?t:t.slice(0,d),ph=d<0?'':t.slice(d+3);
+  const tard=/[+](\S+)/.exec(c)?.[1].split(',').every(y=>['etat','cite','urb','marc'].includes(y));q.ops.push({id:slug(n),n,d:ph&&ph[0].toUpperCase()+ph.slice(1)+(/[.!?]$/.test(ph)?'':'.'),g:'',r:'',...conds(c&&!/[~=]/.test(c)&&!tard?c+' ~1':c)})}}
+ /* spécificités : ce que les anciennes listes n'expriment pas en réponses, et les traditions par famille */
+ const met=(x,g,o,dom)=>{const c=CH[x+'_sp'];if(!c.fam.includes(g)){c.fam.push(g);if(dom)c.doms[g]=dom}if(!c.ops.some(y=>y.id==o.id))c.ops.push({...o,g})};
+ for(const k in VERS)for(const o of CH[k].ops){const v=VERS[k][o.n];if((v==null||/(^| )s$/.test(v))&&!(k=='pouvoir'&&LIENS[o.n]))met(SPLISTE[k],SPNOM[k],o,CH[k].dom)}
+ for(const o of CH.traditions.ops)if(!PRISE.has(o)){SPT[o.id]=SPFAM[o.g];met(SPFAM[o.g],o.g,o,CH.traditions.doms?.[o.g])}
+ const po=ORD.culture.filter(PO);ORD.culture=T.filter(S=>S.t=='culture').flatMap(S=>S.x=='so'?[...S.ks,...po]:S.ks);ORD.religion=T.filter(S=>S.t=='religion').flatMap(S=>S.ks);
+ const nom=x=>{const m=/^([a-z]{2}_\w+)=(\d+)$/.exec(x);return m?m[1]+':'+CH[m[1]].ops[m[2]-1].n:x};CONTRAIRES.push(...CONTRE);
+ for(const c of CONTRAIRES)for(const i of[0,1]){let x=ALI[c[i]]||c[i];if(x.startsWith('traditions:')){const o=CH.traditions.ops.find(o=>o.n==x.slice(11));x=SPT[o.id]+'_sp:'+o.n}c[i]=nom(x)}
+ for(const k of[...ORD.culture,...ORD.religion])if(MEC(k)&&!PO(k)&&CH[k].max>1)for(const o of CH[k].ops)if(/^(Rien|Aucune?|Non|Personne|À rien|De rien|Très peu|On ne paie pas|Peu importe|Oui|On ne peut pas|La question n'a pas de sens|Jamais)\b(?! les petits|, par choix)/.test(o.n))SEULS.push(k+':'+o.n)}
+/* « a1:2,3 & b1:!1 / c1:+ » */
+const ouvre=(f,k)=>{const x=k.slice(0,2);return CH[k].si.split('/').some(g=>g.split('&').every(t=>{const m=/^\s*(?:([a-z]{2})_)?(\w+):(\+|!?)([\d,]*)\s*$/.exec(t),v=NUM(f,(m[1]||x)+'_'+m[2]),l=m[4].split(',').map(Number);return m[3]=='+'?v.length>0:m[3]=='!'?!v.some(y=>l.includes(y)):v.some(y=>l.includes(y))}))};
+const VI=Object.fromEntries(Object.entries(VERS).map(([k,m])=>[k,Object.fromEntries(Object.entries(m).map(([n,x])=>[slug(n),x]))]));
 const OLD=Object.fromEntries(Object.entries({...VIEUX}).map(([n,x])=>[slug(n),x])),OLDR=Object.fromEntries(Object.entries(LIENS).map(([n,x])=>[slug(n),x])),SPE=new Set(CH.po_sp.ops.map(o=>o.id));
 /* numéro d'une réponse dans sa question (0 : réponse ajoutée par Romain), et questions ouvertes */
 const NUM=(f,k)=>(f.choix[k]||[]).map(s=>CH[CH[k].src].ops.findIndex(o=>o.id==s.id)+1);
-function pose(f,k){if(!PO(k)||k=='po_sp')return true;const loc=k.startsWith('lo_'),q=k.slice(3),v=x=>NUM(f,(loc?'lo_':'po_')+x),a=(x,...n)=>v(x).some(y=>n.includes(y));
+function pose(f,k){if(CH[k].si)return ouvre(f,k);if(!PO(k)||k=='po_sp')return true;const loc=k.startsWith('lo_'),q=k.slice(3),v=x=>NUM(f,(loc?'lo_':'po_')+x),a=(x,...n)=>v(x).some(y=>n.includes(y));
  if(loc&&!(NUM(f,'po_k5')[0]==2&&pose(f,'po_k5')))return false;const jam=!loc&&a('a1',1),tous=a('b1',5),l=q[0];
  if(jam&&!/^(a[134]|g\d|j3|n1|o\d)$/.test(q))return false;if(tous&&(l=='e'||l=='f'||q=='b5'||q=='j1'||q=='j2'))return false;
  switch(q){case'b2':return a('b1',1,2,6);case'b3':return a('b1',3,4,5,6);case'b4':return a('b1',2,3,4,5,6);case'e2':case'e3':return a('e1',2);case'e4':case'e5':return a('e1',6,7,8,9,10);case'e6':return a('e1',12,13);case'e7':return a('e1',2,5,14);case'f2':return a('f1',1,2,3);case'i2':return v('i1').some(x=>x!=1);case'j2':return !a('f1',7)||v('j1').some(x=>x!=1);case'n2':return a('a1',4)}
  return l=='k'?a('a2',2,3,4):l=='l'?a('a1',4):true}
-const mx=(f,k)=>k.endsWith('o_b2')&&NUM(f,k[0]+'o_b1')[0]!=2?1:CH[k].max;
+const mx=(f,k)=>/^[pl]o_b2$/.test(k)&&NUM(f,k[0]+'o_b1')[0]!=2?1:CH[k].max;
 /* réponses écrites « e1=2 d1=2,8 » : elles remplissent sans rien remplacer */
-function repond(ch,t,pre='po_',note){for(const x of t.split(' ')){const[q,l]=x.split('=');if(!l)continue;const k=pre+q,c=CH[k];if(ch[k]?.length)continue;ch[k]=l.split(',').map(n=>CH[c.src].ops[n-1]).map(o=>({id:o.id,n:o.n,t:o.d,dom:'Organisation'}));if(note&&/^(b2|b3|e1|n1|n2)$/.test(q)){ch[k][0].note=note;note=''}}return note}
+function repond(ch,t,pre='po_',note,disc){for(const x of t.split(' ')){const[q,l]=x.split('=');if(!l)continue;const k=pre+q,c=CH[k],L=ch[k]||[];if(L.length&&c.max<2)continue;const N=l.split(',').map(n=>CH[c.src].ops[n-1]).filter(o=>!L.some(z=>z.id==o.id)).map(o=>({id:o.id,n:o.n,t:o.d,dom:c.dom}));if(!N.length||L.length+N.length>c.max)continue;
+ if(note&&(pre||1)&&!/^(a1|b1)$/.test(pre?q:'')){N[0].note=note;note=''}if(disc){N[0].disc=true;disc=false}ch[k]=[...L,...N]}return note}
 /* anciennes fiches : « Qui décide », traditions du pouvoir et lien de la religion passent dans l'arbre */
-function versArbre(ch,rel){const sp=s=>{const l=ch.po_sp??=[];if(!l.some(z=>z.id==s.id))l.push(s)},opt=(id,s)=>{const o=CH.po_sp.ops.find(o=>o.id==id);sp({...s,id,n:o.n,t:o.d,dom:'Organisation'})};
+function versArbre(ch){const sp=(s,x='po')=>{const l=ch[x+'_sp']??=[],o=CH[x+'_sp'].ops.find(o=>o.id==s.id);if(!l.some(z=>z.id==s.id))l.push(o&&s.det==null?{...s,n:o.n,t:o.d}:s)},opt=(id,s)=>{const o=CH.po_sp.ops.find(o=>o.id==id);sp({...s,id,n:o.n,t:o.d,dom:'Organisation'})};
  for(const s of ch.decide||[]){const v=OLD[s.id];if(!v){sp(s);continue}if(!v.includes('a1='))repond(ch,'a1='+(/^(le-meilleur-chasseur-du-moment|chef-pour-la-duree-de-la-guerre)$/.test(s.id)?2:4));let n=repond(ch,v,'po_',s.note);if(/ s$/.test(v)){opt(s.id,n?{note:n}:{});n=''}if(/sElevé$/.test(v))opt('eleve-sur-un-bouclier',{});if(n)sp({...s});else if(s.disc){const k=['po_b2','po_b3','po_e1','po_sp'].find(k=>ch[k]?.length);if(k)ch[k][0].disc=true}}
  delete ch.decide;
- if(ch.traditions){for(const s of ch.traditions)if(SPE.has(s.id))sp(s);ch.traditions=ch.traditions.filter(s=>!SPE.has(s.id))}
+ for(const s of ch.traditions||[])sp(s,SPE.has(s.id)?'po':SPT[s.id]||SPFAM[OPT[s.id]?.g||F[s.id.slice(3)]?.fam]||'es');delete ch.traditions;
  if(ch.pouvoir){const r=[];for(const s of ch.pouvoir){const v=OLDR[s.id];if(v)repond(ch,v,'re_',s.note);else r.push(s)}ch.pouvoir=r}
- for(const k of['traditions','pouvoir'])if(ch[k]&&!ch[k].length)delete ch[k];return ch}
-for(const t of TER)t.b=t.b.flatMap(b=>{if(b[0]!='decide'&&b[0]!='pouvoir'&&!(b[0]=='traditions'&&SPE.has(b[1])))return[b];const c=versArbre({[b[0]]:[{id:b[1],n:''}]});return Object.entries(c).filter(([k])=>k!='po_a1').flatMap(([k,l])=>l.map(s=>[k,s.id,b[2]&&k=='po_sp']))});
+ for(const k of VO)if(ch[k]){for(const s of ch[k]){const v=VI[k][s.id],x=SPLISTE[k],n=v&&v!='s'?repond(ch,v,'',s.note,s.disc):s.note;if(v==null||/(^| )s$/.test(v)||n)sp(n?{...s,note:n}:(({note,disc,...q})=>v&&v!='s'?q:s)(s),x)}delete ch[k]}return ch}
+for(const t of TER)t.b=t.b.flatMap(b=>{if(b[0]!='decide'&&!OLDK.includes(b[0]))return[b];const c=versArbre({[b[0]]:[{id:b[1],n:''}]});return Object.entries(c).filter(([k])=>k!='po_a1').flatMap(([k,l])=>l.map(s=>[k,s.id,b[2]&&k.endsWith('_sp')]))});
 ORD.ensemble=[...ORD.trait,...ORD.culture,...ORD.religion];
 const ord=f=>ORD[f.type=='piece'?f.nature:f.type],P_=f=>f.type=='piece',TYP=f=>P_(f)?(f.nature=='trait'?'Trait':'Ensemble'):f.type=='religion'?'Religion':'Culture',CL=f=>P_(f)?'pce':f.type=='religion'?'rel':'';
 /* vue essentielle : une dizaine de listes ; une liste déjà remplie reste toujours visible */
-const ESS={culture:['ethos1','admire','egalite','po_a1','po_b1','po_b2','po_b3','po_d1','po_e1','po_f1','po_h3','mariage','etrangers','cuisine','habitat','deuil','traditions'],religion:['forme','puissances','origine','apres','funerailles','morale','rites','specialistes','interdits','principes']};
+const ESS={culture:['ethos1','admire','so_a1','so_c1','po_a1','po_b1','po_b2','po_b3','po_d1','po_e1','po_f1','po_h3','ju_b1','fa_a1','fa_b1','fa_c1','ec_c1','gu_a1','au_a1','qu_b1','na_b1','cuisine','habitat','deuil'],religion:['di_a1','puissances','di_a4','origine','mo_b1','mo_c1','co_a1','co_b1','or_a1','specialistes','or_b1','rites','interdits','principes']};
 const ess=f=>!P_(f)&&f.vue!='tout',possibles=f=>ess(f)?ord(f).filter(k=>ESS[f.type].includes(k)||f.choix[k]?.length):ord(f),ouvertes=(f,l)=>l.filter(k=>pose(f,k)||f.choix[k]?.length),visibles=f=>ouvertes(f,possibles(f)),dansT=(f,s)=>s=='Essentiel'?possibles(f):ord(f).filter(k=>CH[k].sec==s),dans=(f,s)=>ouvertes(f,dansT(f,s));
 const secs=f=>['Cadre',...ess(f)?['Essentiel']:new Set(ord(f).map(k=>CH[k].sec)),'Bilan'];
 /* code de la fiche : tiré de son identifiant, il ne change jamais et ne sert qu'une fois */
@@ -4934,11 +5626,13 @@ function ecarts(a,b){const o=[];for(const k of ord(b)){const x=a.choix[k]||[],y=
 function blocV(f){const V=versions(f),i=V.indexOf(f),av=V[i-1],d=av&&ecarts(av,f),dt=V.map(x=>lireAn(x.date)??x.cadre.periode),flou=V.length>1&&dt.some((x,j)=>x===''||dt.indexOf(x)!=j);
  return`<div class="bil"><h3>Versions dans le temps</h3><p class="soft">La même ${f.type=='religion'?'religion':'culture'} à plusieurs époques, sous le même code. La simulation passera de l'une à l'autre.</p>${V.length>1?`<div class="menu" style="padding:12px 0 0">${V.map(x=>x==f?`<p><b>${E(quand(x))}</b> : cette fiche</p>`:`<button data-a="versv" data-v="${E(x.id)}">${E(quand(x))}</button>`).join('')}</div>`:''}${flou?'<p class="flag">Deux versions ont la même époque, ou une n\'en a pas : donne une période ou une année à chacune.</p>':''}
  <label class="lab" style="margin-top:10px">Année d'entrée dans la simulation<input id="date" placeholder="Facultatif, par exemple −8000" value="${E(f.date||'')}" style="margin-top:4px;font-weight:400"></label><button class="lnk" data-a="vers">Nouvelle version à une autre époque</button></div>${av?`<div class="bil"><h3>Depuis la version précédente</h3><p class="soft">${E(quand(av))}</p>${d.length?`<ul>${d.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="soft">Aucun choix n\'a changé.</p>'}</div>`:''}`}
-let db=null,pret=false,F={},OPT={},cur=null,tab=0,sale=new Set(),enc={},minut={},OA={},encO={},bloque=false;
+let db=null,pret=false,cur=null,tab=0,sale=new Set(),enc={},minut={},OA={},encO={},bloque=false;
 const libre=()=>({espece:'',region:'',lieu:null,milieux:[],periode:'',mode:'',taille:'',precis:false,acquis:[]});
 function ops(k){const c=CH[CH[k].src],o=[];for(const x of c.ops){const v=OPT[c.k+'--'+x.id];if(v?.off)continue;o.push(v?{...x,n:v.n||x.n,d:v.d??x.d,mod:true}:x)}
- for(const[i,v]of Object.entries(OPT))if(v.perso&&(v.champ==c.k||(c.k=='po_sp'&&v.champ=='decide')))o.push({id:i,n:v.n,d:v.d||'',g:v.g||'',perso:true,plus:[],moins:{},sup:[],acq:[],ep:0});
+ for(const[i,v]of Object.entries(OPT))if(v.perso&&(v.champ==c.k||(c.k.endsWith('_sp')&&spDe(v.champ,v.g)==c.k)))o.push({id:i,n:v.n,d:v.d||'',g:v.g||'',perso:true,plus:[],moins:{},sup:[],acq:[],ep:0});
  for(const p of Object.values(F))if(!p.tmp&&P_(p)&&p.nature=='trait'&&p.liste==c.k&&p.nom&&p.id!=cur)o.push(pieceOpt(p));return o}
+/* où se range ce qui était dans une ancienne liste */
+const spDe=(k,g)=>k=='decide'?'po_sp':k=='traditions'?(SPFAM[g]||'es')+'_sp':SPLISTE[k]?SPLISTE[k]+'_sp':'';
 const pieceOpt=p=>{const q=p.exige||[],k=p.cadre;return{id:'pc-'+p.id,n:p.nom,d:p.resume||'',g:p.fam||'',piece:p.id,plus:[k.espece,...k.milieux,k.mode,k.taille].filter(Boolean),moins:{},sup:[],acq:q,ep:q.length?Math.max(...q.map(eacq)):0}};
 /* texte complet d'une pièce, recopié dans la fiche qui la prend : chaque culture garde sa version */
 const detail=f=>[...ord(f).filter(k=>f.choix[k]?.length&&CH[k].k.startsWith('p_')).map(k=>CH[k].lab+' : '+f.choix[k].map(s=>s.n+(s.note?' ('+s.note+')':'')).join(', ')),f.quoi&&'Description : '+f.quoi,f.variantes&&'Variantes : '+f.variantes,f.exclut&&'Exclut : '+f.exclut].filter(Boolean).join('\n');
@@ -4952,7 +5646,7 @@ function avis(f,k,o){const c=f.cadre,t=[c.espece,...c.milieux,c.mode,c.taille].f
  const m=c.precis&&!P_(f)?o.acq.filter(a=>!c.acquis.includes(a)):[];return{nat,sur,manque:m}}
 function alertes(f,k,s){const o=brut(k,s.id),r=[];if(o){const a=avis(f,k,o);r.push(...a.sur);if(a.manque.length)r.push('Acquis absent du cadre : '+liste(a.manque).join(', ')+'.')}
  for(const[b,why]of KC[k+':'+s.id]||[]){const i=b.indexOf(':'),kk=b.slice(0,i);const y=(f.choix[kk]||[]).find(z=>z.id==b.slice(i+1));if(y)r.push('Contredit « '+y.n+' » ('+CH[kk].lab+') : '+why+'.')}
- if(!pose(f,k))r.push('Cette question ne se pose plus avec tes autres réponses.');if(/o_b2$/.test(k)&&f.choix[k].length>mx(f,k))r.push('Deux dirigeants choisis, mais « Combien sont-ils ? » ne dit pas deux.');
+ if(!pose(f,k))r.push('Cette question ne se pose plus avec tes autres réponses.');if(/^[pl]o_b2$/.test(k)&&f.choix[k].length>mx(f,k))r.push('Deux dirigeants choisis, mais « Combien sont-ils ? » ne dit pas deux.');
  if(SEUL.has(k+':'+s.id)&&f.choix[k].length>1)r.push('Va mal avec les autres choix de cette liste.');
  if(k=='ethos2'&&f.choix.ethos1?.[0]?.id==s.id)r.push('Identique à l\'ethos principal.');return r}
 function cadreAvis(f){const c=f.cadre,r=[];if(c.espece&&c.region&&!CHEZ[c.espece].includes(c.region))r.push(`Les ${ESP[c.espece]} vivent au départ en ${CHEZ[c.espece].map(x=>REG[x]).join(' et ')} : il faudra une migration pour les amener ici.`);
@@ -4966,7 +5660,7 @@ const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),1
 function tissu(col,rel,pce){const n=col.length*2,H=10,p=pce?['#7a5200','#f2bb22','#fff','#b0223a']:rel?['#2a348c','#f2bb22','#5f7be0','#fff']:['#b0223a','#f2bb22','#e8657a','#fff'];let s=`<rect width="${n}" height="${H}" fill="${pce?'#4f3500':rel?'#1a2061':'#7d1227'}"/>`;
  col.forEach((v,i)=>{if(!v){s+=`<path d="M${i*2+1} 0V${H}" stroke="#fff" stroke-opacity=".22" stroke-width=".12"/>`;return}const h=hash(v);for(let y=0;y<H/2;y++)for(let x=0;x<2;x++){const q=(h>>>(y*2+x)*3)&7;if(q>1){const c=p[q%4];for(const yy of[y,H-1-y])s+=`<rect x="${i*2+(yy>4?1-x:x)}" y="${yy}" width="1.02" height="1.02" fill="${c}"/>`}}});
  return[`0 0 ${n} ${H}`,s]}
-const fils=f=>{const o=[];let q=-1;for(const k of ord(f)){const t=(f.choix[k]||[]).map(x=>x.id).join();if(!PO(k))o.push(t);else if(q<0)q=o.push(t)-1;else o[q]+=t}return o};
+const fils=f=>{const o=[],q={};for(const k of ord(f)){const t=(f.choix[k]||[]).map(x=>x.id).join(),g=/^[a-z]{2}_/.test(k)&&CH[k].sec+CH[k].gr;if(!g)o.push(t);else if(!(g in q))q[g]=o.push(t)-1;else o[q[g]]+=t}return o};
 const trame=(f,h)=>{const[v,s]=tissu(fils(f),f.type=='religion',P_(f));return`<svg class="weave" height="${h}" viewBox="${v}" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`};
 /* ---- enregistrement */
 let mt;function dire(t){const m=$('msg');m.textContent=t;try{m.hidePopover();m.showPopover()}catch{}clearTimeout(mt);mt=setTimeout(()=>{try{m.hidePopover()}catch{}},3800)}
@@ -4997,10 +5691,10 @@ addEventListener('online',()=>{if(cur&&sale.has(cur))etatE('Enregistrement…');
 addEventListener('offline',()=>{if(cur&&sale.has(cur))etatE(local());attente()});
 /* ---- accueil */
 function accueil(){cur=null;attente();rappel();$('ed').hidden=true;$('home').hidden=false;const all=Object.values(F).sort((a,b)=>b.maj-a.maj),q=slug($('q').value),t=$('ft').value,e=$('fe').value;
- const src=all.length?all.slice(0,3):[];const cols=[];if(src.length)for(const f of src)cols.push(...fils(f).slice(0,Math.ceil(33/src.length)));else for(let i=0;i<17;i++)cols.push('fil'+Math.min(i,16-i));
+ const src=all.length?all.slice(0,3):[];const cols=[];if(src.length)for(const f of src)cols.push(...fils(f).slice(0,Math.ceil(48/src.length)));else for(let i=0;i<17;i++)cols.push('fil'+Math.min(i,16-i));
  const[v,s]=tissu(cols,all[0]?.type=='religion',all[0]&&P_(all[0]));$('tissu').setAttribute('viewBox',v);$('tissu').setAttribute('preserveAspectRatio',innerWidth>700?'xMidYMid slice':'none');$('tissu').innerHTML=s;$('filt').hidden=!all.length;{const n=all.filter(f=>f.etat=='brouillon').length,b=$('menb');b.hidden=n<2;b.textContent=`Supprimer plusieurs brouillons (${n})`}
  const l=all.filter(f=>(!t||f.type==t)&&(!e||f.etat==e)&&(!q||slug([f.nom,f.resume,code(f),f.sim,ESP[f.cadre.espece],...Object.values(f.choix).flat().map(x=>x.n)].join(' ')).includes(q)));
- $('cards').innerHTML=!pret&&!all.length?'<p class="soft">Ouverture de la réserve…</p>':l.map(f=>{const c=f.cadre,d=aDisc(f).length;return`<div class="cw"><button class="card ${CL(f)}" data-a="open" data-v="${E(f.id)}">${trame(f,56)}<div><h3>${E(f.nom||'Sans nom')}</h3><p>${TYP(f)}${[P_(f)&&f.nature=='trait'&&CH[f.liste].lab,ESP[c.espece],REG[c.region],PER[c.periode]?.[0]].filter(Boolean).map(x=>' · '+E(x)).join('')}</p><p class="soft">${f.tmp?'<b>Pas encore gardée</b> · ':''}${code(f)}${!P_(f)&&versions(f).length>1?` · version ${versions(f).indexOf(f)+1} sur ${versions(f).length}`:''} · ${ETATS[f.etat]} · ${P_(f)?rempli(f)+(rempli(f)>1?' listes remplies':' liste remplie'):`${visibles(f).filter(k=>f.choix[k]?.length).length} sur ${visibles(f).length} listes`}${d?` · ${d} à discuter`:''}</p></div></button>${f.etat=='brouillon'?`<button class="lnk sup" data-a="supc" data-v="${E(f.id)}" aria-label="Supprimer ${E(f.nom||'la fiche sans nom')}">Supprimer</button>`:''}</div>`}).join('')||`<p class="empty">${all.length?'Aucune fiche ne correspond.':'La réserve est vide. Commence par une culture, une religion ou une simple pièce : tu peux laisser l\'espèce, la région et la période de côté.'}</p>`}
+ $('cards').innerHTML=!pret&&!all.length?'<p class="soft">Ouverture de la réserve…</p>':l.map(f=>{const c=f.cadre,d=aDisc(f).length;return`<div class="cw"><button class="card ${CL(f)}" data-a="open" data-v="${E(f.id)}">${trame(f,56)}<div><h3>${E(f.nom||'Sans nom')}</h3><p>${TYP(f)}${[P_(f)&&f.nature=='trait'&&CH[f.liste].lab,ESP[c.espece],REG[c.region],PER[c.periode]?.[0]].filter(Boolean).map(x=>' · '+E(x)).join('')}</p><p class="soft">${f.tmp?'<b>Pas encore gardée</b> · ':''}${code(f)}${!P_(f)&&versions(f).length>1?` · version ${versions(f).indexOf(f)+1} sur ${versions(f).length}`:''} · ${ETATS[f.etat]} · ${P_(f)?rempli(f)+(rempli(f)>1?' réponses':' réponse'):`${visibles(f).filter(k=>f.choix[k]?.length).length} sur ${visibles(f).length} questions`}${d?` · ${d} à discuter`:''}</p></div></button>${f.etat=='brouillon'?`<button class="lnk sup" data-a="supc" data-v="${E(f.id)}" aria-label="Supprimer ${E(f.nom||'la fiche sans nom')}">Supprimer</button>`:''}</div>`}).join('')||`<p class="empty">${all.length?'Aucune fiche ne correspond.':'La réserve est vide. Commence par une culture, une religion ou une simple pièce : tu peux laisser l\'espèce, la région et la période de côté.'}</p>`}
 /* ---- éditeur */
 function ouvrir(id,t=0){const a=F[cur];if(a?.tmp&&cur!=id)vierge(a)?jeter(a):adopter(a);cur=id;tab=t;$('home').hidden=true;$('ed').hidden=false;editeur();scrollTo(0,0)}
 function editeur(){const f=F[cur];if(!f)return accueil();const S=secs(f);$('ed').className=CL(f);
@@ -5012,7 +5706,7 @@ function corps(){const f=F[cur],S=secs(f),s=S[tab];let h='';
  if(s=='Cadre'){const c=f.cadre,o=Object.values(F).filter(x=>x.id!=f.id);h=`<div class="fl"><h3>En une phrase</h3><textarea id="resume" placeholder="Ce qu'on retient de ${P_(f)?'cette pièce':f.type=='religion'?'cette religion':'ce peuple'}">${E(f.resume)}</textarea></div>${P_(f)?cadrePiece(f):''}
  <div class="fl"><h3>Le cadre</h3><p class="soft">Tout est facultatif. Le cadre trie les listes et signale ce qui surprend.</p><div class="pr"><button class="pick" data-a="carte"><span>${c.lieu?'Changer de lieu sur la carte':'Choisir le lieu sur la carte'}</span></button>${HZ('hzc','lieu')}</div>${c.lieu?`<div class="take">${E(c.lieu.d)}<br><button class="lnk" data-a="nolieu">Oublier ce lieu</button></div>`:''}<div class="g2">${sel('espece','Espèce',ESP,c.espece)}${sel('region','Région',REG,c.region)}${sel('periode','Période',PER,c.periode)}${sel('mode','Mode de vie',MOD,c.mode)}${sel('taille','Taille de la société',TAI,c.taille)}${o.length?`<label>Reprendre le cadre de<select id="repr"><option value="">Choisir une fiche</option>${o.map(x=>`<option value="${E(x.id)}">${E(nomV(x))}</option>`).join('')}</select></label>`:''}</div></div>
  <div class="fl" id="per">${infoP(c,P_(f))}</div><div class="fl"><h3>Milieux</h3><div class="pr1">${HZ('hzc','milieux')}</div>${puces('milieux',MIL,c.milieux)}</div>${P_(f)?`<div class="fl"><h3>Ce qu'elle demande</h3><p class="soft">Techniques sans lesquelles elle ne peut pas exister.</p><div class="pr1">${HZ('hzc','exige')}</div>${puces('exige',ACQ,f.exige||[])}</div>`:`<div class="fl"><h3>Techniques et acquis</h3><p class="soft">Si tu les précises, les options qui demandent autre chose ne sont plus proposées.</p><div class="chips"><label><input type="checkbox" id="precis" ${c.precis?'checked':''}>Je précise les acquis</label>${HZ('hzc','acquis')}</div>${c.precis?puces('acquis',ACQ,c.acquis):''}</div>`}<div id="cav"></div>`}
- else if(s=='Bilan')h=bilan(f);else h=(s=='Pouvoir'?arbre(f):dans(f,s).map(k=>(k=='po_a1'?'<p class="soft" style="padding-top:18px">Le pouvoir, en quelques questions. Chaque réponse ouvre les suivantes.</p>':'')+`<div class="fl" id="f-${k}">${champ(f,k)}</div>`).join(''))+(s=='Essentiel'?`<div class="fl"><p class="soft">Les autres listes sont facultatives. Tu peux les ouvrir à tout moment, rien n'est perdu en changeant de vue.</p><button class="lnk" data-a="vue" data-v="tout">Ouvrir toutes les listes</button></div>`:'');
+ else if(s=='Bilan')h=bilan(f);else h=(s!='Essentiel'&&CH[dansT(f,s)[0]]?.gr?arbre(f,s):dans(f,s).map((k,i,l)=>(s=='Essentiel'&&CH[k].sec!=CH[l[i-1]]?.sec?`<h2 class="tit">${E(CH[k].sec)}</h2>`:'')+`<div class="fl" id="f-${k}">${champ(f,k)}</div>`).join(''))+(s=='Essentiel'?`<div class="fl"><p class="soft">Les autres questions sont facultatives. Tu peux les ouvrir à tout moment, rien n'est perdu en changeant de vue.</p><button class="lnk" data-a="vue" data-v="tout">Ouvrir toutes les questions</button></div>`:'');
  $('corps').innerHTML=(s=='Bilan'?'':'<div class="hz" id="hz"></div>')+h+(tab<S.length-1?`<button class="next pri" data-a="tab" data-v="${tab+1}">Suite : ${S[tab+1]}</button>`:'<div class="next"></div>');if(s=='Cadre')cav();hz()}
 /* la période choisie : description, repère, techniques proposées */
 const techP=k=>Object.keys(ACQ).filter(a=>eacq(a)<=rangP(k));
@@ -5022,25 +5716,25 @@ function cadrePiece(f){const c=CH[f.liste],gr=t=>[...new Set(ORD[t].map(k=>CH[k]
  return(f.nature=='trait'?`<div class="fl"><h3>Où la ranger</h3><p class="soft">Elle apparaîtra dans cette liste quand tu rempliras une culture ou une religion.</p><div class="g2"><label>Liste<select id="pliste">${gr('culture')}${gr('religion')}</select></label>${c.fam.length?`<label>Famille<select id="pfam"><option value="">Sans famille</option>${c.fam.map(g=>`<option ${g==f.fam?'selected':''}>${E(g)}</option>`).join('')}</select></label>`:''}</div></div>`:'')+aire('quoi','Ce que c\'est',f.quoi,'Comment cela se passe, geste après geste')+aire('variantes','Variantes',f.variantes,'Ce qui change d\'un lieu ou d\'un groupe à l\'autre')+aire('exclut','Ce qu\'elle exclut',f.exclut,'Avec quoi elle ne peut pas aller')}
 const cav=()=>{$('cav').innerHTML=cadreAvis(F[cur]).map(x=>`<p class="flag">${E(x)}</p>`).join('')};
 /* le pouvoir : une partie repliable par étape de l'arbre */
-let PLI=null;
-function arbre(f){const L=dans(f,'Pouvoir'),G=[...new Set(L.map(k=>CH[k].gr))];PLI??=new Set([G[0]]);return'<p class="soft" style="padding:18px 0">Réponds dans l\'ordre qui te plaît. Chaque réponse ouvre ou ferme les questions suivantes, et tu peux en laisser vides.</p>'+G.map(g=>{const l=L.filter(k=>CH[k].gr==g),n=l.filter(k=>f.choix[k]?.length).length;return`<details class="part" data-g="${E(g)}" ${PLI.has(g)?'open':''}><summary><b>${E(g)}</b><span class="soft">${g=='Les spécificités'?(f.choix.po_sp||[]).length||'facultatif':n+' sur '+l.length}</span></summary>${l.map(k=>`<div class="fl" id="f-${k}">${champ(f,k)}</div>`).join('')}</details>`}).join('')}
-document.addEventListener('toggle',e=>{const g=e.target.dataset?.g;if(g&&PLI){if(e.target.open)PLI.add(g);else PLI.delete(g)}},true);
+const PLI={};
+function arbre(f,s){const L=dans(f,s),G=[...new Set(L.map(k=>CH[k].gr))],P=PLI[s]??=new Set([G[0]]);return'<p class="soft" style="padding:18px 0">Réponds dans l\'ordre qui te plaît. Chaque réponse ouvre ou ferme les questions suivantes, et tu peux en laisser vides.</p>'+G.map(g=>{const l=L.filter(k=>CH[k].gr==g),n=l.filter(k=>f.choix[k]?.length).length;return`<details class="part" data-s="${E(s)}" data-g="${E(g)}" ${P.has(g)?'open':''}><summary><b>${E(g)}</b><span class="soft">${g=='Les spécificités'?(f.choix[l[0]]||[]).length||'facultatif':n+' sur '+l.length}</span></summary>${l.map(k=>`<div class="fl" id="f-${k}">${champ(f,k)}</div>`).join('')}</details>`}).join('')}
+document.addEventListener('toggle',e=>{const d=e.target.dataset,P=d?.g&&PLI[d.s];if(P){if(e.target.open)P.add(d.g);else P.delete(d.g)}},true);
 /* le lien pouvoir et sacré se dit une fois : la religion lit ses cultures, la culture peut lire sa religion */
 function lien(f,k){const q=k.slice(3);if(q!='n1'&&q!='n2'||P_(f))return'';if(k[0]=='r')return Object.values(F).filter(x=>x.type=='culture'&&(x.liens||[]).includes(f.id)&&x.choix['po_'+q]?.length).map(x=>`<div class="take">Chez « ${E(x.nom||'Sans nom')} » : ${E(x.choix['po_'+q][0].n)}</div>`).join('');
  return f.choix[k]?.length?'':(f.liens||[]).map(i=>F[i]).filter(x=>x?.choix['re_'+q]?.length).map(x=>`<div class="take">Sa religion « ${E(x.nom||'Sans nom')} » dit : ${E(x.choix['re_'+q][0].n)}<br><button class="lnk" data-a="lien" data-v="${E(x.id+'|'+q)}">Reprendre</button></div>`).join('')}
 function champ(f,k){const c={...CH[k],max:mx(f,k)},l=f.choix[k]||[],m=f.melange&&F[f.melange];let h=`<h3>${E(c.lab)}</h3>${c.aide?`<p class="soft">${E(c.aide)}</p>`:''}<div class="pr"><button class="pick" data-a="pick" data-v="${k}"><span>${c.max==1?(l.length?'Changer':'Choisir'):l.length?(c.max>20?'Ajouter ou retirer':`${l.length} sur ${c.max} au plus`):c.max>20?'Choisir une ou plusieurs réponses':`Choisir jusqu'à ${c.max}`}</span></button>${HZ('hzl',k)}</div>${lien(f,k)}${SPF[k]&&!P_(f)?`<button class="lnk" data-a="spec" data-v="${k}">Spécificités${(x=>x.length?' : '+E(x.join(', ')):'')((f.choix.po_sp||[]).filter(s=>brut('po_sp',s.id)?.g==SPF[k]).map(s=>s.n))}</button>`:''}`;
- h+=l.map((s,i)=>{const o=brut(k,s.id),al=alertes(f,k,s);return`<div class="sel" data-k="${k}" data-i="${i}"><b>${E(s.det!=null?s.n:o?.n||s.n)}</b><button class="x" data-a="rm" aria-label="Retirer ${E(s.n)}">Retirer</button><p class="full">${E(s.det!=null?s.t||'':o?.d||s.t||'')}</p>${s.det?`<details class="full"><summary>Voir la pièce</summary><p class="det">${E(s.det)}</p></details>`:''}${change(s)?`<div class="full take">La pièce a changé depuis. Cette fiche garde sa version.<br><button class="lnk" data-a="pmaj">Mettre à jour ici</button></div>`:''}${al.length?`<div class="full">${al.map(x=>`<p class="flag">${E(x)}</p>`).join('')}</div>`:''}<div class="full acts">${garde(s)?'':'<span class="soft hs">Tiré au hasard</span><button class="lnk" data-a="hzg">Garder ce choix</button>'}<button class="lnk" data-a="note">${s.note?'Ma version':al.length?'Justifier ou préciser':'Préciser'}</button><button class="lnk ${s.disc?'on':''}" data-a="disc" aria-pressed="${!!s.disc}">${s.disc?'À discuter : oui':'À discuter'}</button>${P_(f)||s.det!=null||(PO(k)&&k!='po_sp')||k.startsWith('re_')?'':'<button class="lnk" data-a="extr">En faire une pièce</button>'}</div><textarea class="full" data-n ${s.note?'':'hidden'} aria-label="Ma version de ${E(s.n)}" placeholder="Ta version, son origine, ses exceptions">${E(s.note||'')}</textarea></div>`}).join('');
+ h+=l.map((s,i)=>{const o=brut(k,s.id),al=alertes(f,k,s);return`<div class="sel" data-k="${k}" data-i="${i}"><b>${E(s.det!=null?s.n:o?.n||s.n)}</b><button class="x" data-a="rm" aria-label="Retirer ${E(s.n)}">Retirer</button><p class="full">${E(s.det!=null?s.t||'':o?.d||s.t||'')}</p>${s.det?`<details class="full"><summary>Voir la pièce</summary><p class="det">${E(s.det)}</p></details>`:''}${change(s)?`<div class="full take">La pièce a changé depuis. Cette fiche garde sa version.<br><button class="lnk" data-a="pmaj">Mettre à jour ici</button></div>`:''}${al.length?`<div class="full">${al.map(x=>`<p class="flag">${E(x)}</p>`).join('')}</div>`:''}<div class="full acts">${garde(s)?'':'<span class="soft hs">Tiré au hasard</span><button class="lnk" data-a="hzg">Garder ce choix</button>'}<button class="lnk" data-a="note">${s.note?'Ma version':al.length?'Justifier ou préciser':'Préciser'}</button><button class="lnk ${s.disc?'on':''}" data-a="disc" aria-pressed="${!!s.disc}">${s.disc?'À discuter : oui':'À discuter'}</button>${P_(f)||s.det!=null||MEC(k)?'':'<button class="lnk" data-a="extr">En faire une pièce</button>'}</div><textarea class="full" data-n ${s.note?'':'hidden'} aria-label="Ma version de ${E(s.n)}" placeholder="Ta version, son origine, ses exceptions">${E(s.note||'')}</textarea></div>`}).join('');
  if(m){const y=m.choix[k]||[];if(y.length&&y.map(z=>z.id).sort().join()!=l.map(z=>z.id).sort().join())h+=`<div class="take">Chez « ${E(m.nom||'Sans nom')} » : ${E(y.map(z=>z.n).join(', '))}<br><button class="lnk" data-a="take" data-v="${k}">Prendre à la place</button></div>`}return h}
-function maj1(k){const f=F[cur];if(PO(k)){const y=scrollY,p=$('f-'+k)?.closest('details');corps();$('tr').innerHTML=trame(f,64);scrollTo(0,y);return}const e=$('f-'+k);if(e)e.innerHTML=champ(f,k);$('tr').innerHTML=trame(f,64);hz()}
-function recalc(){const s=secs(F[cur])[tab];if(s!='Cadre'&&s!='Bilan')for(const k of dans(F[cur],s))if(!PO(k)&&!$('f-'+k)?.contains(document.activeElement))maj1(k)}
+function maj1(){const f=F[cur],y=scrollY;corps();$('tr').innerHTML=trame(f,64);scrollTo(0,y)}
+function recalc(){const s=secs(F[cur])[tab];if(s!='Cadre'&&s!='Bilan')maj1()}
 function demandes(f){const a=new Set(f.exige||[]),m=[];for(const[k,l]of Object.entries(f.choix))for(const s of l){const o=brut(k,s.id);o?.acq.forEach(x=>a.add(x));if(o?.sup.length)m.push(liste(o.sup).join(' ou '))}return[...liste([...a]),...new Set(m)]}
-function bilan(f){const al=[];for(const k of ord(f))for(const s of f.choix[k]||[])for(const x of alertes(f,k,s))al.push([k,s,x]);const d=aDisc(f),v=visibles(f).filter(k=>!f.choix[k]?.length),p=f.parent&&F[f.parent],nt=(f.choix.traditions||[]).length;
+function bilan(f){const al=[];for(const k of ord(f))for(const s of f.choix[k]||[])for(const x of alertes(f,k,s))al.push([k,s,x]);const d=aDisc(f),v=visibles(f).filter(k=>!f.choix[k]?.length),p=f.parent&&F[f.parent],nt=ord(f).filter(k=>k.endsWith('_sp')).reduce((a,k)=>a+(f.choix[k]||[]).length,0);
  const ul=(a)=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,rel=Object.values(F).filter(x=>x.type=='religion'),cu=Object.values(F).filter(x=>(x.liens||[]).includes(f.id));
  let h=`<div class="bil"><h3>Code ${code(f)}</h3><p class="soft">Il suit cette fiche partout et ne change jamais. Ses versions dans le temps le partagent. Une copie ou une fille reçoit le sien.</p>${P_(f)?'':`<label class="lab" style="margin-top:10px">Code dans la simulation<input id="sim" placeholder="Vide tant qu'elle n'y est pas entrée" value="${E(f.sim||'')}" style="margin-top:4px;font-weight:400"></label>`}</div>${P_(f)?'':blocV(f)}<div class="bil"><h3>État de la fiche</h3><select id="etat" aria-label="État de la fiche">${Object.entries(ETATS).map(([k,x])=>`<option value="${k}" ${k==f.etat?'selected':''}>${x}</option>`).join('')}</select></div>`;
  h+=`<div class="bil"><h3>À discuter</h3>${d.length?ul(d.map(([k,s])=>`<b>${E(s.n)}</b> (${E(CH[k].lab)})${s.note?' : '+E(s.note):''}`)):'<p class="soft">Rien pour l\'instant.</p>'}</div>`;
  h+=`<div class="bil"><h3>Signalements</h3>${al.length||cadreAvis(f).length?ul([...cadreAvis(f).map(E),...al.map(([k,s,x])=>`<b>${E(s.n)}</b> : ${E(x)}${s.note?' <span class="nat">Précisé.</span>':''}`)]):'<p class="soft">Aucun choix surprenant dans ce cadre.</p>'}</div>`;
  const dm=demandes(f);h+=`<div class="bil"><h3>Ce que la fiche demande au monde</h3>${dm.length?ul(dm.map(E)):'<p class="soft">Aucune condition particulière.</p>'}</div>`;
- if(!P_(f))h+=`<div class="bil"><h3>${ess(f)?'Listes essentielles vides':'Listes vides'}</h3><p>${v.length?E([...v.filter(k=>!PO(k)).map(k=>CH[k].lab),...(n=>n?[`pouvoir : ${n} question${n>1?'s':''} sans réponse`]:[])(v.filter(k=>PO(k)&&k!='po_sp').length)].join(', ')):'Aucune.'}</p><button class="lnk" data-a="vue" data-v="${ess(f)?'tout':'ess'}">${ess(f)?'Ouvrir toutes les listes':"Revenir à l'essentiel"}</button>${f.type=='culture'&&nt<5?`<p class="soft">Traditions fortes : ${nt} pour l'instant, 5 au moins conseillées.</p>`:''}</div>`;
+ if(!P_(f))h+=`<div class="bil"><h3>${ess(f)?'Questions essentielles sans réponse':'Questions sans réponse, par thème'}</h3><p>${v.length?E(ess(f)?v.map(k=>CH[k].lab).join(' ; '):[...new Set(v.map(k=>CH[k].sec))].map(s=>[s,v.filter(k=>CH[k].sec==s&&!k.endsWith('_sp')).length]).filter(x=>x[1]).map(x=>x[0]+' : '+x[1]).join(' ; ')||'Aucune.'):'Aucune.'}</p><button class="lnk" data-a="vue" data-v="${ess(f)?'tout':'ess'}">${ess(f)?'Ouvrir toutes les questions':"Revenir à l'essentiel"}</button><p class="soft">Spécificités choisies : ${nt}.</p></div>`;
  if(p){const df=ord(f).filter(k=>(f.choix[k]||[]).map(z=>z.id).sort().join()!=(p.choix[k]||[]).map(z=>z.id).sort().join());h+=`<div class="bil"><h3>Écart avec « ${E(p.nom||'Sans nom')} »</h3><p>${df.length} listes ont changé${df.length?' : '+E(df.map(k=>CH[k].lab).join(', ')):''}.</p></div>`}
  for(const e of f.ens||[]){const x=F[e];if(!x)continue;const q=manqueEns(f,x);h+=`<div class="bil"><h3>Ensemble « ${E(x.nom||'Sans nom')} »</h3><p>${q.length?'Absents de cette fiche : '+E(q.map(([k,s])=>s.n).join(', ')):'Tous ses choix sont dans la fiche.'}</p>${q.length?`<button class="lnk" data-a="ens2" data-v="${E(e)}">Ajouter ce qui manque</button>`:''}</div>`}
  if(P_(f)){const u=Object.values(F).filter(x=>(x.ens||[]).includes(f.id)||Object.values(x.choix).flat().some(s=>s.id=='pc-'+f.id));h+=`<div class="bil"><h3>Utilisée dans</h3><p>${u.length?E(u.map(x=>x.nom||'Sans nom').join(', ')):'<span class="soft">Aucune fiche pour l\'instant.</span>'}</p></div>`}
@@ -5066,14 +5760,14 @@ function form(o){const s=CH[CH[P.k].src];return`<form class="form" id="of"><inpu
 const domaine=(k,o)=>CH[CH[k].src].doms?.[o?.g]||CH[k].dom;
 /* ---- tirage au hasard (Romain, 26/12) : respecte le cadre et les contradictions ; un choix tiré porte « al » et peut être retiré au sort, un choix fait à la main ou annoté jamais */
 let AVANT=null;const auSort=(l,p=()=>1)=>{let t=l.reduce((a,x)=>a+p(x),0)*Math.random();for(const x of l)if((t-=p(x))<0)return x;return l.at(-1)},garde=s=>!s.al||s.note||s.disc;
-function tirer(f,k){const c={...CH[k],max:mx(f,k)},av=f.choix[k]||[],l=c.max==1?[]:av.filter(garde),n=c.max==1?1:Math.min(c.max-l.length,k=='traditions'?Math.max(1,5-l.length):k=='po_sp'?1:1+Math.floor(Math.random()*3)),pris=new Set(av.map(s=>s.id));if(n<1)return null;
+function tirer(f,k){const c={...CH[k],max:mx(f,k)},av=f.choix[k]||[],l=c.max==1?[]:av.filter(garde),n=c.max==1?1:Math.min(c.max-l.length,k.endsWith('_sp')?1:1+Math.floor(Math.random()*3)),pris=new Set(av.map(s=>s.id));if(n<1)return null;
  const a=(b=>f.choix[b.slice(0,b.indexOf(':'))]?.some(z=>z.id==b.slice(b.indexOf(':')+1))),autre={ethos1:'ethos2',ethos2:'ethos1'}[k];
  const L=ops(k).map(o=>({o,v:avis(f,k,o)})).filter(({o,v})=>!v.sur.length&&!v.manque.length&&!(k=='po_sp'&&!pose(f,Object.keys(SPF).find(q=>SPF[q]==o.g)||''))&&!(KC[k+':'+o.id]||[]).some(([b])=>b.startsWith(k+':')?l.some(z=>k+':'+z.id==b):a(b))&&!(SEUL.has(k+':'+o.id)&&l.length+n>1)&&!(autre&&f.choix[autre]?.[0]?.id==o.id));
  let Q=L.filter(x=>!pris.has(x.o.id));if(!Q.length&&c.max==1)return null;const poids=x=>(x.o.id=='peu-importe'?3:1)*(1+2*x.v.nat.length)*(1+.35*x.o.ep);
  for(let i=0;i<n&&Q.length;i++){const{o}=auSort(Q,poids);l.push({id:o.id,n:o.n,t:o.d,dom:domaine(k,o),al:true,...(o.piece?{det:detail(F[o.piece])}:{})});Q=Q.filter(x=>x.o!=o&&!(KC[k+':'+o.id]||[]).some(([b])=>b==k+':'+x.o.id))}
  return l.some(s=>s.al)?l:null}
 const photo=(f,ks)=>({id:f.id,cadre:copie(f.cadre),exige:copie(f.exige||[]),choix:Object.fromEntries(ks.map(k=>[k,copie(f.choix[k]||[])]))});
-function tirerListes(f,ks){const p=photo(f,ks);let n=0;for(const k of ks){if(!pose(f,k)){if(f.choix[k]?.length&&!f.choix[k].some(garde)){delete f.choix[k];n++}continue}const l=tirer(f,k);if(l){f.choix[k]=l;n++}}if(n){garder(f);AVANT=p}return n}
+function tirerListes(f,ks){const p=photo(f,ks);let n=0;for(const k of ks){if(!pose(f,k)){if(f.choix[k]?.length&&!f.choix[k].some(garde)){delete f.choix[k];n++}continue}const l=tirer(f,k);if(l){f.choix[k]=l;n++}}if(n)for(const k of ord(f))if(f.choix[k]?.length&&!pose(f,k)&&!f.choix[k].some(garde)){p.choix[k]??=f.choix[k];delete f.choix[k]}else if(f.choix[k]?.length>mx(f,k)){const l=f.choix[k].filter(garde);p.choix[k]??=f.choix[k];f.choix[k]=(l.length?l:f.choix[k]).slice(0,Math.max(l.length,mx(f,k)))}if(n){garder(f);AVANT=p}return n}
 /* cadre : chaque élément tient compte de ceux déjà posés */
 const VA={chasse:['fam','bande'],peche:['bande','tribu'],semi:['bande','tribu'],cult:['tribu','chef','cite','etat'],past:['tribu','chef','etat'],marc:['chef','cite','etat'],urb:['cite','etat']};
 function endroit(f){const g=f.cadre.region||auSort(CHEZ[f.cadre.espece]||Object.keys(REG)),l=K.u.map((x,i)=>[i,x]).filter(([,x])=>K.reg[x[0]]==g&&!x[10]);return l.length?zone(auSort(l,([,x])=>x[5]||1)[0],'g'):null}
@@ -5086,7 +5780,7 @@ async function tirerCadre(f,e){const c=f.cadre,tot=k=>!c.periode||(ETAG[k]||0)<=
  if(e=='lieu'||e=='milieux'){try{await charger();const z=e=='milieux'&&c.lieu?zone(c.lieu.u,c.lieu.t):endroit(f);if(z){if(e=='lieu'){c.lieu={u:z.u,t:z.t,us:z.us,d:z.d};c.region=z.r}c.milieux=[...z.mil]}}catch{if(e=='milieux')c.milieux=[auSort(Object.keys(MIL))];else dire('La carte ne s\'est pas chargée. Il faut du réseau la première fois.')}}
  if(e=='acquis'||e=='exige'){const m=c.periode?rangP(c.periode):8,b={cult:'agri',past:'elevage',urb:'ville'}[c.mode],l=Object.keys(ACQ).filter(a=>eacq(a)<=m&&(e=='exige'?Math.random()<.12:a==b||a==c.taille||Math.random()<(eacq(a)<m-1?.95:.65)));if(e=='exige')f.exige=l;else{c.precis=true;c.acquis=l}}}
 const HZ=(e,x)=>`<button class="de" data-a="${e}" data-v="${x}" aria-label="Tirer au hasard">Hasard</button>`;
-function hz(){const e=$('hz'),f=F[cur];if(!e||!f)return;const s=secs(f)[tab],cad=s=='Cadre',al=!cad&&dans(f,s).some(k=>(f.choix[k]||[]).some(x=>!garde(x)));e.innerHTML=`<button data-a="hztout">${cad?'Compléter le cadre au hasard':'Remplir les listes vides au hasard'}</button>${al?'<button class="lnk" data-a="hzre">Relancer les tirages</button>':''}${AVANT?.id==cur?'<button class="lnk" data-a="hzan">Annuler le tirage</button>':''}`}
+function hz(){const e=$('hz'),f=F[cur];if(!e||!f)return;const s=secs(f)[tab],cad=s=='Cadre',al=!cad&&dans(f,s).some(k=>(f.choix[k]||[]).some(x=>!garde(x)));e.innerHTML=`<button data-a="hztout">${cad?'Compléter le cadre au hasard':'Compléter cet onglet au hasard'}</button>${al?'<button class="lnk" data-a="hzre">Relancer les tirages</button>':''}${AVANT?.id==cur?'<button class="lnk" data-a="hzan">Annuler le tirage</button>':''}`}
 /* jamais tirés d'office : l'espèce du chef et le pouvoir local détaillé */
 const auto=k=>k!='po_c7'&&!k.startsWith('lo_');
 async function auHasard(type){const f=neuve(nouveau(type));D.close();for(const e of['espece','lieu','periode','mode','taille'])await tirerCadre(f,e);if(!f.cadre.region)await tirerCadre(f,'region');tirerListes(f,possibles(f).filter(auto));AVANT=null;ouvrir(f.id,1);dire('Fiche tirée au hasard. Garde ce qui te plaît, relance le reste.')}
@@ -5096,7 +5790,7 @@ function choisir(id){const f=F[cur],k=P.k,c={...CH[k],max:mx(f,k)},l=f.choix[k]?
  garder(f);if(c.max==1&&i<0)D.close();else options()}
 /* téléphone : installation, et rappel de sauvegarde quand des fiches ont changé depuis plus d'une semaine */
 function rappel(){const e=$('tel');if(!TEL||!e)return;const deb=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,L=Object.values(F).filter(f=>!f.tmp),d=+localStorage.getItem('cr-sauve')||0,neuf=L.filter(f=>f.maj>d).length,vieux=neuf&&Date.now()-Math.max(d,Math.min(...L.map(f=>f.cree||f.maj)))>6048e5;e.hidden=deb&&!vieux;e.textContent=!deb?'Installe d\'abord l\'outil : bouton Partager de Safari, puis « Sur l\'écran d\'accueil ». Ouvre-le ensuite par son icône. Ce que tu crées dans Safari ne passe pas dans l\'application.':`${neuf} fiche${neuf>1?'s':''} sans sauvegarde depuis plus d'une semaine. Touche « Envoyer et recevoir » en bas de page.`}
-D.addEventListener('close',()=>{if(P&&cur){const k=P.k;P=null;recalc();if(PO(k)||$('f-'+k))maj1(k)}P=null});
+D.addEventListener('close',()=>{if(P&&cur){const k=P.k;P=null;recalc()}P=null});
 /* ---- recherche dans toutes les listes, et cultures terrestres */
 const SYN=['mort defunt funeraille tombe enterr deuil cadavre sepult cercueil cremation','mariage noce union epou couple conjoint fiance','cheval monture cavalier selle','mer ocean marin navire bateau pirogue vague navig','guerre combat bataille guerrier arme','roi reine souverain chef prince trone','enfant bebe nouveau-ne naissance accouch','manger repas nourriture cuisine plat festin','dieu deesse divin divinite','esprit ame fantome','lune nocturne nuit','soleil jour aube','arbre foret bois bosquet','feu flamme foyer braise brule','eau source fleuve riviere lac pluie','animal bete gibier','tatou scarif','vetement habit parure costume tissu etoffe','chanter chant voix','danse danser','musique instrument flute tambour','argent monnaie dette payer','etranger voyageur invite hote hospitalite','ancien vieux vieillard aieul ancetre','ecrire ecriture livre texte','sacrifice offrande offrir','montagne sommet falaise','grotte caverne souterrain','etoile astre ciel','peur courage lache','femme mere epouse','alcool ivresse biere vin fermente','jeu jouer pari','maison habitat hutte tente'].map(x=>x.split(' '));
 const VIDE=new Set('le la les un une des de du d l et ou a au aux en dans sur pour par avec sans qui que se son sa ses ce cette on il elle est'.split(' '));
@@ -5156,7 +5850,7 @@ const manqueEns=(f,x)=>ord(f).filter(k=>!k.startsWith('p_')).flatMap(k=>(x.choix
 function poserEns(f,x){let n=0;const non=[];for(const[k,s]of manqueEns(f,x)){const l=f.choix[k]??=[];if(l.length>=CH[k].max){non.push(CH[k].lab);continue}l.push({...copie(s),disc:false});n++}f.ens=[...new Set([...(f.ens||[]),x.id])];garder(f);
  const hors_=Object.keys(x.choix).filter(k=>x.choix[k].length&&!k.startsWith('p_')&&!ord(f).includes(k)).map(k=>CH[k].lab);
  return`${n} choix ajouté${n>1?'s':''}.${non.length?' Listes déjà pleines, laissées telles quelles : '+[...new Set(non)].join(', ')+'.':''}${hors_.length?' À mettre dans une '+(f.type=='culture'?'religion':'culture')+' : '+hors_.join(', ')+'.':''}`}
-const piece=(nature,x={})=>nouveau('piece',{nature,liste:'traditions',fam:'',quoi:'',variantes:'',exclut:'',exige:[],...x});
+const piece=(nature,x={})=>nouveau('piece',{nature,liste:'es_sp',fam:'',quoi:'',variantes:'',exclut:'',exige:[],...x});
 /* propositions : lues dans modeles.js, copiées dans la réserve seulement quand Romain les prend */
 /* cultures terrestres en entier : briques de terre.js d'abord, puis reelles.js ; ce qu'aucune option ne dit bien va dans les notes */
 {const S1='ethos1/ethos2/admire/groupe/egalite/regles/decide/roles/filiation/mariage/residence/enfants/etrangers/conflit/echanges'.split('/'),L=REELLES.trim().split('\n'),PN=Object.fromEntries(Object.entries(PER).map(([k,x])=>[x[0],k])),AV={};
@@ -5165,22 +5859,23 @@ const piece=(nature,x={})=>nouveau('piece',{nature,liste:'traditions',fam:'',quo
  for(let i=0;i<G.length;i+=3){const[n,cu,pe,d]=G[i].slice(1).split('|'),cs=cu?cu.split(';'):[],t=TER.find(t=>t.n==cs[0]),C={},hors=[],id='rel-'+slug(n);
   let nota='';const mets=(k,x)=>{if(k=='nota')return nota=x;const[a,b='']=x.split('>>');if(b.startsWith('Plutôt'))return hors.push(CH[k].lab+' : '+b.slice(7));const l=C[k]??=[];if(l.length<CH[k].max&&!l.some(y=>slug(y.split('>>')[0])==slug(a)))l.push(x)};
   for(const[k,o]of t?.b||[])if(ORD.religion.includes(k)&&!HORS.includes(o))mets(k,brut(k,o).n);G[i+1].split('/').forEach((x,q)=>x!='-'&&mets(S2[q],x));for(const p of G[i+2].split('|')){const q=p.indexOf(':');for(const x of p.slice(q+1).split(';'))mets(p.slice(0,q),x)}
-  const c={};for(const k of ORD.religion)if(C[k])c[k]=C[k].join(';');for(const x of cs)AV[x]=id;
+  const c={};for(const k of[...ORD.religion,...OLDK])if(C[k])c[k]=C[k].join(';');for(const x of cs)AV[x]=id;
   RELR.push({id,reel:1,type:'religion',nom:n,resume:d,ou:cs.join(', ')||'Sans peuple unique',cadre:{periode:pe||PN[t.per]},c,notes:[nota,hors.length&&'Sans option exacte dans les listes : '+hors.join(' '),'Listes vides : mal connues, ou laissées à ton choix.'].filter(Boolean).join('\n')})}
  MODELES.push(...RELR);
  for(let i=0;i<L.length;i+=3){const[n,mode,taille,mi]=L[i].slice(1).split('|'),j=TER.findIndex(t=>t.n==n),t=TER[j],C={},hors=[],foi=[];
   let nota='';const mets=(k,x)=>{if(k=='nota')return nota=x;const[a,b='']=x.split('>>');if(b.startsWith('Plutôt'))return hors.push(CH[k].lab+' : '+b.slice(7));const l=C[k]??=[];if(l.length<CH[k].max&&!l.some(y=>slug(y.split('>>')[0])==slug(a)))l.push(x)};
   for(const[k,id]of t.b)if(ORD.culture.includes(k))mets(k,brut(k,id).n);else foi.push(CH[k].lab.toLowerCase()+' : '+brut(k,id).n);
   L[i+1].split('/').forEach((x,q)=>x!='-'&&mets(S1[q],x));for(const p of L[i+2].split('|')){const q=p.indexOf(':');if(q>0)for(const x of p.slice(q+1).split(';'))mets(p.slice(0,q),x)}
-  const c={};for(const k of[...ORD.culture,'decide'])if(C[k])c[k]=C[k].join(';');
+  const c={};for(const k of[...ORD.culture,...OLDK,'decide'])if(C[k])c[k]=C[k].join(';');
   MODELES.push({id:'reel-'+slug(n),reel:1,avec:AV[n],ou:t.ou,type:'culture',nom:n,resume:t.d,cadre:{periode:PN[t.per],mode,taille,milieux:mi.split(',')},c,notes:[nota,hors.length&&'Sans option exacte dans les listes : '+hors.join(' '),foi.length&&!AV[n]&&'Croyances à reprendre dans une religion : '+foi.join(' ; ')+'.','Listes vides : mal connues, ou laissées à ton choix.'].filter(Boolean).join('\n')})}}
 let MF='';
 const deModele=m=>{const f={type:m.type,nom:m.nom,resume:m.resume,etat:'brouillon',vue:'tout',cadre:{...libre(),...copie(m.cadre)},choix:{},liens:[],notes:m.notes||'',modele:m.id};
- if(m.type=='piece')Object.assign(f,{nature:m.nature,liste:m.liste||'traditions',fam:m.fam||'',quoi:m.quoi||'',variantes:m.variantes||'',exclut:m.exclut||'',exige:m.exige||[]});
+ if(m.type=='piece')Object.assign(f,{nature:m.nature,liste:spDe(m.liste||'traditions',m.fam)||m.liste,fam:SPNOM[m.liste]||m.fam||'',quoi:m.quoi||'',variantes:m.variantes||'',exclut:m.exclut||'',exige:m.exige||[]});
  for(const k in m.c)f.choix[k]=m.c[k].split(';').map(x=>{const[n,note]=x.split('>>'),o=brut(k,slug(n));return{id:slug(n),n:o?.n||n,t:o?.d||'',dom:domaine(k,o),...(note?{note}:{})}});
  const q=TOUT[m.id];if(q){const n=f.choix.decide?.[0]?.note;delete f.choix.po_b1;for(const k in f.choix)if(PO(k)&&k!='po_sp')delete f.choix[k];const g=f.choix.decide?.[0];if(g&&SPE.has(g.id))(f.choix.po_sp??=[]).push(g);if(g?.id=='un-roi-de-guerre-elu-sur-le-pavois')(f.choix.po_sp??=[]).push({id:'eleve-sur-un-bouclier',n:'Élevé sur un bouclier',t:'On le soulève, on pourra le lâcher.',dom:'Organisation'});delete f.choix.decide;repond(f.choix,q,'po_',n)}
- versArbre(f.choix);const r=f.type=='culture'&&m.avec&&MODELES.find(x=>x.id==m.avec)?.c.pouvoir;if(r){const v=OLDR[slug(r.split('>>')[0])];if(v)repond(f.choix,v)}
+ versArbre(f.choix);if(f.type=='culture'){if(TOUT2[m.id])repond(f.choix,TOUT2[m.id],'');if(MODE_NA[f.cadre.mode])repond(f.choix,(f.cadre.mode=='urb'&&f.cadre.taille=='tribu'?'qu_b1=3 ':'')+MODE_NA[f.cadre.mode],'')}const r=f.type=='culture'&&m.avec&&MODELES.find(x=>x.id==m.avec)?.c.pouvoir;if(r){const v=OLDR[slug(r.split('>>')[0])];if(v)repond(f.choix,v)}
  return f};
+const TOUT2=Object.fromEntries(PRETS2.split(';').map(l=>{const[n,v]=l.split(' ');return[MODELES.some(m=>m.id=='reel-'+n)?'reel-'+n:n,v.split('/').map((x,i)=>x!='-'&&['gu_a1','so_b1','so_e1'][i]+'='+x).filter(Boolean).join(' ')]}));
 const TOUT=Object.fromEntries(PRETS.trim().split('\n').map(l=>{const[n,a,...x]=l.split(' ');return[MODELES.some(m=>m.id=='reel-'+n)?'reel-'+n:n,a.split('/').map((v,i)=>v!='-'&&['a1','b1','b2','b3','d1','e1','f1','h3'][i]+'='+v).filter(Boolean).concat(x).join(' ')]}));
 const prise=id=>Object.values(F).find(f=>f.modele==id);
 const cadreT=f=>[TYP(f)+(P_(f)&&f.nature=='trait'?' ('+CH[f.liste].lab+')':''),ESP[f.cadre.espece]||(f.type=='culture'?'Espèce à choisir':'Toutes espèces'),PER[f.cadre.periode]?.[0]].filter(Boolean).join(' · ');
@@ -5189,7 +5884,7 @@ let MQ='',MR='';const COINS=[['Europe',/^Europe|Grèce|Italie|Scandinavie|Laponi
  COINR={'Bouddhisme':'Asie','Jaïnisme':'Asie','Taoïsme':'Asie','Sikhisme':'Asie','Bön':'Asie','Manichéisme':'Proche-Orient et steppes','Chiisme':'Proche-Orient et steppes','Soufisme':'Proche-Orient et steppes','Protestantisme':'Europe','Religion balte':'Europe','Religion finnoise':'Europe','Cultes à mystères':'Europe','Catharisme':'Europe','Vaudou':'Amériques'};
 const lieuR=t=>t.n=='Byzantins'?'Europe':t.n=='Guanches'?'Afrique':t.n=='Phéniciens et Carthage'?'Proche-Orient et steppes':(COINS.find(([k,x])=>k!='Europe'&&x.test(t.ou))||COINS.find(([k,x])=>x.test(t.ou))||['?'])[0];
 const coin=m=>COINR[m.nom]||(m.type=='culture'?lieuR(TER.find(t=>t.n==m.nom)):m.ou.split(', ').map(n=>lieuR(TER.find(t=>t.n==n))));
-function listeP(){const q=slug(MQ).split('-').filter(Boolean),h=MODELES.filter(m=>MF.startsWith('reel')?m.reel&&m.type==(MF=='reel'?'culture':'religion'):!m.reel&&(m.type==MF||'e'+m.cadre.espece==MF)).filter(m=>(!MF.startsWith('reel')||!MR||[coin(m)].flat().includes(MR))&&(!q.length||q.every(w=>slug([m.nom,m.resume,m.ou].join(' ')).includes(w)))).sort((a,b)=>MF.startsWith('reel')?rangP(a.cadre.periode)-rangP(b.cadre.periode)||a.nom.localeCompare(b.nom,'fr'):0).map((m,i,l)=>{const f=deModele(m);return`${MF.startsWith('reel')&&l[i-1]?.cadre.periode!=m.cadre.periode?`<h3>${PER[m.cadre.periode][0]}</h3>`:''}<button class="prop ${CL(f)}" data-a="voir" data-v="${m.id}"><b>${E(m.nom)}</b><span class="soft">${E(m.reel?m.ou+' · '+rempli(f)+' listes remplies':cadreT(f))}${prise(m.id)?' · déjà prise':''}</span><span>${E(m.resume)}</span></button>`}).join('');$('pl').innerHTML=h||'<p class="empty">Rien avec ce mot ou dans cette région.</p>'}
+function listeP(){const q=slug(MQ).split('-').filter(Boolean),h=MODELES.filter(m=>MF.startsWith('reel')?m.reel&&m.type==(MF=='reel'?'culture':'religion'):!m.reel&&(m.type==MF||'e'+m.cadre.espece==MF)).filter(m=>(!MF.startsWith('reel')||!MR||[coin(m)].flat().includes(MR))&&(!q.length||q.every(w=>slug([m.nom,m.resume,m.ou].join(' ')).includes(w)))).sort((a,b)=>MF.startsWith('reel')?rangP(a.cadre.periode)-rangP(b.cadre.periode)||a.nom.localeCompare(b.nom,'fr'):0).map((m,i,l)=>{const f=deModele(m);return`${MF.startsWith('reel')&&l[i-1]?.cadre.periode!=m.cadre.periode?`<h3>${PER[m.cadre.periode][0]}</h3>`:''}<button class="prop ${CL(f)}" data-a="voir" data-v="${m.id}"><b>${E(m.nom)}</b><span class="soft">${E(m.reel?m.ou+' · '+rempli(f)+' réponses':cadreT(f))}${prise(m.id)?' · déjà prise':''}</span><span>${E(m.resume)}</span></button>`}).join('');$('pl').innerHTML=h||'<p class="empty">Rien avec ce mot ou dans cette région.</p>'}
 function propositions(y=0){P=null;D.className='';D.innerHTML=`<div class="dh"><div><h2>Prêtes à prendre</h2><button data-a="close">Fermer</button></div><select id="mf" aria-label="Type de proposition">${[['reel','Cultures réelles'],['reelr','Religions réelles'],['culture','Cultures de fantasy'],['religion','Religions de fantasy'],['piece','Pièces'],...Object.entries(ESP).map(([k,x])=>['e'+k,x+' de fantasy'])].map(([k,x])=>`<option value="${k}" ${k==MF?'selected':''}>${x}</option>`).join('')}</select><div id="mrq" ${MF.startsWith('reel')?'':'hidden'} style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><input id="mq" type="search" placeholder="Chercher" aria-label="Chercher un nom" value="${E(MQ)}"><select id="mr" aria-label="Région du monde"><option value="">Toutes les régions</option>${COINS.map(([k])=>`<option ${k==MR?'selected':''}>${k}</option>`).join('')}</select></div></div><div class="list" id="pl"></div>`;listeP();if(!D.open)D.showModal();$('pl').scrollTop=y}
 let PY=0;
 function voir(id){PY=$('mf')?$('pl').scrollTop:0;const m=MODELES.find(x=>x.id==id);if(!$('mf')&&m.reel)MF=m.type=='culture'?'reel':'reelr';const f=deModele(m),a=m.avec&&MODELES.find(x=>x.id==m.avec),al=m.reel?[]:ord(f).flatMap(k=>(f.choix[k]||[]).filter(s=>!s.note).flatMap(s=>alertes(f,k,s).map(x=>[s,x])));
@@ -5198,7 +5893,7 @@ function voir(id){PY=$('mf')?$('pl').scrollTop:0;const m=MODELES.find(x=>x.id==i
 const copieDe=m=>{const f=deModele(m);if(m.reel){f.nom="D'après : "+m.nom;if(/Rome|Londres|islam/.test(f.resume))f.resume=''}return f};
 function prendre(id,avec){const m=MODELES.find(x=>x.id==id),f=copieDe(m);if(avec){const r=prise(m.avec)||nouveau('religion',copieDe(MODELES.find(x=>x.id==m.avec)));f.liens=[r.id]}const n=nouveau(m.type,f);D.close();ouvrir(n.id);dire(m.reel?'Copie créée. Donne-lui un nom à toi et une espèce.':'Copie créée dans ta réserve. Tout est modifiable.')}
 const suite=(f,n)=>(f.nom||'Sans nom')+n;
-const ACT={hzl(k){const f=F[cur];if(mx(f,k)==1&&f.choix[k]?.[0]?.note)return dire('Cette liste porte ton texte. Retire-le d\'abord pour la tirer au hasard.');if(!tirerListes(f,[k]))dire(CH[k].max>1&&(f.choix[k]||[]).filter(garde).length>=CH[k].max?'La liste est pleine de choix que tu gardes.':'Aucune autre option ne va avec ce cadre.');recalc();maj1(k)},
+const ACT={hzl(k){const f=F[cur];if(mx(f,k)==1&&f.choix[k]?.[0]?.note)return dire('Cette liste porte ton texte. Retire-le d\'abord pour la tirer au hasard.');if(!tirerListes(f,[k]))dire(CH[k].max>1&&(f.choix[k]||[]).filter(garde).length>=CH[k].max?'La liste est pleine de choix que tu gardes.':'Aucune autre option ne va avec ce cadre.');maj1(k)},
  spec(k){feuille('po_sp',SPF[k])},
  lien(v){const[i,q]=v.split('|'),f=F[cur];f.choix['po_'+q]=copie(F[i].choix['re_'+q]);garder(f);maj1('po_'+q)},
  hzg(v,b){const e=b.closest('.sel'),f=F[cur],k=e.dataset.k,x=f.choix[k][e.dataset.i];delete x.al;garder(f);maj1(k)},
@@ -5251,7 +5946,7 @@ const ACT={hzl(k){const f=F[cur];if(mx(f,k)==1&&f.choix[k]?.[0]?.note)return dir
  del(){petit(`<h2>Supprimer « ${E(F[cur].nom||'Sans nom')} » ?</h2><p>La fiche disparaît de la réserve, sans retour possible.</p><button class="pri" data-a="del2">Supprimer la fiche</button>`)},
  async del2(){const i=cur;if(F[i]?.tmp){jeter(F[i]);D.close();accueil();return dire('Fiche jetée.')}if(hors())return dire('Pour supprimer une fiche, il faut du réseau.');if(enc[i])return dire('Enregistrement en cours. Réessaie dans un instant.');clearTimeout(minut[i]);try{if(db)await db.doc('fiches/'+i).delete();delete F[i];sale.delete(i);secours();D.close();accueil();dire('Fiche supprimée.')}catch{dire('Suppression impossible pour le moment.')}},
  async copy(){try{await navigator.clipboard.writeText(texte(F[cur]));dire('Fiche copiée.')}catch{dire('La copie a été refusée par le navigateur.')}if(D.open)D.close()},
- rm(v,b){const e=b.closest('.sel'),f=F[cur],k=e.dataset.k,s=f.choix[k][+e.dataset.i];if(s.note&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Retirer avec ton texte ?';return}f.choix[k].splice(+e.dataset.i,1);garder(f);recalc();maj1(k)},
+ rm(v,b){const e=b.closest('.sel'),f=F[cur],k=e.dataset.k,s=f.choix[k][+e.dataset.i];if(s.note&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Retirer avec ton texte ?';return}f.choix[k].splice(+e.dataset.i,1);garder(f);maj1(k)},
  note(v,b){const t=b.closest('.sel').querySelector('textarea');t.hidden=!t.hidden;if(!t.hidden)t.focus()},
  disc(v,b){const e=b.closest('.sel'),f=F[cur],s=f.choix[e.dataset.k][+e.dataset.i];s.disc=!s.disc;garder(f);b.classList.toggle('on',s.disc);b.setAttribute('aria-pressed',s.disc);b.textContent=s.disc?'À discuter : oui':'À discuter'},
  fam(v){P.g=v;fam();options();$('pl').scrollTop=0},opt(v){choisir(v)},oadd(){P.form=P.form=='+'?null:'+';options();$('on')?.focus()},oedit(){P.ed=!P.ed;P.form=null;options()},vide(){F[cur].choix[P.k]=[];garder(F[cur]);D.close()},
@@ -5270,7 +5965,7 @@ document.addEventListener('change',e=>{const t=e.target,f=F[cur];if(t.id=='ft'||
  else if(t.dataset.p){const o=t.dataset.p=='liens'||t.dataset.p=='exige'?f:f.cadre,l=o[t.dataset.p]||[];o[t.dataset.p]=t.checked?[...l,t.value]:l.filter(x=>x!=t.value);garder(f);if(t.dataset.p!='liens')cav()}});
 /* ---- démarrage */
 const norme=(id,d)=>{const f=norme0(id,d),p=f.cadre.periode;if(ANCIEN[p])f.cadre.periode=ANCIEN[p];return f};
-const norme0=(id,d)=>({type:'culture',nom:'',resume:'',etat:'brouillon',liens:[],notes:'',maj:0,...copie(d),id,cadre:{...libre(),...copie(d.cadre||{})},choix:versArbre(copie(d.choix||{})),...(d.liste=='decide'?{liste:'po_sp',fam:''}:{})});
+const norme0=(id,d)=>({type:'culture',nom:'',resume:'',etat:'brouillon',liens:[],notes:'',maj:0,...copie(d),id,cadre:{...libre(),...copie(d.cadre||{})},choix:versArbre(copie(d.choix||{})),...(spDe(d.liste,d.fam)?{liste:spDe(d.liste,d.fam),fam:d.liste=='traditions'?d.fam||'':SPNOM[d.liste]||''}:{})});
 async function lancer(h){try{OA=JSON.parse(localStorage.getItem('cr-options')||'{}');for(const i in OA)poser(OPT,i,OA[i]);for(const[i,d]of Object.entries(JSON.parse(localStorage.getItem('cr-brouillon')||'{}')))F[i]={...norme(i,d),tmp:true};const a=JSON.parse(localStorage.getItem('cr-attente')||'{}');for(const[i,d]of Object.entries(a)){F[i]=norme(i,d);sale.add(i)}}catch{}
  for(const[i,d]of Object.entries(h?.sale||{})){F[i]=norme(i,d);sale.add(i)}
  for(const[i,d]of Object.entries(h?.neuves||{}))F[i]={...norme(i,d),tmp:true};
