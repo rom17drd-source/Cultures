@@ -1,0 +1,1 @@
+{"name": "Cultures et religions", "short_name": "Cultures", "lang": "fr", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#7d1428", "theme_color": "#7d1428", "icons": [{"src": "icone.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}]}
