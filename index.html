@@ -4153,6 +4153,18 @@ Fautes|Jours pour demander pardon|Une fois l'an, on va trouver ceux qu'on a bles
 Fautes|Tarif des péchés|Un livre fixe le jeûne qui répond à chaque faute.|~8|Irlande médiévale
 Fautes|Longue marche imposée|Le coupable part à pied vers un sanctuaire lointain.|~8|Europe médiévale
 Fautes|Lavé par le sang d'un porcelet|Le meurtrier n'est plus souillé, et peut revenir.|~6|Grèce antique`.split('\n').map(l=>l.split('|'));
+/* 16 h 31 : 63 spécificités qui disent une situation, pas une façon de voir : la simulation en décide.
+   Pour en remettre une, l'effacer d'ici. Les données d'origine restent dans leurs listes. */
+const RETIREES={es_sp:`Venus d'ailleurs|Survivants|Rivaux jumeaux|Descendants d'un naufrage|Peuple de fugitifs`,
+so_sp:`Fierté des murs|Ils dépendent de la charité|Émeutiers|Mendiants organisés|Quartiers d'étrangers gardant leurs morts`,
+na_sp:`Insulaires sans bateau|Marche vers la terre sans mal|Peuple souterrain|Habitants de la canopée|Peuple de l'estran|Peuple du volcan|Peuple du fleuve|Peuple de la glace|Peuple des tourbières|Serment des tentes|Digues|Lac creusé à la main`,
+au_sp:`Gens des marges|Peuple dispersé|Double loyauté|Fiers d'avoir été vaincus tard|Anciens maîtres|Culture d'emprunt assumée|Montagnards insoumis|Interprètes de père en fils|Porteurs de tribut fiers|Dieux déguisés|Soldats de la frontière|Peuple au service du palais|Auxiliaires|Aucun contact|Des légendes seulement|Des voisins utiles|Des alliés de longue date|Sujets d'un même empire|Quartiers voisins|Main-d'œuvre recherchée`,
+po_sp:`Pays sans roi|Traité d'égal à égal|Peuples déplacés|Une reine qui mène l'armée|Ville sans palais`,
+ec_sp:`Jade contre plumes|Coquillages de mille kilomètres|Vin contre esclaves|Comptoirs lointains`,
+gu_sp:`Muraille frontière|Siège par la soif`,
+ex_sp:`Livres brûlés|Encyclopédie impériale|Manuscrits du désert|Le ciel remis en cause`,
+or_sp:`Religion d'État|Religion des opprimés|Religion des puissants|Plusieurs religions sous une même loi|Paix des partis`,
+di_sp:`Foi réformée`};
 
 </script><script>
 /* Cultures terrestres (25/12/2026, 20 h 18) : une réserve de briques, pas des modèles à copier. Écrit de mémoire par Claude.
@@ -5715,6 +5727,7 @@ const TITRE={},OLDK=[...Object.keys(VERS),'traditions'],VO=['mariage',...Object.
  for(const c of CROISEES)for(const i of[0,1])c[i]=nom(c[i]);
  for(const k of[...ORD.culture,...ORD.religion])if(MEC(k)&&(!PO(k)||k=='po_c8'||k=='po_h4')&&CH[k].max>1)for(const o of CH[k].ops)if(/^(Rien|Aucune?|Non|Personne|Tout le monde|À rien|De rien|Très peu|On ne paie pas|Peu importe|Oui|On ne peut pas|La question n'a pas de sens|Jamais)\b(?! les petits|, par choix)/.test(o.n))SEULS.push(k+':'+o.n)}
 const DB=Object.fromEntries(Object.entries(DOUBLONS).map(([x,v])=>[x.slice(0,x.indexOf(':')+1)+slug(x.slice(x.indexOf(':')+1)),v]));
+const RT=new Set(Object.entries(RETIREES).flatMap(([k,l])=>l.split('|').map(n=>k+':'+slug(n))));
 /* « a1:2,3 & b1:!1 / c1:+ » */
 const ouvre=(f,k)=>{const x=k.slice(0,2);return CH[k].si.split('/').some(g=>g.split('&').every(t=>{const m=/^\s*(?:([a-z]{2})_)?(\w+):(\+|!?)([\d,]*)\s*$/.exec(t),v=NUM(f,(m[1]||x)+'_'+m[2]),l=m[4].split(',').map(Number);return m[3]=='+'?v.length>0:m[3]=='!'?!v.some(y=>l.includes(y)):v.some(y=>l.includes(y))}))};
 const VI=Object.fromEntries(Object.entries(VERS).map(([k,m])=>[k,Object.fromEntries(Object.entries(m).map(([n,x])=>[slug(n),x]))]));
@@ -5728,7 +5741,9 @@ function pose(f,k){if(CH[k].si)return ouvre(f,k);if(!PO(k)||k=='po_sp')return tr
  return l=='k'?a('a2',2,3,4):l=='l'?a('a1',4):true}
 const mx=(f,k)=>CH[k].max;
 /* choix de questions retirées : rangés ailleurs quand c'est possible, sinon rendus en clair pour les notes */
-function elague(ch){const o=[];for(const k in ch)if(MEC(k)&&!GARD.has(k)&&CH[k]){const r=[];for(const s of ch[k]){const n=CH[CH[k].src].ops.findIndex(o=>o.id==s.id)+1,d=RG[k+'.'+n];if(d&&!s.note){const[a,m]=d.split('.');repond(ch,a+'='+m,'');continue}r.push(s.n+(s.note?' ('+s.note+')':''))}if(r.length)o.push(CH[k].lab+' '+r.join(', '));delete ch[k]}return o.join('\n')}
+/* spécificités retirées : ce qui part est rendu en texte */
+function retire(ch){const o=[];for(const k in RETIREES)if(ch[k]){const l=ch[k].filter(s=>RT.has(k+':'+s.id));if(!l.length)continue;ch[k]=ch[k].filter(s=>!l.includes(s));if(!ch[k].length)delete ch[k];o.push(CH[k].sec+' : '+l.map(s=>s.n+(s.note?' ('+s.note+')':'')).join(', '))}return o}
+function elague(ch){const o=retire(ch);for(const k in ch)if(MEC(k)&&!GARD.has(k)&&CH[k]){const r=[];for(const s of ch[k]){const n=CH[CH[k].src].ops.findIndex(o=>o.id==s.id)+1,d=RG[k+'.'+n];if(d&&!s.note){const[a,m]=d.split('.');repond(ch,a+'='+m,'');continue}r.push(s.n+(s.note?' ('+s.note+')':''))}if(r.length)o.push(CH[k].lab+' '+r.join(', '));delete ch[k]}return o.join('\n')}
 /* réponses écrites « e1=2 d1=2,8 » : elles remplissent sans rien remplacer */
 function repond(ch,t,pre='po_',note,disc){for(const x of t.split(' ')){const[q,l]=x.split('=');if(!l)continue;const k=pre+q,c=CH[k],L=ch[k]||[];if(L.length&&c.max<2)continue;const N=l.split(',').map(n=>CH[c.src].ops[n-1]).filter(o=>!L.some(z=>z.id==o.id)).map(o=>({id:o.id,n:o.n,t:o.d,dom:c.dom}));if(!N.length||L.length+N.length>c.max)continue;
  if(note&&(pre||1)&&!/^(a1|b1)$/.test(pre?q:'')){N[0].note=note;note=''}if(disc){N[0].disc=true;disc=false}ch[k]=[...L,...N]}return note}
@@ -5742,7 +5757,7 @@ function versArbre(ch){const sp=(s,x='po')=>{const l=ch[x+'_sp']??=[],o=CH[x+'_s
 /* doublons et réponses reformulées (revue.js) : le choix passe dans la question qui le dit, sa note et « à discuter » suivent */
 function revue(ch){for(const k in REDITES)for(const s of ch[k]||[]){const o=CH[k].ops[REDITES[k][s.id]-1];if(o)Object.assign(s,{id:o.id,n:o.n,t:o.d})}
  for(const k of Object.keys(ch)){const l=ch[k];if(!l?.some(s=>DB[k+':'+s.id]))continue;ch[k]=l.filter(s=>{const v=DB[k+':'+s.id];if(!v)return true;const[q,n]=v.split('='),o=CH[q].ops[n-1],y=(ch[q]||[]).find(z=>z.id==o.id);if(y){if(s.note)y.note=y.note&&y.note!=s.note?y.note+' '+s.note:s.note;if(s.disc)y.disc=true;return false}repond(ch,v,'',s.note,s.disc);return!ch[q]?.some(z=>z.id==o.id)});if(!ch[k].length)delete ch[k]}return ch}
-for(const t of TER)t.b=t.b.flatMap(b=>{if(b[0]!='decide'&&!OLDK.includes(b[0]))return[b];const c=versArbre({[b[0]]:[{id:b[1],n:''}]});return Object.entries(c).filter(([k])=>k!='po_a1').flatMap(([k,l])=>l.map(s=>[k,s.id,b[2]&&k.endsWith('_sp')]))}).map(b=>{const v=DB[b[0]+':'+b[1]];if(!v)return b;const[q,n]=v.split('=');return[q,CH[q].ops[n-1].id]});
+for(const t of TER)t.b=t.b.flatMap(b=>{if(b[0]!='decide'&&!OLDK.includes(b[0]))return[b];const c=versArbre({[b[0]]:[{id:b[1],n:''}]});return Object.entries(c).filter(([k])=>k!='po_a1').flatMap(([k,l])=>l.map(s=>[k,s.id,b[2]&&k.endsWith('_sp')]))}).map(b=>{const v=DB[b[0]+':'+b[1]];if(!v)return b;const[q,n]=v.split('=');return[q,CH[q].ops[n-1].id]}).filter(b=>!RT.has(b[0]+':'+b[1]));
 ORD.ensemble=[...ORD.trait,...ORD.culture,...ORD.religion];
 const ord=f=>ORD[f.type=='piece'?f.nature:f.type],P_=f=>f.type=='piece',TYP=f=>P_(f)?(f.nature=='trait'?'Trait':'Ensemble'):f.type=='religion'?'Religion':'Culture',CL=f=>P_(f)?'pce':f.type=='religion'?'rel':'';
 /* vue essentielle : une dizaine de listes ; une liste déjà remplie reste toujours visible */
@@ -5771,7 +5786,7 @@ function blocV(f){const V=versions(f),i=V.indexOf(f),av=V[i-1],d=av&&ecarts(av,f
  <label class="lab" style="margin-top:10px">Année d'entrée dans la simulation<input id="date" placeholder="Facultatif, par exemple −8000" value="${E(f.date||'')}" style="margin-top:4px;font-weight:400"></label><button class="lnk" data-a="vers">Nouvelle version à une autre époque</button></div>${av?`<div class="bil"><h3>Depuis la version précédente</h3><p class="soft">${E(quand(av))}</p>${d.length?`<ul>${d.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="soft">Aucun choix n\'a changé.</p>'}</div>`:''}`}
 let db=null,pret=false,cur=null,tab=0,sale=new Set(),enc={},minut={},OA={},encO={},bloque=false;
 const libre=()=>({espece:'',region:'',lieu:null,milieux:[],periode:'',mode:'',taille:'',precis:false,acquis:[]});
-function ops(k){const c=CH[CH[k].src],o=[];for(const x of c.ops){const v=OPT[c.k+'--'+x.id];if(v?.off||DB[c.k+':'+x.id])continue;o.push(v?{...x,n:v.n||x.n,d:v.d??x.d,mod:true}:x)}
+function ops(k){const c=CH[CH[k].src],o=[];for(const x of c.ops){const v=OPT[c.k+'--'+x.id];if(v?.off||DB[c.k+':'+x.id]||RT.has(c.k+':'+x.id))continue;o.push(v?{...x,n:v.n||x.n,d:v.d??x.d,mod:true}:x)}
  for(const[i,v]of Object.entries(OPT))if(v.perso&&(v.champ==c.k||(c.k.endsWith('_sp')&&spDe(v.champ,v.g)==c.k)))o.push({id:i,n:v.n,d:v.d||'',g:v.g||'',perso:true,plus:[],moins:{},sup:[],acq:[],ep:0});
  for(const p of Object.values(F))if(!p.tmp&&P_(p)&&p.nature=='trait'&&p.liste==c.k&&p.nom&&p.id!=cur)o.push(pieceOpt(p));return o}
 /* où se range ce qui était dans une ancienne liste */
@@ -5895,7 +5910,7 @@ const D=$('dlg');let P=null;const ouvreF=e=>{const g=e.dataset.f;if(P?.ouv&&g!=n
 const plie=k=>{const c=CH[CH[k].src];return c.ops.length>60&&c.fam.length>1};
 function feuille(k,g=''){P={k,q:'',g,e:'',ed:false,form:null,ouv:new Set};D.className=$('ed').className;const c=CH[k];
  D.innerHTML=`<div class="dh"><div><h2>${E(c.lab)}</h2><button class="pri" data-a="close">Terminé</button></div><input id="pq" type="search" placeholder="Chercher une option" aria-label="Chercher une option">${[...new Set(CH[c.src].ops.map(o=>o.ep))].length>1?`<select id="pe" aria-label="Période"><option value="">Toutes les périodes</option>${EPO.map((x,i)=>`<option value="${i}">Apparu à la période : ${E(x)}</option>`).join('')}</select>`:''}${CH[c.src].fam.length&&!(plie(k)&&!g)?'<div class="fam" id="pf"></div>':''}</div><div class="list" id="pl"></div>`;fam();options();D.showModal();$('pl').focus?.()}
-function fam(){if($('pf'))$('pf').innerHTML=['',...CH[CH[P.k].src].fam].map(g=>`<button data-a="fam" data-v="${E(g)}" class="${g==P.g?'on':''}">${E(g||'Tout')}</button>`).join('')}
+function fam(){if($('pf'))$('pf').innerHTML=['',...CH[CH[P.k].src].fam.filter(g=>ops(P.k).some(o=>o.g==g))].map(g=>`<button data-a="fam" data-v="${E(g)}" class="${g==P.g?'on':''}">${E(g||'Tout')}</button>`).join('')}
 function options(){const f=F[cur],{k}=P,c={...CH[k],max:mx(f,k)},src=CH[c.src],q=slug(P.q),l=(f.choix[k]||[]).map(s=>s.id);let cache=0;
  const A=ops(k).map(o=>({o,a:avis(f,k,o)})).filter(({o,a})=>{if(q&&!slug(o.n+' '+o.d+' '+(o.r||'')).includes(q))return 0;if(P.g&&o.g!=P.g)return 0;if(P.e!==''&&o.ep!=P.e)return 0;if(a.manque.length&&!l.includes(o.id)){cache++;return 0}return 1});
  const rang=x=>x.a.sur.length?-1:x.a.nat.length;A.sort((x,y)=>rang(y)-rang(x));
@@ -6024,7 +6039,7 @@ const deModele=m=>{const f={type:m.type,nom:m.nom,resume:m.resume,etat:'brouillo
  for(const k in m.c)f.choix[k]=m.c[k].split(';').map(x=>{const[n,note]=x.split('>>'),o=brut(k,slug(n));return{id:slug(n),n:o?.n||n,t:o?.d||'',dom:domaine(k,o),...(note?{note}:{})}});
  const q=TOUT[m.id];if(q){const n=f.choix.decide?.[0]?.note;delete f.choix.po_b1;for(const k in f.choix)if(PO(k)&&k!='po_sp')delete f.choix[k];const g=f.choix.decide?.[0];if(g&&SPE.has(g.id))(f.choix.po_sp??=[]).push(g);if(g?.id=='un-roi-de-guerre-elu-sur-le-pavois')(f.choix.po_sp??=[]).push({id:'eleve-sur-un-bouclier',n:'Élevé sur un bouclier',t:'On le soulève, on pourra le lâcher.',dom:'Organisation'});delete f.choix.decide;repond(f.choix,q,'po_',n)}
  versArbre(f.choix);if(f.type=='culture'){if(TOUT2[m.id])repond(f.choix,TOUT2[m.id],'');if(MODE_NA[f.cadre.mode])0}const r=f.type=='culture'&&m.avec&&MODELES.find(x=>x.id==m.avec)?.c.pouvoir;if(r){const v=OLDR[slug(r.split('>>')[0])];if(v)repond(f.choix,v)}
- return f};
+ retire(f.choix);return f};
 const TOUT2=Object.fromEntries(PRETS2.split(';').map(l=>{const[n,v]=l.split(' ');return[MODELES.some(m=>m.id=='reel-'+n)?'reel-'+n:n,v.split('/').map((x,i)=>x!='-'&&['gu_a1','so_b1','so_e1'][i]+'='+x).map(x=>x&&tri(x)).filter(Boolean).join(' ')]}));
 const TOUT=Object.fromEntries(PRETS.trim().split('\n').map(l=>{const[n,a,...x]=l.split(' ');return[MODELES.some(m=>m.id=='reel-'+n)?'reel-'+n:n,a.split('/').map((v,i)=>v!='-'&&['a1','b1','b2','b3','d1','e1','f1','h3'][i]+'='+v).filter(Boolean).concat(x).join(' ')].map((x,i)=>i?tri(x,'po_'):x)}));
 const prise=id=>Object.values(F).find(f=>f.modele==id);
@@ -6116,7 +6131,7 @@ document.addEventListener('change',e=>{const t=e.target,f=F[cur];if(t.id=='ft'||
  else if(t.id=='repr'&&t.value){f.cadre=copie(F[t.value].cadre);garder(f);corps();dire('Cadre repris.')}
  else if(t.dataset.p){const o=t.dataset.p=='liens'||t.dataset.p=='exige'?f:f.cadre,l=o[t.dataset.p]||[];o[t.dataset.p]=t.checked?[...l,t.value]:l.filter(x=>x!=t.value);garder(f);if(t.dataset.p!='liens')cav()}});
 /* ---- démarrage */
-const norme=(id,d)=>{const f=norme0(id,d),p=f.cadre.periode,x=elague(f.choix);if(x)f.notes=(f.notes?f.notes+'\n\n':'')+'Choix retirés de l\'arbre, à garder ou à effacer :\n'+x;if(ANCIEN[p])f.cadre.periode=ANCIEN[p];return f};
+const norme=(id,d)=>{const f=norme0(id,d),p=f.cadre.periode,x=elague(f.choix);if(x)f.notes=(f.notes?f.notes+'\n\n':'')+'Choix retirés de l\'outil, à garder ou à effacer :\n'+x;if(ANCIEN[p])f.cadre.periode=ANCIEN[p];return f};
 const norme0=(id,d)=>({type:'culture',nom:'',resume:'',etat:'brouillon',liens:[],notes:'',maj:0,...copie(d),id,cadre:{...libre(),...copie(d.cadre||{})},choix:versArbre(copie(d.choix||{})),...(spDe(d.liste,d.fam)?{liste:spDe(d.liste,d.fam),fam:d.liste=='traditions'?d.fam||'':SPNOM[d.liste]||''}:{})});
 async function lancer(h){try{OA=JSON.parse(localStorage.getItem('cr-options')||'{}');for(const i in OA)poser(OPT,i,OA[i]);for(const[i,d]of Object.entries(JSON.parse(localStorage.getItem('cr-brouillon')||'{}')))F[i]={...norme(i,d),tmp:true};const a=JSON.parse(localStorage.getItem('cr-attente')||'{}');for(const[i,d]of Object.entries(a)){F[i]=norme(i,d);sale.add(i)}}catch{}
  for(const[i,d]of Object.entries(h?.sale||{})){F[i]=norme(i,d);sale.add(i)}
