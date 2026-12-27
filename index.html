@@ -5809,7 +5809,68 @@ un dieu et une parole/plusieurs dieux à honorer
 un dieu et une parole/le détachement
 la raison plutôt que le divin/le sacré au centre
 la raison plutôt que le divin/un dieu et une parole
-la peur des morts/les ancêtres présents`.split('\n').map(l=>l.split('/'));
+la peur des morts/les ancêtres présents
+un État qui organise/le repli sur soi
+un État qui organise/un peuple qui se serre les coudes
+le commerce/le repli sur soi
+l'enfant accueilli par tous/l'enfant encore fragile
+un monde plein d'esprits/la raison plutôt que le divin`.split('\n').map(l=>l.split('/'));
+/* 27/12, 23 h 29 (« Améliore ») : religions, naissance, deuil. « nom|… » complète la logique du même nom ou en ouvre une.
+   liste:Réponse+Réponse ; @mode, @taille, @milieux, @periode : le cadre compte comme une réponse. */
+const LOGIQUES2=`la vie de chasse et de marche|@mode:chasse+semi;puissances:Le seigneur aux animaux+La grande bête+Le prédateur;rites:Transe dansée+Lecture des os;temps:Premier gibier de l'année;interdits:Un animal+Un nom;principes:La bête consent+Parenté des vivants;especes_o:Animaux changés+Frères séparés;lieux:Grotte+Rocher étrange;objets:Os gravé+Crâne;specialistes:Chaman|pa_d2=1 pa_d5=2,3 pa_a3=4 pa_a5=4 pa_b1=4 ec_b2=2
+la vie aux champs|@mode:cult;puissances:Le grain+La terre mère+La pluie+Le bœuf ou le taureau du ciel;temps:Récolte+Semailles+Première pluie;rites:Offrande de nourriture+Sacrifice contre la pluie;principes:Le monde se répète+Le grain a une âme+Le monde doit être nourri;origine:Corps découpé+D'une plante;monde:Trois étages;lieux:Source;risque:Plutôt prudent|pa_a5=2 pa_b1=5,6 pa_d2=3,4 na_d1=3
+la vie des troupeaux|@mode:past;puissances:Le ciel+Le troupeau céleste+L'orage;rites:Sacrifice d'animaux;temps:Départ en transhumance+Retour des troupeaux;principes:Le premier du troupeau;lieux:Sommet|di_a3=2 pa_b1=3,4
+le commerce|@mode:marc;puissances:Le dieu des marchands et des voleurs+La fortune+Le dieu des serments;lieux:Carrefour+Temple;principes:La richesse est un signe;risque:Plutôt audacieux;groupe:L'individu d'abord|qu_a6=3,4 au_c4=3,4 or_b5=4
+une société d'égaux|groupe:Le groupe d'abord;regles:Souples;principes:Le partage+Égaux devant le sacré|or_b3=1 or_a3=1 co_b3=2 ju_d4=1,5 pa_a5=1
+la naissance décide|principes:Chacun à sa place;puissances:Le premier ancêtre;regles:Strictes|pa_a3=2 pa_d2=3
+un État qui organise|@taille:etat;puissances:Le protecteur de la cité+La justice+Le dieu de l'écriture;temps:Avènement+Fondation de la cité+Calendrier corrigé;specialistes:Prêtre de temple+Scribe sacré;regles:Strictes;lieux:Temple+Ville sainte;principes:Le mandat du ciel+L'empire est voulu d'en haut;deuil:Deuil d'État|ex_c3=3 re_n1=6 pa_b1=3 qu_a6=3
+un souverain au-dessus des hommes|puissances:Le Soleil;principes:Le roi est un dieu vivant+Descendant du Soleil;temps:Avènement;lieux:Pyramide ou montagne bâtie;specialistes:Prêtre-roi|pa_d2=3
+l'honneur des armes|puissances:Le dieu de la guerre+L'orage+Le dieu de la forge;principes:Le courage+Bien mourir+La force est sainte;risque:Plutôt audacieux+Goût du danger|mo_b2=2 na_c3=1 pa_d3=8 pa_d5=1 ju_d4=5
+la conquête|puissances:Le dieu de la guerre;principes:Un peuple choisi;risque:Plutôt audacieux+Goût du danger|
+la paix avant tout|principes:La mesure+Le pardon est un devoir+Discuter jusqu'à l'aube;interdits:Tuer;risque:Équilibré+Plutôt prudent;puissances:La sagesse|ju_d4=5 co_b3=2 na_c3=2
+l'honneur des lignées|principes:La vengeance est un devoir+Le sang scelle;groupe:Le groupe, sans discussion;regles:Strictes|pa_d5=1 pa_a3=2
+le respect des anciens|principes:Les anciens sont presque des dieux+La tradition vaut le texte;regles:Strictes;risque:Plutôt prudent|pa_a3=2,4 pa_b1=3 pa_d2=3 or_b1=1,3 ju_d4=5
+les ancêtres présents|puissances:Les ancêtres+Le premier ancêtre;principes:Les morts gouvernent+Les morts ont besoin de nous;rites:Repas avec les morts+Libation+Offrande de nourriture;lieux:Foyer+Tombe d'un fondateur;objets:Planche d'ancêtre+Crâne;temps:Anniversaire de mort;naissance:Nom d'un mort;deuil:Second enterrement;especes_o:Nous d'abord|di_c1=1,5 mo_b4=4 pa_a5=2
+la lignée des mères|puissances:La mère des naissances+La terre mère+La Lune;principes:La mère est sacrée;origine:Né d'une union;specialistes:Guérisseuse|pa_b1=2 di_a5=6
+femmes et hommes à égalité|principes:Le couple est sacré;puissances:Les jumeaux|pa_b1=1
+le sacré au centre|principes:L'obéissance+Le sacré est au-dessus;specialistes:Prêtre de temple+Prêtre-roi;regles:Très strictes+Strictes|pa_a3=2 pa_d2=4 co_b3=3,5 di_a4=2,3
+un monde plein d'esprits|@mode:chasse+semi+peche;puissances:La forêt+Les sources+Le maître de la forêt+Le farceur+Les petits êtres brillants;rites:Transe dansée+Voyage de l'esprit+Purification par la fumée+Interprétation des rêves;interdits:Un lieu+Un animal+Couper un arbre vivant;principes:Le monde est vivant+Les signes sont partout+Chaque être se voit comme une personne;lieux:Bosquet+Source+Rocher étrange+Arbre isolé;objets:Tambour+Masque+Plume;temps:Pleine lune+Nuit sans lune;specialistes:Chaman+Gardien de lieu;origine:Sorti de dessous+Terre repêchée+Chanté;monde:Trois étages+Un arbre au centre;especes_o:Animaux changés+Un même être vu autrement|di_c1=1,5 co_b3=3,6 or_b3=2 mo_b1=3,4 mo_b4=4 mo_b5=3,6 pa_a5=2,3
+un dieu et une parole|puissances:Les messagers+L'adversaire+Les saints;origine:Fabriqué;rites:Lecture à haute voix+Prière quotidienne+Prière de groupe à heure dite+Aumône rituelle+Jeûne;interdits:Représenter le sacré+Travailler le jour sacré+Le mariage hors de la foi;principes:La vérité est écrite+Sauvé par la foi+Une parole finale+Le monde est une épreuve;lieux:Ville sainte+Sanctuaire bâti;objets:Livre+Rouleau;temps:Jour hebdomadaire+Mois de jeûne;specialistes:Théologien+Prédicateur errant;monde:Trois étages;especes_o:Punition|or_b3=1 mo_a2=1 mo_b5=1
+le détachement|origine:Il a toujours été là;monde:Des mondes emboîtés+Une montagne au centre;puissances:La sagesse;rites:Prière silencieuse+Silence partagé+Vœu de silence+Examen de soi;interdits:Tuer+Un aliment;principes:Éteindre le désir+Le monde est une illusion+Le renoncement+Aucune vie ne se prend;lieux:Monastère+Grotte+Arbre isolé;objets:Chapelet+Cloche;temps:Aube;specialistes:Moines+Ermite;especes_o:Un même être vu autrement|or_b3=1,3 co_b3=1,2 pa_d5=2
+plusieurs dieux à honorer|puissances:L'orage+La mer+Le dieu de la guerre+Le dieu du foyer et du seuil+Le Soleil;origine:Né d'une union+Sorti du chaos+Né d'une dispute;monde:Trois étages+Un disque dans un anneau d'eau;especes_o:Enfants de parents différents+Essais successifs;rites:Sacrifice d'animaux+Procession+Libation+Offrande de nourriture;interdits:Entrer sans se laver+Un aliment;principes:Le geste avant la croyance+Le destin est fixé+Le monde doit être nourri;lieux:Temple+Sommet;objets:Statue de culte+Encens;temps:Solstices+Fondation de la cité;specialistes:Prêtre de temple+Devin|di_c1=1,2 or_b3=1,2 co_b3=3,6 mo_b4=1,4 mo_b5=1,4
+la pureté|interdits:Toucher un mort+Un aliment+Un mélange+Entrer sans se laver;rites:Purification par l'eau+Purification par le feu;principes:L'eau efface+Le feu purifie+Le corps est un temple;objets:Eau gardée;lieux:Source;regles:Très strictes|qu_a6=5 na_d2=5 pa_d2=1 pa_d3=7
+la retenue|rites:Prière silencieuse+Silence partagé;principes:Le silence enseigne+La mesure;risque:Plutôt prudent;regles:Strictes|qu_a6=2,5 pa_d2=3 ex_c3=4
+la chaleur et la fête|rites:Chants sacrés+Transe dansée+Procession;principes:La joie+La fête est un devoir+L'ivresse rapproche;regles:Souples|pa_a5=2 pa_d2=1 pa_d5=1 ex_c3=1 mo_b5=6
+l'accueil des autres|principes:L'hospitalité+Tous les peuples sont un+Les étrangers sont des envoyés;especes_o:Frères séparés+Partage des dons|or_b3=1 or_b5=3
+le repli sur soi|interdits:Le mariage hors de la foi;principes:Un peuple choisi+Le secret;especes_o:Nous d'abord;groupe:Le groupe, sans discussion|or_b3=2 or_b5=1
+le goût du nouveau|risque:Plutôt audacieux;principes:Le doute est permis+L'âge d'or est devant;regles:Souples;origine:Fabriqué|
+le savoir écrit|puissances:Le dieu de l'écriture;rites:Copie du texte+Lecture à haute voix;lieux:Bibliothèque sacrée;objets:Livre+Rouleau;principes:La vérité est écrite+Le monde est un livre;specialistes:Scribe sacré+Théologien;naissance:Inscription au registre|pa_a3=5
+les gens de métier|puissances:Le maître artisan+Le dieu de la forge+Le feu;principes:Le travail est la dignité+L'effort;origine:Fabriqué;especes_o:Matières différentes;adulte:Chef-d'œuvre|pa_b3=3,6 na_d1=3
+des maîtres et des servants|principes:Chacun à sa place+Le travail est la peine;origine:Faits pour travailler à la place des dieux|
+chacun mène sa vie|groupe:L'individu d'abord+Chacun son chemin;regles:Souples;principes:La quête personnelle|ju_d4=1 pa_a5=1 pa_b1=1 mo_b4=2
+les âges de la vie|adulte:Âges successifs+Retraite collective|pa_a3=2,4 or_b3=3
+une cité de citoyens|@taille:cite;puissances:Le protecteur de la cité+La justice;temps:Fondation de la cité;principes:La loi est au-dessus du roi;adulte:Serment à la cité;regles:Strictes sur quelques points|pa_a3=5 re_n1=2,6
+ménager la nature|puissances:La forêt+La maîtresse des bêtes marines+Le seigneur aux animaux;principes:Le monde est prêté+Le monde est vivant;interdits:Interdit posé pour laisser repousser+Couper un arbre vivant;lieux:Forêt sans outils;risque:Plutôt prudent|
+la vie austère|rites:Jeûne+Examen de soi;interdits:L'ivresse+Le luxe au temple+Les spectacles;principes:Le renoncement+La pauvreté est sainte+L'effort;lieux:Salle de prière nue;regles:Très strictes|pa_d3=6
+le secret et l'initiation|rites:Danse masquée;objets:Paquet secret+Masque;principes:Le secret+La vérité est cachée;specialistes:Maître des masques;lieux:Grotte;adulte:Retraite collective|or_b5=2
+la peur des morts|interdits:Toucher un mort+Un nom;deuil:Abandon du lieu;specialistes:Laveur des morts+Chasseur de mauvais sorts;principes:Il faut libérer les morts;puissances:La mort;rites:Purification par la fumée|mo_b4=3,4
+la ruse|puissances:Le farceur;origine:Par accident+Né d'une dispute;regles:Souples|or_b1=3
+un peuple qui se serre les coudes|groupe:Le groupe d'abord+Le groupe, sans discussion;principes:Sauvé ensemble ou pas du tout+Je suis parce que nous sommes+Le petit reste;temps:Anniversaire d'une catastrophe|pa_d5=4
+rendre ce qu'on a reçu|principes:Tout est retour de don+Le partage;rites:Offrande de nourriture|
+la raison plutôt que le divin|origine:Il a toujours été là+Par accident;principes:Le doute est permis+Nul ne connaît tout+L'homme est la mesure;monde:Sans forme connue;especes_o:On n'en parle pas;puissances:La Raison ou l'Ordre|di_c1=1,5 or_b3=1 pa_a3=1 mo_b5=1
+la vie au bord de l'eau|@mode:peche;@milieux:cote+ile+eau;puissances:La mer+La maîtresse des bêtes marines+La tortue;lieux:Île+Source;temps:Marée la plus basse+Pleine lune;monde:Une île dans l'eau sans fin;origine:D'une île tirée à l'hameçon+Terre repêchée;rites:Épouser la mer;objets:Coquillage|mo_b2=3 mo_c1=3 pa_d6=3
+un pays froid|@milieux:froid+taiga;puissances:La glace+L'ours des cavernes+La vieille de l'hiver;temps:Solstices;interdits:Éteindre un feu|pa_d6=4 mo_c1=4 ec_a3=1
+un pays de montagne|@milieux:mont;puissances:La montagne+L'orage+Les profondeurs;lieux:Sommet+Grotte;monde:Une montagne au centre|pa_d6=7 mo_c1=7
+un pays sec|@milieux:aride+savane;puissances:La pluie+Les sources;lieux:Source+Puits sans fond;temps:Première pluie;principes:L'eau partagée est sainte|ju_a3=13 na_a3=3
+un pays de forêt|@milieux:temp+trop+taiga;puissances:La forêt+Le grand arbre+Le maître de la forêt;lieux:Bosquet+Arbre isolé;monde:Un arbre au centre;interdits:Couper un arbre vivant|
+l'enfant accueilli par tous|naissance:Naissance au centre|es_a1=7 fa_d1=3,4 qu_a5=3 pa_a3=1 pa_a5=1,2 pa_d5=4 mo_b3=1
+l'enfant encore fragile|@periode:m1+m2+m3;naissance:Nom tardif|pa_a3=3,4 pa_a5=3,4 pa_d2=1
+un deuil bien réglé|regles:Strictes|pa_d2=3 pa_d3=4,5,6 pa_d5=2 qu_c3=8 es_a2=2
+un temps qui tourne|temps:Solstices+Cycle long;principes:Le monde se répète;rites:Renouvellement du monde|ex_b3=1 es_a3=2 di_c1=2 mo_b1=3 mo_b3=1,2 pa_d5=4
+une fin attendue|temps:Temps annoncé;principes:La fin approche;specialistes:Prophète|di_c1=3 ex_b3=2 mo_b1=7 di_b3=4
+l'équilibre du monde|puissances:Les jumeaux;monde:Deux mondes en miroir;origine:Né d'un œuf;principes:Une lutte éternelle+La mesure;rites:Renouvellement du monde|di_a1=4,8,10 di_b3=3 di_c1=4 co_a1=3 co_a2=5 co_b1=4 pr_a3=9 pr_b2=4
+on répond de ses actes|puissances:La justice;principes:Sauvé par les actes|mo_b2=7 mo_b4=2 co_a2=1,7 co_b1=8,9 co_b3=2,4 co_b4=2,6 di_a5=4 ju_d4=1`;
+for(const x of LOGIQUES2.split('\n')){const[n,a,b]=x.split('|'),l=[...a?a.split(';').flatMap(y=>{const i=y.indexOf(':');return y.slice(i+1).split('+').map(z=>y.slice(0,i+1)+z)}):[],...b?b.split(' ').flatMap(y=>{const[q,v]=y.split('=');return v.split(',').map(i=>q+'='+i)}):[]],o=LOGIQUES.find(y=>y.n==n);if(o)o.l.push(...l);else LOGIQUES.push({n,l})}
 
 </script><script>
 /* version téléphone : la réserve vit dans la base du téléphone (IndexedDB), sans réseau ni compte.
@@ -6027,7 +6088,7 @@ function brouillons(){try{localStorage.setItem('cr-brouillon',JSON.stringify(Obj
 function adopter(f){delete f.tmp;garder(f);brouillons()}
 function jeter(f){delete F[f.id];brouillons()}
 const neuve=f=>{f.tmp=true;sale.delete(f.id);clearTimeout(minut[f.id]);secours();return f};
-function garder(f){AVANT=null;VAL=null;if(f.tmp&&mien(f)){delete f.tmp;brouillons();if(f.id==cur)document.querySelector('#ed [data-a=gard]')?.remove()}if(f.tmp){f.maj=Date.now();brouillons();return etatE('Pas encore gardée')}f.maj=Date.now();sale.add(f.id);secours();etatE(hors()?local():'Enregistrement…');clearTimeout(minut[f.id]);minut[f.id]=setTimeout(()=>ecrire(f.id),700)}
+function garder(f){AVANT=null;VAL=null;if(f.tmp&&mien(f)){delete f.tmp;brouillons();if(f.id==cur)document.querySelector('#ed [data-a=gard]')?.remove()}if(f.tmp){f.maj=Math.max(Date.now(),(f.maj||0)+1);brouillons();return etatE('Pas encore gardée')}f.maj=Math.max(Date.now(),(f.maj||0)+1);sale.add(f.id);secours();etatE(hors()?local():'Enregistrement…');clearTimeout(minut[f.id]);minut[f.id]=setTimeout(()=>ecrire(f.id),700)}
 async function ecrire(id){if(enc[id])return;if(!db||hors()){etatE(local());return}if(!F[id])return;enc[id]=1;const v=F[id].maj;let ok=0;
  try{const lent=setTimeout(()=>{if(cur==id)etatE(local())},5000);try{await delai(db.doc('fiches/'+id).set(copie(F[id])))}finally{clearTimeout(lent)}ok=1;bloque=false;if(F[id]?.maj==v){sale.delete(id);if(cur==id)etatE('Enregistré')}secours()}catch(e){if(cur==id)etatE(local());if(!bloque&&!hors())dire(gardeOk?'Pas de réponse de la réserve. Tes choix sont gardés sur cet appareil.':'Enregistrement impossible : ne ferme pas la page.');bloque=true;attente()}
  enc[id]=0;if(sale.has(id)){clearTimeout(minut[id]);minut[id]=setTimeout(()=>ecrire(id),ok?100:15000)}}
@@ -6351,25 +6412,29 @@ function reprise(f){const E_=etapes(f),i=Math.max(0,E_.indexOf(pasL()[f.id]));re
 const enreg=f=>{if(f.tmp)adopter(f);else garder(f)};
 
 /* ---- conseils : logiques partagées avec les réponses validées, cadre, et peuples ou religions qui ressemblent */
-const LOGI=LOGIQUES.map(({n,l})=>({n,s:new Set(l.flatMap(x=>{const i=x.indexOf(':');if(i>0){const o=x.slice(0,i)+':'+slug(x.slice(i+1));return x.startsWith('ethos1')?[o,o.replace('ethos1','ethos2')]:[o]}const[q,v]=x.split('=');return[q+':'+CH[CH[q].src].ops[v-1].id]}))}));
+const LOGI=LOGIQUES.map(({n,l})=>({n,s:new Set(l.flatMap(x=>{if(x[0]=='@')return[x];const i=x.indexOf(':');if(i>0){const o=x.slice(0,i)+':'+slug(x.slice(i+1));return x.startsWith('ethos1')?[o,o.replace('ethos1','ethos2')]:[o]}const[q,v]=x.split('=');return[q+':'+CH[CH[q].src].ops[v-1].id]}))}));
 /* préparés par petits paquets au repos, pour ne jamais figer l'écran */
+/* une réponse banale, présente dans beaucoup de logiques, en dit moins qu'une réponse rare */
+const PRES={};for(const x of LOGI)for(const y of x.s)PRES[y]=(PRES[y]||0)+1;
+const force=p=>1-.6**p.reduce((t,v)=>t+PRES[v[0]]**-.6,0);
 let MODC=null;const MODP=[],MODL=MODELES.filter(m=>m.type!='piece'),modC=()=>MODC??=MODL.map((m,i)=>MODP[i]||modM(m)),prepM=()=>{if(MODC)return;for(let i=0;i<6&&MODP.length<MODL.length;i++)MODP.push(modM(MODL[MODP.length]));if(MODP.length<MODL.length)setTimeout(prepM,40)},modM=(m=>{const f=deModele(m);return{m,c:f.cadre,s:new Set(Object.entries(f.choix).flatMap(([k,l])=>l.map(s=>k+':'+s.id))),q:new Set(Object.keys(f.choix))}});
 function conseiller(f,k){const V=[];for(const q in f.choix)if(q!=k&&CH[q]&&eta(f,q)=='v')for(const s of f.choix[q])V.push([q+':'+s.id,s.n,q]);
- const c=f.cadre,g=lies(f).flatMap(x=>Object.entries(x.choix).filter(([q])=>CH[q]&&eta(x,q)=='v').flatMap(([q,l])=>l.map(s=>[q+':'+s.id,s.n,q])));
+ const c=f.cadre;for(const[t,o]of[['mode',MOD],['taille',TAI],['milieux',MIL],['periode',PER]])for(const v of[c[t]].flat())if(v)V.push(['@'+t+':'+v,(Array.isArray(o[v])?o[v][0]:o[v]).replace(/ \(.*/,''),'@'+t]);
+ const g=lies(f).flatMap(x=>Object.entries(x.choix).filter(([q])=>CH[q]&&eta(x,q)=='v').flatMap(([q,l])=>l.map(s=>[q+':'+s.id,s.n,q])));
  const L=LOGI.map(x=>({n:x.n,s:x.s,p:[...V,...g].filter(v=>x.s.has(v[0]))})).filter(x=>x.p.length);
- const poidsN=Object.fromEntries(L.map(x=>[x.n,1-.6**x.p.length])),contre={};for(const[x,y]of OPPOSEES){contre[x]=(contre[x]||0)+(poidsN[y]||0);contre[y]=(contre[y]||0)+(poidsN[x]||0)}
+ const poidsN=Object.fromEntries(L.map(x=>[x.n,force(x.p)])),contre={};for(const[x,y]of OPPOSEES){contre[x]=(contre[x]||0)+(poidsN[y]||0);contre[y]=(contre[y]||0)+(poidsN[x]||0)}
  const jumeau={ethos1:'ethos2',ethos2:'ethos1'}[k];
  /* ressemblance : part des réponses validées partagées, plus le cadre */
- const M=modC().filter(x=>x.m.type==f.type&&x.q.has(k)).map(x=>{const t=V.filter(v=>x.q.has(v[2])),e=t.filter(v=>x.s.has(v[0])).length,cd=[['mode',1.5],['taille',1.5],['periode',.7],['espece',.7]].reduce((a,[y,p])=>a+(c[y]&&c[y]==x.c[y]?p:0),0)+c.milieux.filter(y=>x.c.milieux.includes(y)).length*.5,cn=['mode','taille','periode'].filter(y=>c[y]).length*1.2;return{...x,e:e+cd,w:((e+cd)/(t.length+cn+3))**2}}),W=M.reduce((a,x)=>a+x.w,0),sait=V.length+['mode','taille','periode'].filter(y=>c[y]).length>1;
+ const M=modC().filter(x=>x.m.type==f.type&&x.q.has(k)).map(x=>{const t=V.filter(v=>x.q.has(v[2])),e=t.filter(v=>x.s.has(v[0])).length,cd=[['mode',1.5],['taille',1.5],['periode',.7],['espece',.7]].reduce((a,[y,p])=>a+(c[y]&&c[y]==x.c[y]?p:0),0)+c.milieux.filter(y=>x.c.milieux.includes(y)).length*.5,cn=['mode','taille','periode'].filter(y=>c[y]).length*1.2;return{...x,e:e+cd,w:((e+cd)/(t.length+cn+3))**2}}),W=M.reduce((a,x)=>a+x.w,0),sait=V.length>1;
  return ops(k).map((o,i)=>{const id=k+':'+o.id,a=avis(f,k,o),non=[...a.sur];if(a.manque.length)non.push('Acquis absent du cadre : '+liste(a.manque).join(', ')+'.');
   for(const[b,why]of KC[id]||[]){const j=b.indexOf(':'),q=b.slice(0,j),y=q!=k&&(f.choix[q]||[]).find(z=>z.id==b.slice(j+1));if(y)non.push('Contredit « '+y.n+' » : '+why+'.')}non.push(...croise(f,k,o.id));if(jumeau&&f.choix[jumeau]?.[0]?.id==o.id)non.push('Déjà choisi à l\'autre question.');
-  const l=L.filter(x=>x.s.has(id)).sort((x,y)=>y.p.length-x.p.length);let s=l.reduce((t,x)=>t+1-.6**x.p.length,0),oui=[];s-=.7*LOGI.reduce((t,x)=>x.s.has(id)?Math.max(t,contre[x.n]||0):t,0);
-  if(l.length){const p=[...new Set(l.flatMap(x=>x.p.map(v=>v[1])))].slice(0,2);oui.push('Va avec '+p.map(x=>'« '+x+' »').join(' et ')+' : '+l[0].n+'.')}
+  const l=L.filter(x=>x.s.has(id)).sort((x,y)=>force(y.p)-force(x.p));let s=l.reduce((t,x)=>t+force(x.p),0),oui=[];s-=.7*LOGI.reduce((t,x)=>x.s.has(id)?Math.max(t,contre[x.n]||0):t,0);
+  if(l.length){const p=[...new Set(l.flatMap(x=>[...x.p].sort((v,w)=>PRES[v[0]]-PRES[w[0]]).map(v=>v[1])))].slice(0,2);oui.push('Va avec '+p.map(x=>'« '+x+' »').join(' et ')+' : '+l[0].n+'.')}
   if(a.nat.length){s+=Math.min(1.4,a.nat.reduce((t,x)=>t+(ESP[x]?.4:.7),0));oui.push('Naturel pour ton cadre : '+liste(a.nat).map(x=>x.replace(/ \(.*/,'')).join(', ').toLowerCase()+'.')}
   if(sait&&W&&M.length>14){const h=M.filter(x=>x.s.has(id)),p=h.reduce((t,x)=>t+x.w,0)/W,b=h.length/M.length;s+=Math.max(0,p*1.2+(p-b)*2);const r=h.filter(x=>x.m.reel&&x.e>=(V.length<4?1:2)).sort((x,y)=>y.e-x.e).slice(0,2).map(x=>x.m.nom);if(r.length&&(p>.12||p>b*1.3))oui.push('Sur Terre, peuples proches : '.replace('peuples',f.type=='religion'?'croyances':'peuples')+r.join(', ')+'.')}
   return{o,s:non.length?-1:s,oui,non,i}})}
 /* l'ordre se fixe à l'arrivée sur la question : rien ne bouge sous le doigt */
-function conseils(f,k){if(CONS?.k==k&&CONS.id==f.id)return CONS;const A=conseiller(f,k),ch=new Set((f.choix[k]||[]).map(s=>s.id)),B=A.filter(x=>x.s>=.45&&x.oui.length).sort((x,y)=>y.s-x.s),n=A.length>25?5:A.length>7?3:2,m=B[0]?.s||0,top=B.filter(x=>x.s>=m*.5).slice(0,n);let cour=false;if(!top.length){const M=modC().filter(x=>x.m.type==f.type&&x.q.has(k));if(M.length>14){const T=A.filter(x=>!x.non.length&&!ch.has(x.o.id)).map(x=>[M.filter(y=>y.s.has(k+':'+x.o.id)).length,x]).filter(x=>x[0]>=M.length*.12).sort((x,y)=>y[0]-x[0]).slice(0,3);if(T.length){cour=true;top.push(...T.map(x=>({...x[1],oui:[]})))}}}const dans_=x=>top.some(y=>y.o.id==x.o.id);
+function conseils(f,k){if(CONS?.k==k&&CONS.id==f.id)return CONS;const A=conseiller(f,k),ch=new Set((f.choix[k]||[]).map(s=>s.id)),B=A.filter(x=>x.s>=.33&&x.oui.length).sort((x,y)=>y.s-x.s),n=A.length>25?5:A.length>7?3:2,m=B[0]?.s||0,top=B.filter(x=>x.s>=m*.5).slice(0,n);let cour=false;if(!top.length){const M=modC().filter(x=>x.m.type==f.type&&x.q.has(k));if(M.length>14){const T=A.filter(x=>!x.non.length&&!ch.has(x.o.id)).map(x=>[M.filter(y=>y.s.has(k+':'+x.o.id)).length,x]).filter(x=>x[0]>=M.length*.12).sort((x,y)=>y[0]-x[0]).slice(0,3);if(T.length){cour=true;top.push(...T.map(x=>({...x[1],oui:[]})))}}}const dans_=x=>top.some(y=>y.o.id==x.o.id);
  const pris=A.filter(x=>ch.has(x.o.id)&&!dans_(x));return CONS={k,id:f.id,pris,top,cour,non:A.filter(x=>x.non.length&&!pris.includes(x)),reste:A.filter(x=>!x.non.length&&!dans_(x)&&!pris.includes(x)),n:A.length}}
 /* cadre : mêmes conseils, plus simples */
 function optC(f,k){const c=f.cadre,t=(o,d=()=>'')=>Object.entries(o).map(([id,x])=>({id,n:Array.isArray(x)?x[0]:x,d:d(id,x)})),ok=(l,g,why,b='')=>l.map(o=>g(o.id)?{...o,oui:why}:{...o,non:b}),haut=x=>c.periode&&(ETAG[x]||0)>rangP(c.periode);
