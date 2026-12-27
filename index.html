@@ -47,13 +47,20 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 .som .ico{margin-right:0}.som b{flex:1;text-align:left}.somm button{grid-template-columns:22px 1fr auto}.somm .prg{grid-column:1/-1;margin:0;height:5px}.tot{padding-bottom:6px}
 .fin{padding:20px 0 0}.fin button:not(.lnk){display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-color:var(--ok);font-weight:700}.fin p{display:flex;gap:10px;align-items:center;margin-top:8px}.fin p.soft{display:block}
 .ici .q{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:5px}
+.grand{width:100%;min-height:60px;font-size:20px;font-weight:700;margin-top:14px}.rel2{color:var(--r);min-height:50px;font-size:18px;margin-top:10px}.autres{margin:20px 0 60px}.cards{margin-bottom:26px}
+.pas .pg{padding-bottom:110px}.fil{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:16px}.fil b{color:var(--a)}.pas .prg{height:8px}
+#qt .nw{white-space:nowrap}#qt{font-size:30px;margin:22px 0 10px;outline:none;text-wrap:balance}.etq{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:10px;min-height:32px}.etq.f{color:var(--soft)}.etq.r{color:var(--rev)}.etq.v{color:var(--ok)}
+#ops2{padding-top:8px}#ops2 h3{font-size:20px;margin:24px 0 8px}.opt{display:grid;grid-template-columns:26px 1fr;gap:12px;width:100%;text-align:left;padding:13px 12px;margin-top:8px;border-radius:8px;align-items:start}.opt b{font-size:18px}.opt span span{display:block;color:var(--soft);font-size:16px}.opt .oui{color:var(--ok)}.opt .flag{color:var(--warn)}.opt em{font-style:normal;font-size:14px;font-weight:700;color:var(--a);margin-left:8px}
+.opt[aria-pressed=true]{border:2px solid var(--a);padding:12px 11px;background:var(--field)}.ck .ro{fill:none;stroke:var(--soft);stroke-width:1.8}.ck .co{fill:none;stroke:none}[aria-pressed=true] .ck .ro{fill:var(--a);stroke:var(--a)}[aria-pressed=true] .ck .co{stroke:var(--on);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pas .sel{padding:0 0 6px 50px;display:block}.cg{color:var(--ok)}.gros{font:400 28px/1.2 "Young Serif",Georgia,serif;min-height:64px;margin-bottom:10px}.zone{width:100%;font-weight:700;color:var(--a)}#ops2 .form{margin-top:14px}
+.pied{position:fixed;inset:auto 0 0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}.pied .wrap{display:flex;gap:8px}.pied button{flex:1;min-height:52px;font-weight:700;padding-inline:8px}.pied [data-a=pprec]{flex:0 0 52px}.pied i{display:inline-block;width:11px;height:11px;border:solid var(--a);border-width:0 2.5px 2.5px 0;transform:rotate(135deg)}.pied :disabled{opacity:.3}
+.gt{font-size:19px}.gt b{font-size:30px;font-family:"Young Serif",Georgia,serif;font-weight:400}.seg{display:flex;margin:18px 0 8px}.seg button{flex:1;border-radius:0;margin-left:-1px;padding-inline:4px}.seg button:first-child{border-radius:6px 0 0 6px}.seg button:last-child{border-radius:0 6px 6px 0}.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.pas .part>summary b{flex:1}.lq{display:grid;grid-template-columns:22px 1fr;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 2px;align-items:start}.lq .soft,.lq .flag{font-size:15.5px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="home"><svg class="weave" id="tissu" height="190" aria-hidden="true"></svg><div class="wrap">
-<h1>Cultures et religions</h1><p class="soft">Choisis dans les listes, ajoute tes idées, range le tout dans la réserve. Chaque choix ajoute un fil au tissu de la fiche.</p>
-<div class="two"><button class="pri" data-a="creer0">Créer</button><button data-a="cher0">Chercher</button><button data-a="pretes" data-v="reel">Cultures réelles</button><button data-a="pretes" data-v="culture">Cultures de fantasy</button></div>
-<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Prête</option></select></div>
-<button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p style="margin:-30px 0 50px"><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p></div></main>
+<h1>Cultures et religions</h1><button class="pri grand" data-a="new" data-v="culture">Créer une culture</button><button class="grand rel2" data-a="new" data-v="religion">Créer une religion</button>
+<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p><details class="part autres"><summary><b>Autres outils</b></summary><div class="two"><button data-a="pretes" data-v="reel">Cultures réelles</button><button data-a="pretes" data-v="culture">Cultures de fantasy</button><button data-a="cher0">Chercher</button><button data-a="creer0">Hasard et pièces</button></div><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Prête</option></select></div><button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button></details></div></main>
 <main id="ed" hidden></main><dialog id="dlg"></dialog><div id="msg" role="status" popover="manual"></div>
 <script>
 /* Listes de base (Claude, 25/12/2026). Une ligne = Nom|phrase|conditions.
@@ -5647,6 +5654,136 @@ cuisine:Bouillie de graines;Lait et fromages;Viande fumée|habitat:Maison longue
 `;
 
 </script><script>
+/* Conseils (27/12, 21 h 07). Chaque ligne est une logique : des réponses qui vont ensemble.
+   Une option est conseillée quand des réponses déjà validées partagent sa logique. « q=1,2 » : réponses 1 et 2 de q ; « liste:Nom ». */
+const LOGIQUES=`une société d'égaux|ethos1:Égalitaire;ethos1:Communautaire;ethos1:Moqueur;admire:La générosité;meprise:La vantardise;meprise:L'avarice|es_a1=1 es_a2=5 so_a1=1 so_a2=9 so_b1=1 so_c1=1,2 so_c2=1 po_a1=1,2 po_b1=5 po_b2=1 po_c8=1 po_d1=12,5 po_e1=1,6 po_f1=1,6 po_g1=1 po_h4=8,12 po_m6=1 po_n1=1 ju_a1=1,6 ju_a2=1 ju_a3=4 ju_b1=1,2,4 ju_d1=3,4 ec_a1=1,2 ec_a3=1 ec_c1=2 ec_e1=1 qu_a3=1 qu_a5=1 qu_c3=1 ex_a1=1 ex_a3=1 or_a1=1
+la naissance décide|ethos1:Hiérarchique;meprise:La naissance obscure|so_a1=4,6 so_a2=2 so_a3=1,2 so_b1=2,3 po_b2=3,6 po_c8=3,4 po_d1=2 po_e1=2 po_e3=1 po_f1=7 fa_e1=4 fa_b4=5 fa_b3=4 ju_a2=2 qu_a3=4 qu_a5=5 qu_c3=4 gu_b1=5 gu_d1=3 ec_a1=7 ex_b1=4 ex_b3=4 mo_b4=5 pa_a4=8 or_a2=5 or_a3=3
+un État qui organise|ethos1:Dévoué à l'État;ethos1:Légiste;ethos1:Bâtisseur;admire:Le service public|so_a2=8 so_a3=5 po_a1=4 po_b2=6,7,11 po_b3=10 po_d1=13,18 po_e1=13,16 po_g1=9 po_h4=3,11 po_m6=4 ju_a1=5 ju_b1=9 ju_d1=2,9 ec_a1=5 ec_c1=3,6 gu_b1=6 ex_a1=6 ex_a3=5 pa_a3=5 or_a3=8
+le prestige par le don|ethos1:Festif;ethos1:Compétitif;admire:La générosité;meprise:L'avarice|so_a1=3 so_a2=9,4 so_a3=4 po_b2=2 po_c8=12 po_d1=6 po_f1=6 po_h4=2 po_m6=1,3 ec_a3=5 ec_c1=2,7 ec_d3=1,2 ec_e1=1,5 ex_d4=4
+l'honneur des armes|ethos1:Belliqueux;ethos1:Audacieux;admire:Le courage face à la bête;admire:Le corps maîtrisé;meprise:La lâcheté;meprise:Le bouclier perdu|es_a1=2 so_a2=4,6 so_a3=3 so_e4=4 po_b2=8 po_b3=7 po_c8=9 po_d1=3,4 po_e1=10,12 po_h4=4 ju_a3=9 ju_b1=6 gu_a1=3,4 gu_a2=5 gu_d1=2 pa_b1=4 pa_b3=1 mo_b4=3 au_c2=7
+la conquête|ethos1:Conquérant|gu_a1=5 gu_a2=2,9 po_h4=10 po_b2=7 po_d1=15 po_e1=17 ec_c1=6 so_b1=3 gu_c2=3,7 gu_c4=7 gu_b1=6 au_b2=3 au_a5=6 au_c2=6 na_a1=5 na_a2=4 or_d2=4,8 or_b5=5
+la paix avant tout|ethos1:Harmonieux;ethos1:Mesuré;ethos1:Contemplatif;admire:Celui qui apaise;admire:Le calme;meprise:La colère;meprise:La cruauté|es_a2=2 po_b2=10 po_g1=1 po_h4=3 ju_b1=1,3 ju_d1=1 ju_d4=1 gu_a1=1,2 gu_c1=7 gu_c2=6,1 gu_c4=4,6 gu_d1=1,5 ex_d4=5 au_a1=2 au_c2=1
+l'honneur des lignées|admire:La parole tenue|es_a1=6 ju_a3=5 ju_b1=7,5 ju_b3=3,4 ju_d4=1 gu_a2=1 gu_a1=3 gu_c1=8 gu_c4=3 fa_a1=2 fa_b4=2 ec_a1=3 po_b3=2 po_b2=3 mo_b5=3
+le respect des anciens|ethos1:Patient;ethos1:Mémorieux;admire:La sagesse des vieux;admire:La mémoire longue|es_a3=4 so_a2=1 so_d1=1,2,3 po_b2=4 po_b3=1 po_c8=2 po_d1=1,14 po_e1=3 po_e3=4 po_h4=9 ju_a1=1,2 fa_b3=5 qu_a5=2 ex_a1=2 ex_a4=1,2 pa_a4=3 or_a2=2
+les ancêtres présents|ethos1:Mémorieux;meprise:L'oubli des morts|es_a3=4 so_d1=7 so_a2=12 po_d1=16 na_a1=3 ec_a1=9 ex_b1=5 ex_b3=4 pa_d2=4 pa_d5=1,4 pa_d6=1,7 qu_a5=8 di_a1=2 di_b1=2 mo_b1=4,5 mo_b3=1 mo_b5=2,4,5 mo_c1=1,7 co_a1=2 co_a3=3 co_b1=7 or_a1=1,2 or_a2=5 or_b1=1 or_b5=1 pr_a4=2 pr_a3=3
+la lignée des mères|admire:La force tranquille des femmes âgées|fa_a1=1 fa_c1=1,3 fa_d1=6 fa_e1=3,6 fa_b2=2 so_c1=2 so_c2=4 so_e4=5 po_b3=5 po_e1=8 pa_a4=1 or_a2=3
+la lignée des pères||fa_a1=2 fa_c1=2 fa_e1=2,4 fa_b1=2 fa_b3=4 so_c1=3 so_c2=2 po_c8=6 po_e1=2 pa_a4=2 gu_b1=2 qu_a3=3 qu_a5=7 or_a2=4
+femmes et hommes à égalité||so_c1=1,2 so_c2=1,4 fa_a1=3 fa_b1=1 fa_b2=2 fa_b3=1,2 fa_c1=4,5,6 fa_e1=1 gu_b1=3
+la vie de chasse et de marche|ethos1:Errant;admire:La patience à l'affût;admire:Le courage face à la bête;meprise:La vie sédentaire;meprise:Le chasseur vantard|po_a1=2,3 so_d1=5 ec_a1=1 ec_a3=1 ec_c1=1,4 na_a1=1,2 na_a2=1,2 na_a3=2,5,6 na_c1=1,2,3 na_c3=2 na_d1=1 ex_b1=7,1 ex_c3=2 ju_a3=13,4 ju_b1=2 fa_c1=6 qu_a5=6 di_a1=1,3 di_b1=3 pr_a5=2,3 co_b1=3 pa_d6=4,5 mo_c1=4,5
+la vie aux champs|ethos1:Laborieux de la terre;ethos1:Prévoyant;ethos1:Patient;admire:La terre bien tenue;meprise:La paresse;meprise:La vie errante|es_a3=2 ec_b2=1 ec_a1=3,8 so_e4=8 na_a1=3,4 na_a2=3,4 na_c1=5 ex_d4=4,3 ex_b3=1 qu_a6=3 po_h4=6 gu_c1=9 di_b3=2 di_c1=2 pr_a3=1,2 pr_a4=2
+la vie des troupeaux|ethos1:Errant;ethos1:Tous les troupeaux nous reviennent;admire:Le beau troupeau;admire:La monture bien menée;meprise:La vie sédentaire|so_a2=3 so_e4=2 na_a1=2 na_c1=4 gu_a1=3 gu_a2=3 gu_c2=2 ec_a1=2 fa_a1=2 fa_b1=2 ju_b1=5 au_a1=1 pr_a4=4
+le commerce|ethos1:Marchand;ethos1:Entreprenant;ethos1:Citadin;admire:La richesse;admire:La réussite partie de rien|es_a2=4 so_a2=3 so_a3=4 po_b3=8,13 po_d1=7 po_e1=15 ec_a1=4 ec_c1=5 ec_d3=3,6 ec_e1=3,4 gu_a2=8 gu_b1=7 gu_c2=2 gu_c4=1 au_a1=1,2 au_a5=5 au_b2=2,4 au_b3=4 ex_a4=4 ex_a3=4 ju_a1=6 ju_a3=11 or_d1=4 pr_a4=8
+le sacré au centre|ethos1:Pieux|es_a1=4 so_a2=7,11 so_a3=6 so_e4=7 po_b2=9 po_b3=6 po_c8=13 po_d1=9,10,11 po_e1=9,11,14 po_g1=8 po_h4=5,6 po_m6=4,5 po_n1=4,5,7 ju_a1=4 ju_a3=7 ju_b1=8 ju_d4=2 ec_a1=6 ec_c1=3 gu_a2=6 gu_c1=4 gu_c2=4 ex_a1=5 fa_d1=12 pa_a4=5 or_a1=3,4 re_n1=4,5,7 di_a2=3 co_b1=4,10 pr_a3=9
+un souverain au-dessus des hommes||po_b2=6,7 po_d1=9,11 po_e1=2 po_g1=6 po_m6=5 po_n1=5,6 ju_a1=3 ju_d4=3 ec_a1=5 ec_d3=5 di_a2=3 re_n1=5,6 pa_d6=6 mo_c1=6
+un monde plein d'esprits||di_a1=1,3,10 di_a3=1,7 di_a4=2,4 di_a5=1,2 di_b1=1,3,6 na_c1=1,2 na_c3=2,3 na_a3=3 na_d1=1,2 na_d2=2,3 or_a1=2 or_a3=1 or_b1=7,3,4 or_d1=2 pr_a5=2 pr_a3=5,1 pr_c2=3 mo_a1=3,4 mo_a2=9,10 mo_b3=3 co_a2=5 co_a3=3 co_b1=2,3
+un dieu et une parole||di_a1=7 di_a3=2 di_a4=3,5 di_a5=4,5 di_b1=4,5 di_b3=4 di_c1=3 mo_a1=2 mo_b1=2,7 mo_b2=7,2 mo_b4=2,6 mo_c1=1 pa_d6=1 co_a1=1,5 co_a2=6,1 co_a3=4 co_b1=8,11 co_b3=4,8 co_b4=2,3 or_a3=4,8 or_b1=6,9,10 or_b5=2,3 or_d1=5 or_d2=3 pr_a4=7,8 pr_c2=4,2 ex_a1=6
+le détachement|ethos1:Contemplatif;ethos1:Austère|di_a1=12,10 di_b1=7,4 di_b3=5 di_c1=2 mo_b1=3,6 mo_b3=3,4 mo_b4=2 mo_c1=2 pa_d6=2 co_a1=3 co_a2=1,7 co_a3=5 co_b1=9 co_b4=5,4 or_a2=9 or_a3=4,5 or_b1=2 or_d1=2 or_d2=6 na_c3=4 pr_a4=6,1 ex_b3=1
+plusieurs dieux à honorer||di_a1=5,6 di_a2=1,2,3,4 di_a3=2,7 di_a4=2,4 di_a5=1,3 di_b3=3 mo_b2=1 co_b4=1 or_a1=3 or_a3=3,8 or_b5=1 or_d1=3 or_d2=1,2 pr_a3=1,2,3 pr_a4=2,3,4 pr_b2=2,4 pr_c2=1 re_n1=3,6
+la pureté||so_a1=5 so_a2=11 ju_a3=6,7 fa_b4=3 au_c4=1,2 qu_c1=3 qu_a3=4 co_a2=3 co_b3=3 pr_a3=4 pr_b2=2 or_a2=5 or_d1=6
+la retenue|ethos1:Mesuré;ethos1:Raffiné;ethos1:Austère;admire:Le calme;admire:Le silence;meprise:La plainte;meprise:Le bavardage;meprise:La colère|es_a1=1,2 es_a2=2,3 qu_c1=3 qu_d4=3 qu_d5=2 pa_d3=2 ju_a3=3 ju_d1=3 co_a2=4 co_b1=5
+la chaleur et la fête|ethos1:Festif;ethos1:Communautaire;ethos1:Hospitalier;admire:Le conteur;admire:L'éloquence;meprise:Celui qui mange seul|es_a1=7 es_a2=1,4,5 qu_a3=1 qu_a6=3 qu_c1=1 qu_d4=1 qu_d5=1 pa_d3=1,8 pa_b3=7 ex_b1=3 ex_d4=2,3,4 ec_e1=5 au_a1=1 di_a5=6 pr_a3=7
+l'accueil des autres|ethos1:Hospitalier;ethos1:Curieux|au_a1=1,2 au_a5=2,3,5 au_b2=2,4 au_b3=3,4 au_c2=1 au_c4=4,5 qu_a5=4 ju_a3=10 fa_b4=9 gu_c2=1 or_d1=2,3,4
+le repli sur soi|ethos1:Farouche;ethos1:Insoumis;ethos1:Libre par la fuite|au_a1=4,5,6 au_a5=1,4 au_b2=1,6 au_b3=1 au_c2=5,8 au_c4=1,2 ju_a2=7 ex_a4=1,2 gu_a1=2 gu_a2=2 fa_b4=3 ec_c1=1 or_d2=9,10
+le goût du nouveau|ethos1:Inventif;ethos1:Curieux;ethos1:Savant;ethos1:Avide de nouveau;ethos1:Entreprenant;admire:La découverte;admire:Le génie;meprise:L'ignorance;meprise:L'argument d'autorité|es_a3=5 ex_a4=3,4 ex_b3=3 ex_a3=1 au_b3=3,4 so_a2=5 na_a2=4 po_d1=8,19 co_a1=7 di_b1=7 or_d1=4
+le savoir écrit|ethos1:Savant;ethos1:Raffiné;admire:Le savoir écrit|so_a2=5 so_a3=5 po_b3=10 po_c8=10 po_d1=8 po_e1=13 po_g1=9 ju_a1=5,7 ex_a1=6 fa_d1=10,9 or_b1=6,10,2 di_b1=5 co_b4=4
+les gens de métier|ethos1:Industrieux;admire:La main habile;admire:Le forgeron;meprise:La hâte|so_a2=10 so_c1=4 so_e4=6 po_b3=9 ec_b2=1 ex_a1=7 ex_a3=3 fa_d1=9 qu_c3=6
+des maîtres et des servants|meprise:Le travail des mains|so_a1=4,5 so_b1=3 ec_b2=3 ec_a1=7 ec_d3=6 ec_e1=3 gu_a2=4 gu_b1=8 gu_c2=3 ju_d1=10 ju_a2=2 ju_a3=12
+chacun mène sa vie|ethos1:Audacieux;admire:La réussite partie de rien|es_a1=3 es_a2=1 fa_a1=9 fa_b1=1 fa_b2=2 fa_b3=1 fa_c1=4,5 fa_e1=1,10 ec_a1=4 ec_a3=4 qu_a3=2 pa_a4=7 ex_a4=3 so_a3=4 co_a1=6 or_b5=3
+les âges de la vie||so_a2=1 so_e4=2 po_b3=11 po_c8=8 po_e1=3 po_f1=3,4 pa_b1=3 pa_b3=2,4,6 gu_b1=4 fa_d1=3 qu_c3=3 ex_a3=2
+une cité de citoyens|ethos1:Citadin;ethos1:Légiste;admire:L'éloquence|es_a1=5 po_a1=4 po_b1=5,3 po_b2=11 po_b3=4,15 po_c8=5 po_d1=12,13 po_e1=4,6,11 po_f1=3 po_g1=2,4 ju_a1=5,6 ju_a2=1 ju_b1=9 ju_d1=2,5 gu_b1=2
+les alliances entre groupes||fa_b4=2,7 fa_c1=8 gu_a2=10 gu_c4=2,5 au_a5=2 so_e4=9 ec_c1=2 po_b3=3
+ménager la nature|ethos1:Prévoyant;ethos1:Harmonieux;meprise:Le gaspillage|es_a3=3 na_a2=2,3 na_a3=2,3,4,5,6 na_c1=1,2,3 na_c3=2,3 na_d1=1 ju_a3=13 co_a2=5 di_c1=4
+tirer parti de la nature|ethos1:Conquérant;ethos1:Entreprenant|na_a1=4,5 na_a2=4,5 na_a3=1 na_c1=4,5,6 na_c3=1 na_d1=3
+la vie austère|ethos1:Austère;admire:L'endurance;admire:Le don sans témoin;meprise:La mollesse|qu_a6=5 qu_c1=3 qu_d5=2 ec_e1=2 ex_c3=4,6 ex_d4=1 na_d2=5 po_m6=2 co_b4=5
+le secret et l'initiation|ethos1:Rusé|so_e4=3 po_b3=12 ex_a3=2,3 pa_b3=2,3 na_d2=2 or_a3=5 or_b1=2,8 or_b3=2,3 pr_c2=3
+la peur des morts||pa_d2=1 pa_d3=7 pa_d5=3 pa_d6=2,4,5 mo_b1=2,4 mo_b5=3 mo_c1=2,4,5 co_a2=3
+la ruse|ethos1:Rusé;ethos1:Moqueur;admire:La ruse|es_a2=2,5 ex_b1=3,6 ex_d4=2 gu_c1=1 ju_b1=4 di_a2=5 di_a4=4
+un peuple qui se serre les coudes|ethos1:Solidaire dans l'épreuve;ethos1:Insoumis|au_b2=6 es_a3=4 ec_a3=1,3 ju_a3=5 fa_b4=3,8 na_a1=6 po_d1=17 po_h4=1 so_e4=8 gu_a1=2 di_b3=6 or_d2=9
+rendre ce qu'on a reçu|ethos1:Redevable;meprise:L'ingratitude;meprise:La dette;admire:La parole tenue|ec_a3=3 ec_c1=2 ec_d3=1,2 ju_b1=5 ju_d1=1 co_a2=8 co_b3=2,6 di_a4=2 pr_a3=2,3
+la raison plutôt que le divin||di_a1=12,13 di_a4=1 di_a5=7 di_b1=7 di_b3=1 mo_a1=1 mo_b1=1 co_a1=4,7 co_a3=1,5 co_b1=1 or_a1=1 pr_a4=1 pr_a5=1 po_n1=1,2 re_n1=1,2`.split('\n').map(l=>{const[n,a,b]=l.split('|');return{n,l:[...a?a.split(';'):[],...b.split(' ').flatMap(x=>{const[q,v]=x.split('=');return v.split(',').map(i=>q+'='+i)})]}});
+/* une question par écran : son titre doit se comprendre seul */
+const TITRES=Object.fromEntries(`ethos1|Qu'est-ce qui guide ce peuple avant tout ?
+ethos2|Qu'est-ce qui le nuance, ou le contredit ?
+admire|Qu'admire-t-on le plus ?
+meprise|Que méprise-t-on le plus ?
+groupe|Le groupe ou l'individu ?
+risque|La prudence ou le risque ?
+regles|Des règles strictes ou souples ?
+cuisine|Que mange-t-on, et comment ?
+habitat|Où et comment habite-t-on ?
+parure|Comment s'habille-t-on et se pare-t-on ?
+corps|Quel rapport a-t-on au corps ?
+animaux|Que vit-on avec les animaux ?
+plantes|Que fait-on des plantes ?
+arts|Quels arts pratique-t-on ?
+musique|Quelle musique, quelles danses ?
+jeux|À quoi joue-t-on ?
+fetes|Que fête-t-on ?
+recits|Comment garde-t-on la mémoire ?
+naissance|Que fait-on à une naissance ?
+adulte|Comment marque-t-on l'entrée dans l'âge adulte ?
+noces|Comment s'unit-on ?
+deuil|Que fait-on pour ses morts ?
+origine|D'où vient le monde ?
+monde|Quelle forme a le monde ?
+especes_o|Pourquoi existe-t-il plusieurs espèces ?
+puissances|Quelles puissances vénère-t-on ?
+rites|Quels rites accomplit-on ?
+specialistes|Qui sont les spécialistes du sacré ?
+interdits|Qu'est-ce qui est interdit ?
+lieux|Quels lieux sont sacrés ?
+objets|Quels objets sont sacrés ?
+temps|Quels moments sont sacrés ?
+principes|Quels sont les trois principes au cœur de cette religion ?
+po_b1|Combien de gens dirigent ?
+po_c8|Qui peut prétendre à diriger ?
+po_d1|D'où vient la légitimité de celui qui dirige ?
+po_e1|Qui désigne celui qui dirige ?
+po_e3|À quel héritier passe le pouvoir ?
+po_f1|Pour combien de temps dirige-t-on ?
+po_h4|Qu'attend-on de celui qui dirige ?
+po_m6|Quelle distance entre le dirigeant et les gens ?
+ju_b1|En cas de conflit, que fait-on d'abord ?
+fa_b1|Combien d'époux peut-on avoir ?
+fa_b2|Pour combien de temps s'unit-on ?
+fa_b3|Qui choisit les époux ?
+fa_b4|Avec qui se marie-t-on ?
+fa_d1|Qui élève les enfants ?
+fa_e1|À qui vont les biens d'un mort ?
+ec_d3|Que fait-on des dettes ?
+au_a5|Un étranger peut-il rester ?
+au_c2|Comment voit-on les autres espèces ?
+au_c4|Peut-on s'unir à une autre espèce ?
+gu_c1|Qu'est-ce qui est interdit à la guerre ?
+qu_a6|Que pense-t-on de l'ivresse ?
+na_d2|Et les plantes qui changent l'esprit ?
+ex_a3|Le savoir est-il partagé ?
+pa_a4|Qui donne le nom à l'enfant ?
+pa_b3|En quoi consiste le passage à l'âge adulte ?
+pa_d2|Combien de temps dure le deuil ?
+pa_d3|Comment montre-t-on son deuil ?
+pa_d5|Dit-on encore le nom du mort ?
+pa_d6|Que fait-on du corps des morts ?
+di_a4|Le sacré s'occupe-t-il de nous ?
+di_a5|Que veut le sacré ?
+di_b1|D'où tient-on cette croyance ?
+mo_a2|Où est l'âme ?
+mo_b1|Que devient-on après la mort ?
+mo_b2|Où va-t-on après la mort ?
+mo_b4|De quoi dépend le sort des morts ?
+mo_c1|Que fait-on du corps des morts ?
+co_b3|Comment rachète-t-on une faute ?
+or_a1|Y a-t-il des spécialistes du sacré ?
+or_a2|Qui peut être spécialiste du sacré ?
+or_a3|Comment devient-on spécialiste du sacré ?
+or_b3|La croyance est-elle secrète ?
+re_n1|Quel lien avec le pouvoir ?
+or_d2|Que fait-on face aux autres croyances ?
+pr_a3|Pourquoi fait-on des rites ?
+pr_a4|Que donne-t-on au sacré ?
+pr_b2|Que se passe-t-il si on brise un interdit ?`.split('\n').map(l=>l.split('|')));
+
+</script><script>
 /* version téléphone : la réserve vit dans la base du téléphone (IndexedDB), sans réseau ni compte.
    Même interface que la base en ligne, pour que app.js reste commun aux deux versions. */
 window.TELEPHONE=true;
@@ -5658,7 +5795,10 @@ const db={doc:p=>({set:async v=>{await faire('readwrite',s=>s.put(v,p));await di
  collection:n=>({onSnapshot:(f,ko)=>{(L[n]??=[]).push(f);lire(n).then(docs=>f({docs,metadata:{fromCache:false}}),e=>ko?.(e))}})};
 window.claude={use:async()=>{await ouvre;return db}};
 navigator.storage?.persist?.().catch(()=>{});
-navigator.serviceWorker?.register('sw.js').catch(()=>{})}
+/* nouvelle version : rechargée à l'accueil, jamais au milieu d'une question ; on la cherche aussi au retour dans l'application */
+const deja=!!navigator.serviceWorker?.controller;
+navigator.serviceWorker?.addEventListener('message',e=>{if(e.data!='neuf')return;e.ports[0].postMessage(1);if(!deja)return;window.MAJ=true;if(!document.getElementById('home').hidden)location.reload()});
+navigator.serviceWorker?.register('sw.js').then(r=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})).catch(()=>{})}
 
 </script><script>
 {
@@ -5823,7 +5963,7 @@ function cadreAvis(f){const c=f.cadre,r=[];if(c.espece&&c.region&&!CHEZ[c.espece
  if(c.precis&&c.mode=='cult'&&!c.acquis.includes('agri'))r.push('Des cultivateurs sans l\'acquis « Agriculture ».');if(c.precis&&c.mode=='past'&&!c.acquis.includes('elevage'))r.push('Des éleveurs sans l\'acquis « Élevage ».');if(c.precis&&c.mode=='urb'&&!c.acquis.includes('ville'))r.push('Des gens des villes sans l\'acquis « Ville ».');return r}
 const rempli=f=>ord(f).filter(k=>f.choix[k]?.length).length;
 /* ---- suivi (27/12, 20 h 25) : f à faire, r à revoir (hasard, modèle, « à discuter »), v validée. Une réponse choisie à la main est validée ; f.vu garde les questions validées vides ; s.mo : venue d'un modèle */
-const suivi=k=>!k.endsWith('_sp');
+let CLASS=!!window.VUE_LISTES;const suivi=k=>!k.endsWith('_sp');
 const eta=(f,k)=>{const l=f.choix[k]||[];return l.length?l.some(s=>s.disc||s.mo||!garde(s))?'r':'v':f.vu?.[k]?'v':'f'};
 const MOTE={f:'À faire',r:'À revoir',v:'Validée'};
 const ICO=(e,s=22)=>`<svg class="ico ${e}" viewBox="0 0 24 24" width="${s}" height="${s}" role="img" aria-label="${MOTE[e]}">${{f:'<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/>',r:'<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 2.5a9.5 9.5 0 0 0 0 19z" fill="currentColor"/>',v:'<circle cx="12" cy="12" r="10.6" fill="currentColor"/><path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'}[e]}</svg>`;
@@ -5873,14 +6013,14 @@ function envoyerTout(){for(const i of sale)ecrire(i);for(const i in OA)envoyerO(
 addEventListener('online',()=>{if(cur&&sale.has(cur))etatE('Enregistrement…');attente();envoyerTout()});
 addEventListener('offline',()=>{if(cur&&sale.has(cur))etatE(local());attente()});
 /* ---- accueil */
-function accueil(){cur=null;attente();rappel();$('ed').hidden=true;$('home').hidden=false;const all=Object.values(F).sort((a,b)=>b.maj-a.maj),q=slug($('q').value),t=$('ft').value,e=$('fe').value;
+function accueil(){if(window.MAJ)return location.reload();cur=null;attente();rappel();$('ed').hidden=true;$('home').hidden=false;const all=Object.values(F).sort((a,b)=>b.maj-a.maj),q=slug($('q').value),t=$('ft').value,e=$('fe').value;
  const src=all.length?all.slice(0,3):[];const cols=[];if(src.length)for(const f of src)cols.push(...fils(f).slice(0,Math.ceil(48/src.length)));else for(let i=0;i<17;i++)cols.push('fil'+Math.min(i,16-i));
  const[v,s]=tissu(cols,all[0]?.type=='religion',all[0]&&P_(all[0]));$('tissu').setAttribute('viewBox',v);$('tissu').setAttribute('preserveAspectRatio',innerWidth>700?'xMidYMid slice':'none');$('tissu').innerHTML=s;$('filt').hidden=!all.length;{const n=all.filter(f=>f.etat=='brouillon').length,b=$('menb');b.hidden=n<2;b.textContent=`Supprimer plusieurs brouillons (${n})`}
  const l=all.filter(f=>(!t||f.type==t)&&(!e||f.etat==e)&&(!q||slug([f.nom,f.resume,code(f),f.sim,ESP[f.cadre.espece],...Object.values(f.choix).flat().map(x=>x.n)].join(' ')).includes(q)));
- $('cards').innerHTML=!pret&&!all.length?'<p class="soft">Ouverture de la réserve…</p>':l.map(f=>{const c=f.cadre,d=aDisc(f).length;return`<div class="cw"><button class="card ${CL(f)}" data-a="open" data-v="${E(f.id)}">${trame(f,56)}<div><h3>${E(f.nom||'Sans nom')}</h3><p>${TYP(f)}${[P_(f)&&f.nature=='trait'&&CH[f.liste].lab,ESP[c.espece],REG[c.region],PER[c.periode]?.[0]].filter(Boolean).map(x=>' · '+E(x)).join('')}</p><p class="soft">${f.tmp?'<b>Pas encore gardée</b> · ':''}${code(f)}${!P_(f)&&versions(f).length>1?` · version ${versions(f).indexOf(f)+1} sur ${versions(f).length}`:''} · ${ETATS[f.etat]}${P_(f)?' · '+rempli(f)+(rempli(f)>1?' réponses':' réponse')+(d?` · ${d} à discuter`:''):''}</p>${P_(f)?'':(n=>barre(n)+chiffres(n))(compte(f,visibles(f)))}</div></button>${f.etat=='brouillon'?`<button class="lnk sup" data-a="supc" data-v="${E(f.id)}" aria-label="Supprimer ${E(f.nom||'la fiche sans nom')}">Supprimer</button>`:''}${!P_(f)&&attend(f)?`<button class="lnk rep" data-a="repr" data-v="${E(f.id)}" aria-label="Reprendre ${E(f.nom||'la fiche sans nom')}">Reprendre</button>`:''}</div>`}).join('')||`<p class="empty">${all.length?'Aucune fiche ne correspond.':'La réserve est vide. Commence par une culture, une religion ou une simple pièce : tu peux laisser l\'espèce, la région et la période de côté.'}</p>`}
+ $('cards').innerHTML=!pret&&!all.length?'<p class="soft">Ouverture de la réserve…</p>':l.map(f=>{const c=f.cadre,d=aDisc(f).length;return`<div class="cw"><button class="card ${CL(f)}" data-a="open" data-v="${E(f.id)}">${trame(f,56)}<div><h3>${E(f.nom||'Sans nom')}</h3><p>${TYP(f)}${[P_(f)&&f.nature=='trait'&&CH[f.liste].lab,ESP[c.espece],REG[c.region],PER[c.periode]?.[0]].filter(Boolean).map(x=>' · '+E(x)).join('')}</p><p class="soft">${f.tmp?'<b>Pas encore gardée</b> · ':''}${code(f)}${!P_(f)&&versions(f).length>1?` · version ${versions(f).indexOf(f)+1} sur ${versions(f).length}`:''} · ${ETATS[f.etat]}${P_(f)?' · '+rempli(f)+(rempli(f)>1?' réponses':' réponse')+(d?` · ${d} à discuter`:''):''}</p>${P_(f)?'':(n=>barre(n)+`<p>${traite(n)}</p>`)(compteQ(f))}</div></button>${f.etat=='brouillon'?`<button class="lnk sup" data-a="supc" data-v="${E(f.id)}" aria-label="Supprimer ${E(f.nom||'la fiche sans nom')}">Supprimer</button>`:''}${P_(f)?'':`<button class="lnk rep" data-a="open" data-v="${E(f.id)}">Continuer</button>`}</div>`}).join('')||`<p class="empty">${all.length?'Aucune fiche ne correspond.':'La réserve est vide. Touche « Créer une culture » pour commencer.'}</p>`}
 /* ---- éditeur */
-function ouvrir(id,t=0){const a=F[cur];if(a?.tmp&&cur!=id)vierge(a)?jeter(a):adopter(a);cur=id;tab=t;$('home').hidden=true;$('ed').hidden=false;editeur();scrollTo(0,0)}
-function editeur(){const f=F[cur];if(!f)return accueil();const S=secs(f);cacher();$('ed').className=CL(f);
+function ouvrir(id,t=0){const a=F[cur];if(a?.tmp&&cur!=id)vierge(a)?jeter(a):adopter(a);cur=id;tab=t;VUEE=false;FORM=false;CONS=null;FILT='';PAS=P_(F[id])?null:reprise(F[id])||null;$('home').hidden=true;$('ed').hidden=false;editeur();scrollTo(0,0)}
+function editeur(){const f=F[cur];if(!f)return accueil();if(parc())return pasR();const S=secs(f);cacher();$('ed').className=CL(f);
  $('ed').innerHTML=`<div class="bar"><div class="wrap"><button data-a="home">Réserve</button><span class="st" id="st">${f.tmp?'Pas encore gardée':sale.has(cur)?(hors()||bloque?local():'Enregistrement…'):'Enregistré'}</span>${f.tmp?'<button data-a="gard">Garder</button>':''}<button data-a="menu">Actions</button></div>${S.length>4?'<div class="som" id="som"></div>':''}<div class="tabs${S.length>4?' long':''}" role="tablist">${S.map((s,i)=>`<button role="tab" data-a="tab" data-v="${i}" aria-selected="${i==tab}">${s}</button>`).join('')}</div></div>
  <div id="tr">${trame(f,64)}</div><div class="wrap"><input id="nom" aria-label="Nom" placeholder="${P_(f)?'Nom de la pièce':f.type=='religion'?'Nom de la religion':'Nom de la culture'}" value="${E(f.nom)}"><div id="corps"></div></div>`;corps();$('ed').querySelector('[aria-selected=true]').scrollIntoView({block:'nearest',inline:'center'})}
 const sel=(id,lab,o,v)=>`<div class="sd"><label>${lab}<select id="${id}" data-c="${id}"><option value="">Peu importe</option>${Object.entries(o).map(([k,x])=>`<option value="${k}" ${k==v?'selected':''}>${E(Array.isArray(x)?x[0]:x)}</option>`).join('')}</select></label>${HZ('hzc',id)}</div>`;
@@ -5890,7 +6030,7 @@ function som(){const e=$('som');if(!e)return;const f=F[cur],S=secs(f),s=S[tab],n
 function sommaire(){const f=F[cur],T=compte(f,visibles(f));petit(`<h2>Sommaire</h2>${T.t?`<div class="tot">${barre(T)}${chiffres(T)}</div>${attend(f)?`<button class="pri" data-a="repr" data-v="${E(cur)}">Reprendre où ça m'attend</button><button data-a="reste" aria-pressed="${RESTE}">${RESTE?'Tout montrer':'Montrer seulement ce qu\'il me reste'}</button>`:'<p><b>Tout est validé.</b></p>'}`:''}<div class="somm">${secs(f).map((s,i)=>{const n=compte(f,dans(f,s)),sp=(n.t?dansT(f,s):[]).filter(k=>!suivi(k)).reduce((a,k)=>a+(f.choix[k]||[]).length,0);return`<button data-a="tab" data-v="${i}" ${i==tab?'aria-current="true"':''}>${n.t?ICO(bilanE(n)):'<span></span>'}<b>${s}</b><span class="soft">${n.t?n.v+' sur '+n.t+(sp?', '+sp+(sp>1?' spécificités':' spécificité'):''):s=='Cadre'?'Lieu, époque, religion':'Vérifier et noter'}</span>${n.t?barre(n):''}</button>`}).join('')}</div>`)}
 /* bas d'un thème : tout accepter d'un coup */
 function finT(f,s){const n=compte(f,dans(f,s));if(!n.t)return'';return`<div class="fin">${n.v==n.t?`<p>${ICO('v')} <b>Thème validé</b></p>`:`<button data-a="valt">${ICO('v')} Valider tout ce thème</button><p class="soft">Les questions vides seront notées « rien de particulier ». Ce qui est « à discuter » restera à revoir.</p>`}${VAL?.id==cur&&VAL.s==s?'<button class="lnk" data-a="valan">Annuler la validation</button>':''}</div>`}
-function corps(){som();const f=F[cur],S=secs(f),s=S[tab];let h='';
+function corps(){if(parc())return pasR();som();const f=F[cur],S=secs(f),s=S[tab];let h='';
  if(s=='Cadre'){const c=f.cadre,o=Object.values(F).filter(x=>x.id!=f.id);h=`<div class="fl"><h3>En une phrase</h3><textarea id="resume" placeholder="Ce qu'on retient de ${P_(f)?'cette pièce':f.type=='religion'?'cette religion':'ce peuple'}">${E(f.resume)}</textarea></div>${P_(f)?cadrePiece(f):foi(f)}
  <div class="fl"><h3>Le cadre</h3><p class="soft">Tout est facultatif. Le cadre trie les listes et signale ce qui surprend.</p><div class="pr"><button class="pick" data-a="carte"><span>${c.lieu?'Changer la zone du foyer':'Choisir la zone du foyer'}</span></button>${HZ('hzc','lieu')}</div>${c.lieu?`<div class="take"><b>Zone du foyer</b><br>${E(c.lieu.d)}<br>Le foyer sera quelque part dans cette zone. La simulation dira où.<br><button class="lnk" data-a="nolieu">Oublier cette zone</button></div>`:'<p class="soft">Le foyer sera quelque part dans la région choisie. Pour être plus précis, choisis une zone sur la carte.</p>'}<div class="g2">${sel('espece','Espèce',ESP,c.espece)}${sel('region','Région',REG,c.region)}${sel('periode','Période',PER,c.periode)}${sel('mode','Mode de vie',MOD,c.mode)}${sel('taille','Taille de la société',TAI,c.taille)}${o.length?`<label>Reprendre le cadre de<select id="repr"><option value="">Choisir une fiche</option>${o.map(x=>`<option value="${E(x.id)}">${E(nomV(x))}</option>`).join('')}</select></label>`:''}</div></div>
  <div class="fl" id="per">${infoP(c,P_(f))}</div><div class="fl"><h3>Milieux</h3><div class="pr1">${HZ('hzc','milieux')}</div>${puces('milieux',MIL,c.milieux)}</div>${P_(f)?`<div class="fl"><h3>Ce qu'elle demande</h3><p class="soft">Techniques sans lesquelles elle ne peut pas exister.</p><div class="pr1">${HZ('hzc','exige')}</div>${puces('exige',ACQ,f.exige||[])}</div>`:`<div class="fl"><h3>Techniques et acquis</h3><p class="soft">Si tu les précises, les options qui demandent autre chose ne sont plus proposées.</p><div class="chips"><label><input type="checkbox" id="precis" ${c.precis?'checked':''}>Je précise les acquis</label>${HZ('hzc','acquis')}</div>${c.precis?puces('acquis',ACQ,c.acquis):''}</div>`}<div id="cav"></div>`}
@@ -5913,8 +6053,8 @@ function champ(f,k){const c={...CH[k],max:mx(f,k)},l=f.choix[k]||[],m=f.melange&
  if(et=='f')h+=brut(k,'rien-de-particulier')?'':`<button class="lnk" data-a="val" data-v="${k}">Rien de particulier</button>`;else if(et=='r')h+=`<div class="rev"><b>À revoir</b><button data-a="val" data-v="${k}">Valider</button></div>`;else if(et&&!l.length)h+=`<div class="acts"><span class="rien">Rien de particulier</span><button class="lnk" data-a="rouv" data-v="${k}">Rouvrir</button></div>`;
  h+=l.map((s,i)=>{const o=brut(k,s.id),al=alertes(f,k,s);return`<div class="sel" data-k="${k}" data-i="${i}"><b>${E(s.det!=null?s.n:o?.n||s.n)}</b><button class="x" data-a="plus" aria-expanded="${!!al.length}" aria-label="Modifier ${E(s.n)}">•••</button><p class="full">${E(s.det!=null?s.t||'':o?.d||s.t||'')}</p>${s.det?`<details class="full"><summary>Voir la pièce</summary><p class="det">${E(s.det)}</p></details>`:''}${change(s)?`<div class="full take">La pièce a changé depuis. Cette fiche garde sa version.<br><button class="lnk" data-a="pmaj">Mettre à jour ici</button></div>`:''}${al.length?`<div class="full">${al.map(x=>`<p class="flag">${E(x)}</p>`).join('')}</div>`:''}${garde(s)?'':'<div class="full acts"><span class="soft hs">Tiré au hasard</span>'+(l.length>1||!et?'<button class="lnk" data-a="hzg">Garder ce choix</button>':'')+'</div>'}${s.mo&&et?'<p class="full soft dt">Vient du modèle</p>':''}<p class="full soft dt" ${s.disc?'':'hidden'}>À discuter</p><div class="full acts pl" ${al.length?'':'hidden'}><button class="lnk" data-a="note">${s.note?'Ma version':al.length?'Justifier ou préciser':'Préciser'}</button><button class="lnk ${s.disc?'on':''}" data-a="disc" aria-pressed="${!!s.disc}">${s.disc?'À discuter : oui':'À discuter'}</button>${P_(f)||s.det!=null||MEC(k)?'':'<button class="lnk" data-a="extr">En faire une pièce</button>'}<button class="lnk" data-a="rm">Retirer</button></div><textarea class="full" data-n ${s.note?'':'hidden'} aria-label="Ma version de ${E(s.n)}" placeholder="Ta version, son origine, ses exceptions">${E(s.note||'')}</textarea></div>`}).join('');
  if(m){const y=m.choix[k]||[];if(y.length&&y.map(z=>z.id).sort().join()!=l.map(z=>z.id).sort().join())h+=`<div class="take">Chez « ${E(m.nom||'Sans nom')} » : ${E(y.map(z=>z.n).join(', '))}<br><button class="lnk" data-a="take" data-v="${k}">Prendre à la place</button></div>`}return h}
-function maj1(){const f=F[cur],y=scrollY;corps();$('tr').innerHTML=trame(f,64);scrollTo(0,y)}
-function recalc(){const s=secs(F[cur])[tab];if(s!='Cadre'&&s!='Bilan')maj1()}
+function maj1(){if(parc()){const y=scrollY;pasR();return scrollTo(0,y)}const f=F[cur],y=scrollY;corps();$('tr').innerHTML=trame(f,64);scrollTo(0,y)}
+function recalc(){if(parc())return maj1();const s=secs(F[cur])[tab];if(s!='Cadre'&&s!='Bilan')maj1()}
 function demandes(f){const a=new Set(f.exige||[]),m=[];for(const[k,l]of Object.entries(f.choix))for(const s of l){const o=brut(k,s.id);o?.acq.forEach(x=>a.add(x));if(o?.sup.length)m.push(liste(o.sup).join(' ou '))}return[...liste([...a]),...new Set(m)]}
 /* le lien entre une culture et sa religion, dans le Cadre */
 function foi(f){if(f.type!='culture'){const cu=lies(f);return`<div class="fl"><h3>Cultures qui la suivent</h3><p${cu.length?'':' class="soft"'}>${cu.length?E(cu.map(nomV).join(', ')):'Aucune. Le lien se fait depuis le Cadre de la culture.'}</p></div>`}
@@ -6035,7 +6175,7 @@ const archive=ids=>JSON.stringify({outil:'cultures-religions',version:1,le:new D
 function sauver(){const L=Object.values(F).filter(f=>!f.tmp).sort((a,b)=>b.maj-a.maj),n=L.length,m=Object.keys(OPT).length;petit(`<h2>${TEL?'Envoyer et recevoir':'Sauvegarde'}</h2><p>${n} fiche${n>1?'s':''} et ${m} option${m>1?'s':''} à toi.${TEL?' Joins le fichier à ta conversation avec Claude pour les ranger dans la réserve en ligne.':' Colle la copie dans une note ou dans notre conversation.'}</p>${TEL?`<button class="pri" data-a="envoi" ${n+m?'':'disabled'}>Tout envoyer</button>${n>1?`<details><summary>Choisir les fiches à envoyer</summary><div id="ev">${L.map(f=>`<label style="display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><input type="checkbox" value="${E(f.id)}" style="width:22px;min-height:22px;flex:none"><span><b>${E(nomV(f))}</b><br><span class="soft">${TYP(f)} · ${code(f)}</span></span></label>`).join('')}</div><button data-a="envoi" data-v="choix" style="width:100%;margin-top:10px">Envoyer les fiches cochées</button></details>`:''}`:''}<button class="${TEL?'':'pri'}" data-a="toutcopier">Tout copier en texte</button><textarea id="sv" hidden readonly aria-label="Sauvegarde"></textarea><h3 style="padding-top:12px">Recevoir une sauvegarde</h3><p class="soft">Rien n'est effacé : seules les fiches absentes, ou plus anciennes ici, sont reprises.</p><label class="lab">Un fichier<input type="file" id="sf" accept=".json,.txt,application/json,text/plain" style="margin-top:4px;font-weight:400"></label><textarea id="sr" aria-label="Sauvegarde à remettre" placeholder="Ou colle ici le texte de la sauvegarde"></textarea><button data-a="remettre">Reprendre ce texte</button>`)}
 function reprendre(t){let a;try{a=JSON.parse(t.trim());if(a.outil!='cultures-religions')throw 0}catch{return dire('Ce n\'est pas une sauvegarde complète de cet outil.')}let n=0,m=0;for(const[i,{code:_,...d}]of Object.entries(a.fiches||{}))if(!F[i]||F[i].tmp||(d.maj||0)>F[i].maj){const f=norme(i,d),t=d.maj;delete f.tmp;F[i]=f;garder(f);f.maj=t||f.maj;n++}for(const[i,v]of Object.entries(a.options||{}))if(!OPT[i]){optE(i,v);m++}secours();brouillons();D.close();accueil();dire(n+m?`Repris : ${n} fiche${n>1?'s':''}, ${m} option${m>1?'s':''}.`:'Tout était déjà là, rien à reprendre.')}
 /* ---- actions */
-const nouveau=(type,x={},v)=>{const f={type,nom:'',resume:'',etat:'brouillon',cadre:libre(),choix:{},liens:[],notes:'',sv:1,...x,id:uid(),cree:Date.now(),maj:Date.now()};if(!v){delete f.sim;delete f.souche;delete f.date}F[f.id]=f;garder(f);return f};
+const nouveau=(type,x={},v)=>{const f={type,nom:'',resume:'',etat:'brouillon',vue:'tout',cadre:libre(),choix:{},liens:[],notes:'',sv:1,...x,id:uid(),cree:Date.now(),maj:Date.now()};if(!v){delete f.sim;delete f.souche;delete f.date}F[f.id]=f;garder(f);return f};
 function petit(h){P=null;D.className='small '+$('ed').className;D.innerHTML=`<div class="menu">${h}<button data-a="close">Fermer</button></div>`;if(!D.open)D.showModal()}
 /* ensembles : on ajoute sans jamais écraser */
 const manqueEns=(f,x)=>ord(f).filter(k=>!k.startsWith('p_')).flatMap(k=>(x.choix[k]||[]).filter(s=>!(f.choix[k]||[]).some(z=>z.id==s.id)).map(s=>[k,s]));
@@ -6134,7 +6274,7 @@ const ACT={repr(v){const f=F[v],x=attend(f);if(D.open)D.close();if(!x)return ouv
  ens2(v){const t=poserEns(F[cur],F[v]);if(D.open)D.close();editeur();dire(t)},
  exens(){const f=F[cur];petit(`<h2>Extraire un ensemble</h2><p>Coche les listes à emporter.</p><div class="chips" id="exl">${ord(f).filter(k=>f.choix[k]?.length).map(k=>`<label><input type="checkbox" value="${k}">${E(CH[k].lab)}</label>`).join('')}</div><button class="pri" data-a="exens2">Créer l'ensemble</button>`)},
  exens2(){const f=F[cur],k=[...$('exl').querySelectorAll(':checked')].map(x=>x.value);if(!k.length)return dire('Coche au moins une liste.');const c={};for(const i of k)c[i]=copie(f.choix[i]).map(s=>({...s,disc:false}));D.close();ouvrir(neuve(piece('ensemble',{nom:'Tiré de '+(f.nom||'Sans nom'),choix:c,cadre:{...copie(f.cadre),precis:false,acquis:[]}})).id);dire('Ensemble créé. La fiche d\'origine n\'a pas changé.')},open(v){ouvrir(v)},somm(){sommaire()},tab(v){tab=+v;if(D.open)D.close();editeur();scrollTo(0,0)},pick(v){feuille(v)},close(){D.close()},
- menu(){const f=F[cur],o=!P_(f)&&Object.values(F).some(x=>x.type==f.type&&x.id!=cur),en=!P_(f)&&Object.values(F).some(x=>P_(x)&&x.nature=='ensemble');petit(`<h2>Actions</h2><button data-a="chr">Chercher une brique</button>${P_(f)?'':'<button data-a="vers">Nouvelle version à une autre époque</button>'}<button data-a="dup">Dupliquer</button><button data-a="div">Faire diverger : une fille qui garde sa parente</button>${o?'<button data-a="mix">Mélanger avec une autre fiche</button>':''}${en?'<button data-a="ens">Ajouter un ensemble</button>':''}${!P_(f)&&rempli(f)?'<button data-a="exens">Extraire un ensemble</button>':''}<button data-a="copy">Copier la fiche en texte</button><button data-a="del">Supprimer</button>`)},
+ menu(){const f=F[cur],o=!P_(f)&&Object.values(F).some(x=>x.type==f.type&&x.id!=cur),en=!P_(f)&&Object.values(F).some(x=>P_(x)&&x.nature=='ensemble');petit(`<h2>Actions</h2>${P_(f)?'':`<button data-a="listes">${CLASS?'Revenir aux questions une par une':'Voir en listes, avec le hasard et le bilan'}</button>`}<button data-a="chr">Chercher une brique</button>${P_(f)?'':'<button data-a="vers">Nouvelle version à une autre époque</button>'}<button data-a="dup">Dupliquer</button><button data-a="div">Faire diverger : une fille qui garde sa parente</button>${o?'<button data-a="mix">Mélanger avec une autre fiche</button>':''}${en?'<button data-a="ens">Ajouter un ensemble</button>':''}${!P_(f)&&rempli(f)?'<button data-a="exens">Extraire un ensemble</button>':''}<button data-a="copy">Copier la fiche en texte</button><button data-a="del">Supprimer</button>`)},
  dup(){const f=copie(F[cur]);D.close();ouvrir(neuve(nouveau(f.type,{...f,nom:suite(f,' (copie)')})).id);dire('Copie créée.')},
  vers(){const f=F[cur],p=new Set(versions(f).map(x=>x.cadre.periode));petit(`<h2>Nouvelle version</h2><p>À quelle époque ? La fiche est copiée, tu changes ensuite ce qui a évolué.</p>${Object.entries(PER).map(([k,x])=>`<button data-a="vers2" data-v="${k}">${x[0]}${p.has(k)?' (déjà une version)':''}</button>`).join('')}`)},
  vers2(k){const f=copie(F[cur]);f.cadre.periode=k;D.close();ouvrir(neuve(nouveau(f.type,{...f,souche:f.souche||f.id,date:'',parent:'',melange:'',etat:'brouillon'},1)).id,1);dire('Version créée, même code. Le Bilan montre ce qui a changé.')},
@@ -6164,6 +6304,97 @@ document.addEventListener('change',e=>{const t=e.target,f=F[cur];if(t.id=='ft'||
  if(t.dataset.c){f.cadre[t.dataset.c]=t.value;if(t.id=='region'&&f.cadre.lieu){f.cadre.lieu=null;garder(f);return corps()}garder(f);if(t.id=='periode')$('per').innerHTML=infoP(f.cadre,P_(f));cav()}else if(t.id=='pliste'){f.liste=t.value;f.fam='';garder(f);corps()}else if(t.id=='pfam'){f.fam=t.value;garder(f)}else if(t.id=='etat'){f.etat=t.value;garder(f)}else if(t.id=='precis'){f.cadre.precis=t.checked;garder(f);corps()}
  else if(t.id=='repr'&&t.value){f.cadre=copie(F[t.value].cadre);garder(f);corps();dire('Cadre repris.')}
  else if(t.dataset.p){const o=t.dataset.p=='liens'||t.dataset.p=='exige'?f:f.cadre,l=o[t.dataset.p]||[];o[t.dataset.p]=t.checked?[...l,t.value]:l.filter(x=>x!=t.value);garder(f);if(t.dataset.p!='liens')cav()}});
+/* ==== parcours (27/12, 21 h 07) : une question par écran, réponses conseillées d'abord ==== */
+/* CLASS : l'ancienne vue par listes, gardée pour les pièces et dans « Autres actions » */
+const parc=()=>{const f=F[cur];return!!f&&!P_(f)&&!CLASS};
+const CAD={'§nom':'Comment s\'appelle-t-elle ?','§espece':'Quelle espèce ?','§region':'Où vit-elle ?','§milieux':'Dans quels milieux ?','§periode':'À quel niveau de développement ?','§mode':'De quoi vit-on ?','§taille':'Quelle est la taille de la société ?','§foi':'Quelle religion suit-elle ?'};
+const labQ=(f,k)=>CAD[k]||TITRES[k]||(k.endsWith('_sp')?'Qu\'est-ce qui les rend reconnaissables ?':CH[k].lab),secQ=k=>CAD[k]?'Le cadre':CH[k].sec;
+const etapes=f=>[...Object.keys(CAD).filter(k=>k!='§foi'||f.type=='culture'&&((f.liens||[]).length||Object.values(F).some(x=>x.type=='religion'))),...ouvertes(f,ord(f))];
+const cadV=(f,k)=>{const c=f.cadre;return k=='§nom'?f.nom?[f.nom]:[]:k=='§espece'?[ESP[c.espece]]:k=='§region'?[c.lieu?c.lieu.d:REG[c.region]]:k=='§milieux'?c.milieux.map(x=>MIL[x]):k=='§periode'?[PER[c.periode]?.[0]]:k=='§mode'?[MOD[c.mode]]:k=='§taille'?[TAI[c.taille]]:(f.liens||[]).map(i=>F[i]&&nomV(F[i]))};
+const repQ=(f,k)=>(CAD[k]?cadV(f,k):(f.choix[k]||[]).map(s=>s.n)).filter(Boolean);
+const etaQ=(f,k)=>CAD[k]?repQ(f,k).length||f.vu?.[k]?'v':'f':eta(f,k);
+const compteQ=f=>{const n={f:0,r:0,v:0,t:0};for(const k of etapes(f)){n[etaQ(f,k)]++;n.t++}return n};
+const traite=n=>`<b>${n.v}</b> traitée${n.v>1?'s':''} sur ${n.t}${n.r?`, ${n.r} à revoir`:''}`;
+let PAS=null,VUEE=false,FILT='',CONS=null;
+const pasL=()=>{try{return JSON.parse(localStorage.getItem('cr-pas')||'{}')}catch{return{}}};
+const aller=k=>{PAS=k;VUEE=false;CONS=null;try{const p=pasL();p[cur]=k;localStorage.setItem('cr-pas',JSON.stringify(p))}catch{}pasR();scrollTo(0,0);$('qt')?.focus({preventScroll:true})};
+/* où reprendre : la dernière question vue si elle attend encore, sinon la suivante qui attend */
+function reprise(f){const E_=etapes(f),i=Math.max(0,E_.indexOf(pasL()[f.id]));return[...E_.slice(i),...E_.slice(0,i)].find(k=>etaQ(f,k)!='v')}
+const enreg=f=>{if(f.tmp)adopter(f);else garder(f)};
+
+/* ---- conseils : logiques partagées avec les réponses validées, cadre, et peuples ou religions qui ressemblent */
+const LOGI=LOGIQUES.map(({n,l})=>({n,s:new Set(l.flatMap(x=>{const i=x.indexOf(':');if(i>0){const o=x.slice(0,i)+':'+slug(x.slice(i+1));return x.startsWith('ethos1')?[o,o.replace('ethos1','ethos2')]:[o]}const[q,v]=x.split('=');return[q+':'+CH[CH[q].src].ops[v-1].id]}))}));
+let MODC=null;const modC=()=>MODC??=MODELES.filter(m=>m.type!='piece').map(m=>{const f=deModele(m);return{m,c:f.cadre,s:new Set(Object.entries(f.choix).flatMap(([k,l])=>l.map(s=>k+':'+s.id))),q:new Set(Object.keys(f.choix))}});
+function conseiller(f,k){const V=[];for(const q in f.choix)if(q!=k&&CH[q]&&eta(f,q)=='v')for(const s of f.choix[q])V.push([q+':'+s.id,s.n,q]);
+ const c=f.cadre,g=lies(f).flatMap(x=>Object.entries(x.choix).filter(([q])=>CH[q]&&eta(x,q)=='v').flatMap(([q,l])=>l.map(s=>[q+':'+s.id,s.n,q])));
+ const L=LOGI.map(x=>({n:x.n,s:x.s,p:[...V,...g].filter(v=>x.s.has(v[0]))})).filter(x=>x.p.length);
+ /* ressemblance : part des réponses validées partagées, plus le cadre */
+ const M=modC().filter(x=>x.m.type==f.type&&x.q.has(k)).map(x=>{const t=V.filter(v=>x.q.has(v[2])),e=t.filter(v=>x.s.has(v[0])).length,cd=[['mode',1.5],['taille',1.5],['periode',.7],['espece',.7]].reduce((a,[y,p])=>a+(c[y]&&c[y]==x.c[y]?p:0),0)+c.milieux.filter(y=>x.c.milieux.includes(y)).length*.5,cn=['mode','taille','periode'].filter(y=>c[y]).length*1.2;return{...x,e:e+cd,w:((e+cd)/(t.length+cn+3))**2}}),W=M.reduce((a,x)=>a+x.w,0),sait=V.length+['mode','taille','periode'].filter(y=>c[y]).length>1;
+ return ops(k).map((o,i)=>{const id=k+':'+o.id,a=avis(f,k,o),non=[...a.sur];if(a.manque.length)non.push('Acquis absent du cadre : '+liste(a.manque).join(', ')+'.');
+  for(const[b,why]of KC[id]||[]){const j=b.indexOf(':'),q=b.slice(0,j),y=q!=k&&(f.choix[q]||[]).find(z=>z.id==b.slice(j+1));if(y)non.push('Contredit « '+y.n+' » : '+why+'.')}non.push(...croise(f,k,o.id));
+  const l=L.filter(x=>x.s.has(id)).sort((x,y)=>y.p.length-x.p.length);let s=l.reduce((t,x)=>t+1-.6**x.p.length,0),oui=[];
+  if(l.length){const p=[...new Set(l.flatMap(x=>x.p.map(v=>v[1])))].slice(0,2);oui.push('Va avec '+p.map(x=>'« '+x+' »').join(' et ')+' : '+l[0].n+'.')}
+  if(a.nat.length){s+=Math.min(1.4,a.nat.reduce((t,x)=>t+(ESP[x]?.4:.7),0));oui.push('Naturel pour ton cadre : '+liste(a.nat).map(x=>x.replace(/ \(.*/,'')).join(', ').toLowerCase()+'.')}
+  if(sait&&W&&M.length>14){const h=M.filter(x=>x.s.has(id)),p=h.reduce((t,x)=>t+x.w,0)/W,b=h.length/M.length;s+=Math.max(0,p*1.2+(p-b)*2);const r=h.filter(x=>x.m.reel&&x.e>=(V.length<4?1:2)).sort((x,y)=>y.e-x.e).slice(0,2).map(x=>x.m.nom);if(r.length&&(p>.12||p>b*1.3))oui.push('Sur Terre, peuples proches : '.replace('peuples',f.type=='religion'?'croyances':'peuples')+r.join(', ')+'.')}
+  return{o,s:non.length?-1:s,oui,non,i}})}
+/* l'ordre se fixe à l'arrivée sur la question : rien ne bouge sous le doigt */
+function conseils(f,k){if(CONS?.k==k&&CONS.id==f.id)return CONS;const A=conseiller(f,k),ch=new Set((f.choix[k]||[]).map(s=>s.id)),B=A.filter(x=>x.s>=.45&&x.oui.length).sort((x,y)=>y.s-x.s),n=A.length>25?5:A.length>7?3:2,m=B[0]?.s||0,top=B.filter(x=>x.s>=m*.5).slice(0,n);
+ const pris=A.filter(x=>ch.has(x.o.id)&&!top.includes(x));return CONS={k,id:f.id,pris,top,non:A.filter(x=>x.non.length&&!pris.includes(x)),reste:A.filter(x=>!x.non.length&&!top.includes(x)&&!pris.includes(x)),n:A.length}}
+/* cadre : mêmes conseils, plus simples */
+function optC(f,k){const c=f.cadre,t=(o,d=()=>'')=>Object.entries(o).map(([id,x])=>({id,n:Array.isArray(x)?x[0]:x,d:d(id,x)})),ok=(l,g,why,b='')=>l.map(o=>g(o.id)?{...o,oui:why}:{...o,non:b}),haut=x=>c.periode&&(ETAG[x]||0)>rangP(c.periode);
+ if(k=='§espece')return c.region&&c.region!='iles'?ok(t(ESP),x=>CHEZ[x].includes(c.region),'Vit au départ dans cette région.'):t(ESP);
+ if(k=='§region')return c.espece?ok(t(REG),x=>CHEZ[c.espece].includes(x),'Terre de départ : '+ESP[c.espece]+'.'):t(REG);
+ if(k=='§milieux')return t(MIL);
+ if(k=='§periode')return t(PER,(i,x)=>x[1]).map(o=>Math.max(ETAG[c.mode]||0,ETAG[c.taille]||0)>rangP(o.id)?{...o,non:'Trop tôt pour le mode de vie ou la taille choisis.'}:o);
+ if(k=='§mode')return t(MOD).map(o=>haut(o.id)?{...o,non:'En avance sur la période choisie.'}:c.taille?VA[o.id].includes(c.taille)?{...o,oui:'Va avec « '+TAI[c.taille]+' ».'}:o:o);
+ if(k=='§taille')return t(TAI).map(o=>haut(o.id)?{...o,non:'En avance sur la période choisie.'}:c.mode?VA[c.mode].includes(o.id)?{...o,oui:'Va avec « '+MOD[c.mode]+' ».'}:{...o,non:'Rare avec « '+MOD[c.mode]+' ».'}:o);
+ return Object.values(F).filter(x=>x.type=='religion').map(x=>({id:x.id,n:nomV(x),d:x.resume||''}))}
+const MULC=['§milieux','§foi'],COCHE='<svg class="ck" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle class="ro" cx="12" cy="12" r="10"/><path class="co" d="M7 12.4l3.4 3.4L17 9"/></svg>';
+const carteO=(id,n,d,oui,non,on,rg='')=>`<button class="opt" data-a="pch" data-v="${E(id)}" aria-pressed="${on}">${COCHE}<span><b>${E(n)}</b>${rg?`<em>${rg}</em>`:''}${d?`<span>${E(d)}</span>`:''}${(oui||[]).map(x=>`<span class="oui">${E(x)}</span>`).join('')}${(non||[]).map(x=>`<span class="flag">${E(x)}</span>`).join('')}</span></button>`;
+function pasR(){const f=F[cur];if(!f)return accueil();const e=$('ed');e.className=CL(f)+' pas';if(VUEE)return vueR();const L=etapes(f);if(!L.includes(PAS))PAS=L.includes(PAS)?PAS:reprise(f)||null;if(!PAS){VUEE=true;return vueR()}
+ const k=PAS,i=L.indexOf(k),n=compteQ(f),et=etaQ(f,k),l=f.choix[k]||[],rep=repQ(f,k),mul=CAD[k]?MULC.includes(k):CH[k].max>1;let h='';
+ if(k=='§nom')h=`<input id="nom" class="gros" aria-label="Nom" placeholder="Son nom" value="${E(f.nom)}"><p class="soft">Tu peux passer et la nommer plus tard.</p>`;
+ else if(CAD[k]){const O=optC(f,k),on=x=>k=='§foi'?(f.liens||[]).includes(x):k=='§milieux'?f.cadre.milieux.includes(x):f.cadre[k.slice(1)]==x,li=o=>carteO(o.id,o.n,o.d,o.oui?[o.oui]:[],o.non?[o.non]:[],on(o.id)),B=O.filter(o=>o.oui),R=O.filter(o=>!o.oui&&!o.non),X=O.filter(o=>!o.oui&&o.non);
+  h=(k=='§region'?`<button class="zone" data-a="carte">${f.cadre.lieu?'Changer la zone sur la carte':'Choisir une zone plus précise sur la carte'}</button>${f.cadre.lieu?`<div class="take"><b>${E(f.cadre.lieu.d)}</b><br>Le foyer sera quelque part dans cette zone.<br><button class="lnk" data-a="nolieu">Oublier cette zone</button></div>`:''}`:'')+(B.length&&B.length<O.length?`<h3 class="cg">Le plus adapté</h3>${B.map(li).join('')}${R.length+X.length?'<h3>Autres réponses</h3>':''}`:B.map(li).join(''))+R.map(li).join('')+X.map(li).join('')}
+ else{const C=conseils(f,k),rg=id=>mul&&l.length>1?((j=>j<0?'':j?j+1+'e':'Principale')(l.findIndex(s=>s.id==id))):'',li=x=>{const j=l.findIndex(s=>s.id==x.o.id),s=l[j];return carteO(x.o.id,x.o.n,s?.det!=null?s.t:x.o.d,x.oui.slice(0,2),s?alertes(f,k,s):x.non,j>=0,rg(x.o.id))+(s?`<div class="sel" data-k="${k}" data-i="${j}"><button class="lnk" data-a="note">${s.note?'Ma version':'Préciser à ma façon'}</button><textarea class="full" data-n ${s.note?'':'hidden'} aria-label="Ma version de ${E(s.n)}" placeholder="Ta version, son origine, ses exceptions">${E(s.note||'')}</textarea></div>`:'')};
+  /* un choix absent des listes d'aujourd'hui reste visible */
+  const perdus=l.filter(s=>![...C.pris,...C.top,...C.non,...C.reste].some(x=>x.o.id==s.id)).map(s=>({o:{id:s.id,n:s.n,d:s.t||''},oui:[],non:[]}));
+  const fam=CH[CH[k].src].fam,pli=C.reste.length>25&&fam.length>1,G=pli?[...new Set(C.reste.map(x=>fam.includes(x.o.g)?x.o.g:''))]:[];
+  h=lien(f,k)+(C.n>12?`<input id="pqs" type="search" placeholder="Chercher parmi ${C.n} réponses" aria-label="Chercher une réponse">`:'')+[...C.pris,...perdus].map(li).join('')+(C.top.length?`<section class="cons"><h3 class="cg">Le plus adapté</h3>${C.top.map(li).join('')}</section>`:'')+(C.reste.length?`${C.top.length||C.pris.length?'<h3>Autres réponses</h3>':''}${pli?G.map(g=>{const x=C.reste.filter(y=>(fam.includes(y.o.g)?y.o.g:'')==g);return`<details class="part" ${PLIP.has(k+g)?'open':''} data-pf="${E(k+g)}"><summary><b>${E(g||'Les tiennes')}</b><span class="soft">${x.length}</span></summary>${x.map(li).join('')}</details>`}).join(''):C.reste.map(li).join('')}`:'')+(C.non.length?`<details class="part" ${PLIP.has(k+'§')?'open':''} data-pf="${E(k+'§')}"><summary><b>Étonnant avec tes réponses</b><span class="soft">${C.non.length}</span></summary>${C.non.map(li).join('')}</details>`:'')+(FORM?`<form class="form" id="pf2"><input id="pn2" required maxlength="80" aria-label="Ma réponse" placeholder="Ma réponse"><textarea id="pd2" aria-label="Phrase d'explication" placeholder="Une phrase d'explication"></textarea><button class="pri">Ajouter et choisir</button></form>`:'<button class="lnk" data-a="padd">Ajouter ma propre réponse</button>')}
+ const vide=!rep.length,der=i==L.length-1;
+ e.innerHTML=`${teteP(f)}<div class="wrap pg"><p class="fil"><b>${E(secQ(k))}</b><span>Question ${i+1} sur ${L.length}</span></p>${barre(n)}<h2 id="qt" tabindex="-1">${E(labQ(f,k)).replace(/\S+-\S+/g,'<span class="nw">$&</span>')}</h2><p class="etq ${et}">${ICO(et)}<span>${et=='r'?'À revoir : proposée, pas encore validée':et=='f'?'Pas encore traitée':vide?'Traitée : rien de particulier':'Traitée'}</span>${et=='v'&&vide?'<button class="lnk" data-a="prouv">Rouvrir</button>':''}</p>${mul?`<p class="soft">Plusieurs réponses possibles.${k.endsWith('_sp')||CAD[k]?'':' La première choisie est la principale.'}</p>`:''}${!CAD[k]&&!TITRES[k]&&CH[k].aide?`<p class="soft">${E(CH[k].aide)}</p>`:''}<div id="ops2">${h}</div></div>
+ <div class="pied"><div class="wrap"><button data-a="pprec" aria-label="Question précédente" ${i?'':'disabled'}><i class="g"></i></button>${et=='f'?`<button data-a="prien">${CAD[k]?'Peu importe':'Rien de particulier'}</button><button data-a="psuiv">Passer</button>`:et=='r'?'<button data-a="psuiv">Passer</button><button class="pri" data-a="pval">Valider</button>':`<button class="pri" data-a="psuiv">${der?'Terminer':'Suivante'}</button>`}</div></div>`}
+let FORM=false;const PLIP=new Set;
+const teteP=f=>`<div class="bar"><div class="wrap"><button data-a="home">Réserve</button><span class="st" id="st">${f.tmp?'Pas encore gardée':sale.has(cur)?(hors()||bloque?local():'Enregistrement…'):'Enregistré'}</span>${f.tmp&&!vierge(f)?'<button data-a="gard">Garder</button>':''}<button data-a="pvue">${VUEE?'Questions':'Ma progression'}</button></div></div>`;
+/* ma progression : tout ce qui est traité et tout ce qui ne l'est pas */
+function vueR(){const f=F[cur],L=etapes(f),n=compteQ(f),S=[...new Set(L.map(secQ))],r=reprise(f),al=[];for(const k of ord(f))for(const s of f.choix[k]||[])for(const x of alertes(f,k,s))al.push([k,s,x]);
+ $('ed').innerHTML=`${teteP(f)}<div class="wrap pg"><input id="nom" aria-label="Nom" placeholder="${f.type=='religion'?'Nom de la religion':'Nom de la culture'}" value="${E(f.nom)}"><p class="gt">${traite(n)}</p>${barre(n)}${r?'<button class="pri grand" data-a="pcont">Continuer</button>':'<p class="etq v">'+ICO('v')+'<span>Tout est traité.</span></p>'}
+ <div class="seg" role="group" aria-label="Filtrer">${[['','Toutes'],['f','Pas traitées'],['v','Traitées']].map(([v,t])=>`<button data-a="pfilt" data-v="${v}" aria-pressed="${FILT==v}">${t}</button>`).join('')}</div>
+ ${S.map(s=>{const K=L.filter(k=>secQ(k)==s),X=K.filter(k=>!FILT||(FILT=='v')==(etaQ(f,k)=='v')),v=K.filter(k=>etaQ(f,k)=='v').length;return X.length?`<details class="part" data-pf="${E('vue'+s)}" ${PLIP.has('vue'+s)||FILT&&X.length<12||PAS&&secQ(PAS)==s?'open':''}><summary>${ICO(v==K.length?'v':'f')}<b>${E(s)}</b><span class="soft">${v} sur ${K.length}</span></summary>${X.map(k=>`<button class="lq" data-a="pq" data-v="${k}">${ICO(etaQ(f,k))}<span>${E(labQ(f,k))}<br><span class="soft">${E(repQ(f,k).join(', ')||(etaQ(f,k)=='v'?CAD[k]?'Peu importe':'Rien de particulier':'Pas traitée'))}</span></span></button>`).join('')}</details>`:''}).join('')||'<p class="empty">Aucune question ici.</p>'}
+ ${al.length?`<details class="part" data-pf="vue§al" ${PLIP.has('vue§al')?'open':''}><summary><b>Réponses étonnantes</b><span class="soft">${al.length}</span></summary>${al.map(([k,s,x])=>`<button class="lq" data-a="pq" data-v="${k}"><span></span><span>${E(s.n)}<br><span class="flag">${E(x)}</span></span></button>`).join('')}</details>`:''}
+ <div class="fl"><h3>Notes</h3><textarea id="notes" aria-label="Notes" placeholder="Noms, histoire, idées à garder">${E(f.notes)}</textarea></div><p><button class="lnk" data-a="copy">Copier la fiche en texte</button> <button class="lnk" data-a="menu">Autres actions</button></p></div>`}
+const bouger=n=>{const f=F[cur],L=etapes(f),i=L.indexOf(PAS)+n;FORM=false;if(i<0)return;if(i>=L.length){VUEE=true;pasR();scrollTo(0,0);return}aller(L[i])};
+const garderY=g=>{const y=scrollY;g();pasR();scrollTo(0,y)};
+const ACTP={pprec(){bouger(-1)},psuiv(){bouger(1)},pq(k){FORM=false;aller(k)},pcont(){const r=reprise(F[cur]);if(r)aller(r)},pvue(){if(VUEE)return PAS&&etapes(F[cur]).includes(PAS)?aller(PAS):ACTP.pcont();VUEE=true;pasR();scrollTo(0,0)},pfilt(v){FILT=v;garderY(()=>{})},
+ prien(){const f=F[cur];(f.vu??={})[PAS]=1;enreg(f);bouger(1)},prouv(){const f=F[cur];garderY(()=>{delete f.vu?.[PAS];enreg(f)})},
+ pval(){const f=F[cur];for(const s of f.choix[PAS]||[]){delete s.al;delete s.mo;s.disc=false}enreg(f);bouger(1)},
+ padd(){FORM=true;garderY(()=>{});$('pn2').focus()},
+ pch(id){const f=F[cur],k=PAS,c=f.cadre;if(CAD[k]){garderY(()=>{if(MULC.includes(k)){const o=k=='§foi'?f:c,q=k=='§foi'?'liens':'milieux',l=o[q]||[];o[q]=l.includes(id)?l.filter(x=>x!=id):[...l,id]}else{const q=k.slice(1);if(q=='region')c.lieu=null;c[q]=c[q]==id?'':id}delete f.vu?.[k];enreg(f)});return}
+  const l=f.choix[k]??=[],i=l.findIndex(s=>s.id==id),m=CH[k].max,o=brut(k,id);
+  if(i>=0){if(l[i].note&&SUR!=k+id){SUR=k+id;return dire('Ce choix porte ton texte. Touche encore pour le retirer.')}l.splice(i,1)}
+  else{if(!o)return;if(m==1){if(l[0]?.note&&SUR!=k+id){SUR=k+id;return dire('Ton texte sur « '+l[0].n+' » sera perdu. Touche encore pour remplacer.')}l.length=0}else if(l.length>=m)return dire(`${m} réponses au plus ici. Touches-en une pour la retirer.`);l.push({id,n:o.n,t:o.d,dom:domaine(k,o),...(o.piece?{det:detail(F[o.piece])}:{})})}
+  SUR='';if(!l.length)delete f.choix[k];garderY(()=>{delete f.vu?.[k];enreg(f)})},
+ listes(){CLASS=!CLASS;if(D.open)D.close();VUEE=false;tab=0;editeur();scrollTo(0,0)}};
+let SUR='';
+document.addEventListener('toggle',e=>{const p=e.target.dataset?.pf;if(p)e.target.open?PLIP.add(p):PLIP.delete(p)},true);
+document.addEventListener('input',e=>{if(e.target.id!='pqs')return;const q=slug(e.target.value),B=$('ops2');for(const b of B.querySelectorAll('.opt')){const x=q&&!q.split('-').every(w=>slug(b.textContent).includes(w));b.hidden=x;const s=b.nextElementSibling;if(s?.classList.contains('sel'))s.hidden=x}
+ for(const d of B.querySelectorAll('details')){const n=[...d.querySelectorAll('.opt')].filter(b=>!b.hidden).length;d.hidden=!n;if(q)d.open=!!n;else d.open=PLIP.has(d.dataset.pf)}});
+document.addEventListener('submit',async e=>{if(e.target.id!='pf2')return;const k=PAS,n=$('pn2').value.trim(),d=$('pd2').value.trim(),i='p-'+uid();if(n&&await optE(i,{champ:CH[k].src,n,d,g:'',perso:true})){FORM=false;ACTP.pch(i)}});
+/* glisser d'une question à l'autre */
+let TX=null;document.addEventListener('touchstart',e=>{TX=parc()&&!VUEE&&!D.open&&e.touches.length==1&&!e.target.closest('input,textarea')?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+document.addEventListener('touchend',e=>{if(!TX)return;const t=e.changedTouches[0],x=t.clientX-TX[0],y=t.clientY-TX[1];TX=null;if(Math.abs(x)>80&&Math.abs(x)>2.5*Math.abs(y))bouger(x<0?1:-1)},{passive:true});
+addEventListener('keydown',e=>{if(!parc()||VUEE||D.open||e.target.closest?.('input,textarea,select'))return;if(e.key=='ArrowRight')bouger(1);if(e.key=='ArrowLeft')bouger(-1)});
+Object.assign(ACT,ACTP);
 /* ---- démarrage */
 const norme=(id,d)=>{const f=norme0(id,d),p=f.cadre.periode,x=elague(f.choix);if(x)f.notes=(f.notes?f.notes+'\n\n':'')+'Choix retirés de l\'outil, à garder ou à effacer :\n'+x;if(ANCIEN[p])f.cadre.periode=ANCIEN[p];
  /* fiches prises d'un modèle avant le suivi : ce qui n'a pas bougé reste à revoir */
