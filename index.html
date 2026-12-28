@@ -6545,296 +6545,422 @@ const BETES=`0001|Loup gris|Mammifères/Carnivores|Loups et chacals||2|e|s|6||C3
 2956|Nothobranche des mares|Poissons/Eau douce|Killis|g||||1||C2|ZZZZZZZZO100I00021190
 2958|Vermet bâtisseur|Invertébrés/Coquillages|Coquillages|g||||1|m|C4|ZZZZZZZZZZp120Zz5611`,BZU=`01010101010101010101010101cr0101bv0101cr01cr01bB0101bvcrcfcrcrbvbBbnbvbnchbvcfbmbvbBctcfcxbnbncfbTbBbDbBbFbTbvbvbVbFc7bXa2a3bBbxbVbvbvbDbvbBbFbncbcnbxbm8Zbv88bha2bBa2cFbvcv8989bvbha2bL8Z88bvbv88bhaDa2bxcpcl8YbxaDbBb9aFa488bv8Ycdc9aDaQ88888Zcp8zbv88cFaBbTbT888YaEa5bL8d9obv8P88a0aQ8s8O8d9N8sbO8b8ObJbJ888ibB9raQ8j8ba488b08icFbPa18b8O8O8ya199bJaQ82bBa19oa1a19FbTbJaQaQ8s8sa1a08c9F988dbIa49o8k8i8g8d8T8c8paQ988O8yaQaQ8sa08a8caxaQaQ8a9qa48k8s828i8ja18e8e8G8gaQ8s82989EaQaQ8G8y8k8e8g8yaSaxa08caSawaQ8ia0988C8S9q8QaQcI8e8y8c8RcI8k8j8a8c8s828C8g8g8y8p8paQaQ8k82868G8c8R868gaQaQ8s8j8e8G8CaS8p8QaQ8C8a8yaYaY9q82868e8g8aaS8SaOcI8k8SaQ82cF868eaUaOaQ8s828i8j868C8a8c8c8caO8C8g8g8acIaQ868e8g8caOaO8saY9CaQ8k8287868e8GaUb2aOaQ8s8G8CaU8oaOcIcI8k8i8v868C8gaY8cb2aQ868e8a8o8g8gaSaS8k8e8g8c8s8s828j2H86868aaU8o8aaYaY9saQaQ828v868g8g8KaOaQ8k8s8j2H868C92aOcI828u8g82868g9I8K8oaaaOcI868e8c9saO82828a8aaUb2aQaQ8k2H8u868m8e8e8S9s8q2H86869IaYaQ8q828EaQ8k8g8g8a928oaa828v868eaW8gaUaQ8W82828q8u848e8C8q848a9I9O8KaOaQ8k828u8U9I928E9iaOaO8W8q8u8m8m8gaU828j8I8UaW8q848m8UaO8q948g8q829R948u9y96aWaQ8W8l828484849i8u8I8m8EaqaIaQ8r8U9iaaaO829V848m948M8M8Mb49caQ9Y8r8rcF8u8UaOaO838m948K8X8282848g949K8j8K8m8X838u8I8I84849a8UaqaQaR9V8m96aO82848m9w9k8N8E82aNaQ9R84by8N838u9a9B8I9k8Nby97by8283848m909m9w8LaO9Y838A84848w8wc4aOaO9T8I9kbZaO8I9a909daOaO9T8w9Z848w9var83919u84aO838A9najaH9R8Ic584aOaO9T8A8x8x8wby9X85aO9Xcj8f9Z9X9R859h8w8f9faOaO9T8Aahc3aOaOcF919T9X8A9T9T9H85bN9ZbtaOap8BaO9TbraObMapaO85a7a78B9eaO9hajbiaOataO9YaOcF9fa8eAadbfeAeAbNbd9Yama6aO9YcFbq9YeAbaaecFeAaOcFcFeAeAa8aObHcHba9hbRaceyeAeAeAbaeyepbcekcFbqfUfSeyfkeyeyfObHetetae9haecFfqfOexbofqfyeyfOeyeyeyekalbcfOevepbReycDcDekeAeycDeyeAfXboeyeybHeAeyeeeeejcFegeeepegepgogyfmeegweeejcDepcDfMbpeeeeeyeyeiegegepepfqegfCeyfMekekeeejcDegegegejegeifXgofmeeegfAepgffMeeeeememg7eegwgdgogoeefXgsggg1g1fWgmfJgsg1gmeqeLeeg1emggeIgmgmeeeeg7g6gggweqg1gyemfigggaeIdZgggyemf7eIeKgcgwfGgmeIepeKgmeKeCggeKeIgaeIepeKggggggfifieIe2eqg1eKgggmeIeqgggmeKeKeIcMeIggggfGdAeKg6ggcScMfIggggeIeIcMdZf7g1eKeIcSeKeKgseIgmeKeKgmgmeIggeIeIcSdZcNgwggeIcScMcMfdeKeKgueIg0ggggggeIg1g1gugiggggeIeIcSg0gucMcMguggeIcMeKeKgAgmeIeIfwcScMg1eIggeIfwcMeKcScMcNg1ggggggggeIg0ggggfwg0giggeIeIeIeIcScMfggicSgigieIeIeIcMgieIfwcMgucMg0eKggggfwgifeeIcMgigiggfwcScMebg1g0ggfeg2cMeKgiggggfeeIcSg0gig2eIeIeIeIcScMg2eKggggeIcMcMcMeIcSgiggcMfggggugiggcScScMcScMfgggcScMg1feeIeIeIcScMg0giggg2g2eIeIcNgigiggfefefeg0ggfeg2eIcMggeIfucMcMeIcScMeKeIguggcMcMf7ggcScMgifefeeIcMf7g1f0giggggeIeIfueKgiggggcNgig2g2eIeId6cMfgggfefeeIeIcMfgfgfefucSggggfucMcMeacMfggiggcMcMeKggg2eKeIeIfefeeQeIg1gig2fufud6feeIeIeIgiggcMeKgiggg2cMcMcNf0eKgiggggggfecMeQcMcMfgggeQg2g2gigieQeIcYd6gZfucMgkgggggCfsg1d6cMeKggcMfeg2eIeIggcMcMg8eQcNeOggggeQg2fscWcMg1gieQcMgXgigiggg2eIcMf7ggeQcNeKgig2d6gkgqggggg8fsfscWggcOd6giggfeeIgiggeQcNeQgidWcOcYcWeOggdWeIcWf1g8cOcWgqeQeQggcYgkgggggCgCcYgicOgkggggfedWcWgZggcYcWggeQdWcYcWcXdNf7eQdWcOfsgigqg8eQgkgiggggcWgXgigiggcXggcYeMeGcOcYcUgqdUcYgidUcOcOcWcWeMggeQdWcXeOeQgigiggeMeGcOggdWcYeMeGdUeQggeMeMcOcOcYcWgkeGdUcYgqcOdWcOcYcUcWglgigqcOcOcYeOgqeMcOcOcWeMe6cOcYgqeMeMcOcOcOcOgZgieGeGgieMeGcOcUcXgieMe6cOcOcOgkeGcOdocWcWeMeGcYcYeGeMdQdOcOcOcXgkeOeMeGcOcOdoeOeGcOcOcYeOeMeGcOcOcUgTeGeGcOdodogXeWeOeGeGcOdocXcXgkdOdogkeMeMeMeGeGcOdododocUgkeOeGeGeGeGeOeOeGeMcOdodocUcUeOeGeGeGcXeGcOcOcOdocUd1eGeGcKeOeGeGcOdocUg4eGcOdodododocUeVeGdodoeWg4eGeGeGcKcOcVf7g4eGeGeGeGdQdocUeSeGeGdocVg4eSeGdocUd1gkeHeGeGcKdodocUg4eSeSeGeGdoeWeWeGeGeGeGdqdododocUeGeGdodoeVeGcKdodocUeGeGeGcKdododod8cUcVg4eGdocUgkg4eSeGeHdogkeGeGeGd4cKcUcUeSdrdQdodoeVeGdqdrdreGcKdogkeSeSdodododododocUcUcVg4eSeGeGeGd2eSeGdQdOdod8d1d1g4g4dqd4d4dOd2d2cUeVeWcRdQdodoeSdodod2cVgTeGdqeGcKd2d8g4dqe8d4cKdododof7eSdqdqdqcReHe8d1eYeGdod3dod8cUcVh3f3eUeGcKdod9cVg4dqdqdqdqecdOdOd2d3d1dqcQdqcRe8cKd3cUdqdqdqdqe0dodod9eUeGdQdOcKdod2dqdocQeHdod9f3ecdOcVg4eYcRcRdSd4d2d9eYeYdqcRdQdOd3cVdrcRcKdqdqdqcRcReGeGe8e0dOdog4cQeGdocVcVdrdqeHe0d2cQcRcRdQcKcKcKcKf3cRcReGcKcRcRdOeYeYcQcQd4dOd2dOd3cReGdSdSf3dqeGdOcKcKcRcRdScKcKcKcKdqcQdmcKcKf2f2dqcKcLgFdqdqcQcRcKcKdqdndmcKcKdqdmcKcKf3cKdmcKcKcLdqcRdSdScKgVdndScKcKcKd1gFd1d1dqdqdqcQdmcKcKcKdqdqdmcKcKcKcKdqgRdmdndncKcKcKcKcKcLgFdmdScKcKcKcQcRcRcRdndSdrcRdncKcKgFcQcQdncKcKcKcKcKdncKcQdncKcKcKcKdhcRe4cLcRcKcKgRdJcKcKcKcKcKd1dncKcKcRcKcKcKdhcRe4cKcRdndndmcKdhcRcRe4dJcKcKcKcKcLcKcKcKcKgJcKcKgJdndmdmcKcKcKdmcKcKcKcLdldmcKcKcKcKgHdmcKcKcKdldmcKcLdGcKdlcKgJdmdmcKcKcKdkcKcKdGcKcKgFdmdmcKcKcKcLcLdldmcKcKcKcKcLcKcKdldlcKdldldmcKdGcKcKdkcKcKdkdmdmdmcKcKcKcKcLdmdmdmcKcKcKcKd1cRdkcKcKcKcLdkdkdkdmcKdkdkcKcKdtdkdmcKcKcKcKdtdkdkdmcKcKdmcKcKcKcKcKcKcKcKcLdkdmcKcKdkdkdkdmdtcKcKd1dkdmdkdmcKcKcKcLdkdkdkdkdkdmcKcKcKdkdkdkcKcKcKcKdkdmcKcKcKcKdtdkdkdkcKcKdkcKdkcKcKdsdscKcKcKcKcKdsdkcKcKdkcKdkdkcKcKcKdEcLdsdsdacKcKcKdsdacKcKdkdkcKdCdtdsdkcKcKdEcKdscKcKdudsdkducKd1dacKdscKdCdkducKdsdscKcKcRdsdsdsdkdkdududCcKdsdkdkcKcKcKdCcLdtdscKcKduducKdsdkcKd1dsdscKdsf8dkdCf8dkcKcKdkcKducKcLcKdkcKducKdsf8cKduduf4cKcLdscKdsf8f4f4dsdkcKcKcKcKdydycKducKcKcKcLdsdkdkgLcKcKcKcLcKcKcKdududscKdkcKcLf8dycKdkcKcKcRdydydycKcKcKduducKcKcKcKdtdycKd1dycKdkcKcKducKcLdtcKdkcKdsdycKcKcKcLdscKdud1dydydwcKcKcKcKcKcKdudsdwcKcKdkdsdydwcKcKdsdsdsdkdkcKcLdsdwdwcKcKcKcKdudscKcKgLdscKcKcKdscKducKdsdwcKdccKcKcKcLddcKcKdkdkdkcKcKdcdwdwcKcKdccKcKcKcKcKdwcKgLcKcKcLcLdtdwcKcKcLddgLcKcKcLcRcKcKcKgLdxcKcKcKcKcLdddwcKdwcKcLcKcKcKcLgPdxcLdwcKcLcKcKcKd1cKcKdwcLcRdxcKcKd1cKcKdKcLdwcKdwcLcKd1h1djcLd1cLcKdKdKcRcKcLcLcLcLcLcLcLcRdfcLcRdfcRgLdfdfgNcRcRhfhfhfhfhfhfh9h8khh9h9h8h8h8h8h8h8hwh9h9hwh8h8h8hfjEh8h9h9h9hoh8h8cRh9jjh9hoh8jEh8h8h9h8h9hfhohoh8h9h8hohokbkbkbh9hohoh8h8htkbkbh8hhh8hohohoh8hhh9h8hohoh8h9hoh8hth9h8hokdhhkbhGhoh8hohhhph9hohGh9hhh8hohthhhohGhthhhohohohGhphhhgkbh8hohGhGh8h8hohoj3hohohohGhphohhhphohphohoi0h8hphGj3hthohohphohohoi0h9hohohohohWhGhohohohGh8h8j3hohohohoh8j3hphoi0j3iZhohhhnhoh8j3iYhohohnhohohWhWhWi0hGiYiYkbi0hphoi0iYhohoi0h9iYiYhoi0i0h8h8iZiYhpiYiYiYhpiYiYiYh8h8j3hohoj3iYiYiYiYhohoiYi0i0hoiYhGj3iYiYhoiYiYiYiYhMhMi2i0h8iYi0i0h8j3iYhMh8iYhMkfiYiYiYi0j3j3iYjCiYiYiYhUhMj3iYiYiYiYiYiZiYiYiYiYiYiYi2i0h8iYiYiYiYiYh8j3iYiYiYi2i0hfiYiYiYiYiYiYhMhMiYiYhMi2hGj3j3iYh8iYiYiYiYiYh8j3j3iYiYiYiYiYh9iYi2i2iYiYiYhMh8iZiYiYiYiYjbiYiYiYi0h8jbj3iYhMi0iYiYi2hGjjiYiYiYiYiYiYhUhMiGiYiYiYiYi2hGh8h9iYiYhMiYhUhMhOiYiYiYiYi0j5j5iYi2h8h8h8iZiYjbiYiYhMh9kfiYiYiYiYhOi2hGhfiYiYh8iYiYiYiYhOjjiYiYi0i0h8iYiYiYiYiYiYi2hfj5j5iYiYi2h8iYiYhMh8iYiYh8jjj5iYiYiYhOhGh8iYi2iYiYhOiYiYiYiYiYhOh8h8iYiYi0j5iYiYhGiYiYiYiYiYiYhMi2k1iYiYiYiYiYi0hGh8h9iYi2jbjbiYiYiYiYhKh9j5iYiYiYhOi2h8j5j5hOi2h9iYiYhKhKi0h9hKi0hGiYiYiYiYiYiYhKhKhGhKiYhKhKhOi0hajmjbiYi0j5k1iYiYiYhOiYhKhGjbj5hOk0hKi0h9hKhGhGiYjIhIhahak0k0j5k0hKjdk0k0jmhGiYiYk0j6hah9hvj5k0iYjyk0k0hKj6hIhGk0k0k0j6hGhvj6hIj1hGhahakphIh8h9hIhGhah8j1j1k0k0k0k0jmhKjfjfk0hGj1k0haj1j6j6k0hKhIhah8jmhahah8hvj1j1j6j6hIk0hak0hGhaj1k0jmjfj1j1k0hIhQhah9ktjfj1jdjdk0jmj6hIhQhGhahahak0k0j6hahaj1k1k0k0jVj6hahak0j1jmj6jdk0k0jmhIhaj1hahahak0k0jmj6hQhahbjVj6hIhaj1j1k0hQknk0k0jmjfjXjmk0k0k0hIhaknk0hahahQhahak0haj1k0jmhchahak0jMhQhchahbklj1jmjmjmhchQk1jmk0jmk0k0k0hIhahak0k4hchchahakfk0k0hck0jmhQhahbk0jMhahchahck0hchak1k0jmjmhbhbhbk4jmhahajmjMhbk4hQhchck0k0jmk0jMhchck4k0hbk0k4jMhYhSk0k0k0hchahYhchchck4k4jMhcjmjMjdk4jmhcjMhcjAhSjMhch9k1jmhYhShbjAk0k0jAk0k0k4jMk4hYhck4k4k4hck0hchSk4k4jAhyhTk2k4jMjMk0jmi5k4k4hchchyk0k0jmhcj9hyhSk2jAjMhTk0hcjmhihijAjMhTk4hik0k4k4jMk2j8k2k4jmhqhij9k4jMhik2k2hqjMi5k0k2hTk0juhqhqhkjlk2k4k0juj9juhkhqjuk2k2k2hqk6jdjlk6hkk6hqhrjujuk2k2k6hqh9j8k6isk2k8k2k2k2juk8jujuikhrk2j8jTk2k2k8ikiek6k6jRisk6jdjwiljRjwjqjui5k2jujOjwjOiAk2k6k6iek2k2iei5jRjsiejdk8jsjQjwjqk8jsjRk6jQicjwiejqjqi8jQjqjwh9jsiCk8ick6i9icick8jsi8jqjqi6i8jqjoi6jqi6iajZiijojqjsiajojojojqjsiii6jojoiijsiFiaiai8jojqiqjojoiqjoiajojojojoiqinjqjdjsiTizi5iNjoi9imiaigimiaizinjqjsjoigjoimi4jpi5jdjdiLi4iWjKi4iWjdi5jKjKi5iRiWi5iRiXi5ihiviwiJjdipipivixiJivipiVjdiviPjd01010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101015N01015N5N01015N015N015N6j015N5P015N5P5N5N6j4P6j5T5M015N015N5N015N5N5M6j5N5N5N4z5P375N5M5P5N6j375T5N5M5N5M6j5P5N355M5P5T2Q4z3j6dmZ5M5M4z5M5M5N5M2O4P345M5M6dmZ5M5T5M5M2Q375N4y5P5N5P345M5M585G2Q2Q2Q4y5U5P4y5T2Q2Q2Q2Q3i2Q5S2O5o4O2T2Q2O5P5M2T375M5P372Q2O342Q4y375T2Q2Q4y5P5P5o5O5P2W2Q1k2Q4y4O2Q2Q2m5O2R2V2W1k4y36362Q2R34345U36365S5T1k2Q602S2R2Q4y2S2V342W1k4w4y2Q5O5S1k2m4O1k4w2U362W1k4y4y5w5S2W5O6t365S5S2W2W4y5o4y5Q1k5o2W4y2O2V2V1k4w5w2V2W1k1k4w5O1k4w4w2O392W2W1k1k4w5O6v5P2U4y4y2U2W4y5f1k5O2W2W1k1k1k1k4w725Q2S2U2U2B4w5s2U3a2W4y2O392U1k1k4w392R2U1k1k4w4w726x5Z3n2B1k4w2O2O2O2B3a2W1k4w4y2U4w6v2B2U1k4y391k5Q3v3a1k1k1k4w4w2O5O3l2U3a1k4w4y2S5w2U4w4y1s1s1s3a1k5Z2B2B1k1k1k1k4w2B2B1k5w2B3g4w385C2U3a1k3a1k1k4w4w4y2O2J2B384S2B1s1k1k6k2A1t3l3v1k1k1k4w4y724y72381k1k1k4w4w2S5Z2B3k4S4w721t1t1t3g4w001t1t1k1k1k4w4y6e1t1t1t3g1w1k4w2O5C2J2J381k1k1k5n3n1k1k2O2J1k4w722S1t3l1k1k7g1o2O1t381m1k723v1w1m1k2S3y3n2F1y4S4S4w721w1y4S1k4w725C1y1k721X5n1w1m1m1k4w4w2O5A5O2F1w1m1k3g1w1w7g721W2E1y1k2O1y1k1k722O5C1w1y1y1m723h1y1m4w7g3o1Y1w4S1k1k72725P1w4w722F1w1m1m4w1Y1w1m641X1y1m4w1o1O1y1y721m2O5A2a1m4G1m5O5n2a4Q4w7g2O325m1y1m4U3o2D1Y1Y4G1m4w72521W4Q727264234Q4Q4Q4w322F1m1m1m1m721O1Y1y722a4G1m721o5A5O1m1m4w4w7872641W2F4Q4G501O231q4Q642D1q4w3o4G2O2N1Y1A1q4Q1m5m1q4G501m7272722O1O1m1m4w722O2O2D1m4w72221q4Q1O1O1q4G1m1m4U3q4G1m725O231q4Q2O3q2F321A4G207g721A504w2O2D1E224G4w4w1o621E1q1m1m1m702O3q2g5P1q1q1m78786m5m5n1q1m1m5m1q26702O1A4M721E20202O5m4M1m4w1L1G4I322F1A1q1q4w72621E1A1q722O2g301E1m1G1G5n1r1q1U547032264M541G78782D2O321A1r4M702O321A201G1o2O2e5m1E2F1q264M4I4I2e4E4K5n2L1i4E4I702O1L54204I5P1K1A4M1V4E1E2F702O1r1V4E4I701o285m1B2628304E70701E1q4M722D2L4N4I4I1M2D1V4E2e1K1h1o1o1L1B4E4E1o1M78702e78781o1o3d4N1h7c7c5P1K1K6F2L4N1o6I7c304X4E7c701o3d6J696I6E4X4I70701u6F6F1M682j781I6I6F705u6E6F6F4X4E4K1o4X1h706E4E7c7070306E6E2j6I6E7e306E6F6F1I1u5u6J6I6E1I1M5X6E706I6F781I5v5P4X6E6F7c781u305v2j6F4E78306J6E7e784K6J6I6E6F7c306E6E4F7e1I305X6J6E6F6P4B4B701u6J7070701u2j4B7c7e5k6J6E6E786F706I4B7e6E4B7e701u3d6E745X6E566Y5P4A6Y7e2Y6E1u306J6P7e566P6Y4B7e7e74565P6E1u2Y2d6F7e70704K40742Y6E6E6Y7e246E402Z6Y74406F4A2Y2Y5P6Y2Y707070701u6P4A7e2d6F416F6Y6Y746U5P6F6F6Y6Y70241u2Z6L6Y6Y6Y74706g6W6Y746H416P4A6L744Y5P6W7e1u6g4n1u746U2Y6O6Y6Y6H6L6U6L6W6Y6U1u6Y6Y6Y746H4A6Y74746W742Z4n6Y6Y6P3w2d5P4Y5P6H6H4r6p2d2Z6W6L6Y6H6Y6U6L6W6Y6U5P6H3Y6Y746N6H6Y5q4r6Y6Y5P6Y6N6Y6U5r5P6H6H6H6W5P6W6Y6H6H6N6P746W746U4C6U6U6H6H6R6W6Y4C6H6W6Y6Y6H6Y746U6r6N6H6N3Z6U6U5q6W6Y6Y6U4C6N6W6Y6H6H6H6W6W6Y2z6H6T6W6H6Y7a6U6U5L6U6W6W6H6U5q6H6W6W5P7a6U6U6U7a4C6U6U3Z6U6W6U6U6W6W6W7a6Y6W2z6W7a6U056U6W6U5I4C6W6W7a6U5q6W6U3f7a6U6U6W6W6U6U6W6U6UnJ3Z3Y7a6U7a6W3e2z6W6U2y6U6W6W766U5I76767J6W6W6W6U2z3Z7a4c6U5PkL6U4c6W6W6U6U4C1Q7a2z763E4a6W6W7i136U2z6W4akL6W4v76kL7J6W6W76766U6U6U4C6W4c3E6U1Q3E4a3e6W6W3E6U6U5q6W6W2z7J4C766W3E6W6W3E4a4a7i7k7P3E054h6W6U6U6W0n4a6U760g4k76763E6U2z6W3E3e6W053E15760n6W6U4k0g3E7p050g6U7i4C5y6W7k7v4t6W763E427i4C466U2z4t760g7k7p7p6W5c6U762z1576421Q45450g767v47763E0Y6U03477642427i2y4745775I4p763E6U7k0545767k425i6U3G3S2z6U053G7i4242423O6U7i3E3E3E6U1C7x053G7X7v3F3E7i5E3E3E1Q5y3G053O3G3O3G4C3E3G3G3O481C053E3E3E3O3G3S7p053F3G3G0r3E3E3O3S05033E3O3M2y3F3E3M3G7v3E3M3G2z3G3M3M3E3E3G3M3S1C3M3G7v3F3E3E3S3G3G1C030r3E3E3E3E3G481C0r3E3M3G3G3M3E3G3M5E053F3E3E3M3M3S3G3G3M1C03163F3M5y3E3E3G2z3E3E3E3E053F3E3G3S2o3E3G3G3G3G03053E3E3G5E3E3G3G3G3G3E3G3G3G3G2z3e3E3G3G2y3F3G3E3G2k1C3E3E3E3G3G3G3E3G3J3E3E3G3G1S3E3G1C3J0R3G053E3G3G053F3G3G3G053J1S3F3E3E3E3E3G1S0C3G2q3I3I3E3E3E3G3G0R3G3G163I3I3G3G3G2z3E3E1S3E1c3I3E3G3G0C1S3E3E3E3G1S3I3E3G0C3G3E3E3G0a3J3I0Q3G3G0C033I0C022z3G3I3E3E023I3E0C0C0a3J3E1c0C3E3G0C0C037p3I3I3E3G3G0C0C3I1c0a0a0C023J3E3E3E3G1c023I3G3I3E3E3E0C0C0C0a0C3I3I3G0k3G0C7L3I3E0C0C3J3I3E3E0C020W3I3I3E3G0C0k0a3J3I0C3I4i3G3I3I3E3E3G0C0C03030j3I3I3I1e3G0C0C053I3E3G0C0C03023I3E0C0a0a0C0C023J4i4i0C0C7p3I3I1e180C0C0j3I030v053I3I3I4i0C0C0C0C033I3I0A0A0A0C0C033I3I0A0A0C0202023I0C03030j3I4i3K3K08033I3K0A0C0C0C02053I1a1818020C0C0C3I3I3K3K0A0A0C0j0C033J1a08020C0j3I3I3K3K0A0C0C0C033I020C0C3I3I3K0A0C02020C3I3I3K1808030j3I3K3K0802033I3K0A0A020C0C3I3K0A0C030O3K0A02020C0C3I3K3K0O0C0C020K3K0A02023I3I3K180c0C020808080A073K3K0A02037r0K030I3K0O030K0K3K3K080c0203070K3K1a02030K0c0A0A02073K0O0A0203070I0I0A02030I3K03070p3K0A0A0c7n0L0L0p080A0K3K0A0I3K0c020K0I0c070707070K0p0I3K0A027n073K08020I0A0c0A0A7r0p0I0O080A0A0A030I3K3K11070L0L0I0A0A0202030705053K0A0A030c020I3K4e0A074e080A0A020I3K0A0A070707053U0A0A020303030J3K3Q0A023U0E0203073U0A0A033K3Q0A0E02053Q3W0A0A0A033Q0202020203077r4e3U3U0302020J3K0A0E3U073Q3U02033Q0A0E0E0E0S0A023Q0A020S0A0E02020S020J3Q3W4e0A3U3U02023Q0A0A02023U0A0E0202023Q3U3U0S073Q0A0A0U0202033W3U0A3U02020I3Q3W0A02020U0A0A0A0E0E02023Q4e0A0A02030A0E0A02050J3W0E0E020U3Q0A02020202023Q0G0A0z3W02020I0G0A02020J0I0G0G0E0G0E0E0E02020203023W0G0G0G0A020202030I3W0E0A0A02020203030J0G02030G0M0G02030A0202030M0E0E0E02030G0G020303033W0M0G0G0A02030J030M0E030G0G0G0G0202030A02020M0M0A02020G0M0M0A037n3X0G0203037n0N0M02030G0G030A0A0203030A02030N0N030N0G0G0A0203030A02030202020B020A0A030202020B020B0303030D03030303030B037n7z030x7t7t0D0f0D030f03030f0f030t7F7Fshkvovovovshovovovjhshovovjhovjhjhovs9ovjhjhovovs9ovs9jhovjhovjhjhovjhjhovjhjhov010101010101010101010101010101010101010101010101010101010101010101010101mRmZmR01njn5010101n501nv01njntn9n9n3njnd01kzmTn301kznjn9mTn1mRn5ndmRntn5ndnjn1mZn1n5n1ntmZmZn5n9n1mRntmQmRmZmTmDnln3kzntmlmAnJmTn3mHmTmTnpnpn1mRmlmQnJn3mDkzmlmSmlmSmkkzmWmkmRmkmCmVmlmlmEnJmkmkmEmEmCmCmQmQnJmkmEmEmCmQmWmGmCmCmCmAmWlElElEnamUmkmGmGmkmCmknamRnJlEmkmkmAmQmVmkmWmkmkmkn7mVmkmkmknflEmkmAmVmVmWmkmUmSmkmkmkmkmkkzmkmklEmWmkmkmAmUmkmkmkmkmAmAmAmUmklEmkmUmkmkmkmAnrmklEmkmkmUmkmkmknhmknJmrmSmkmkmkmkmkmkmkmAnJmkmkmkmkmknmmklEngmSmknJlEmkmkmkmkmkmkmkmkmkmkmkmkmkmkmkmkmqmkmkmknJnJmrlEmkmkmkmkmMmkmkmImomkmkmkmkmkmkmknJmMmkmkmomkmkmkmkmrmqmkmkmkmkmkmknJmqmomomkmkmlmkmkmkmkmlmomkmqmkmkmkmkl8mkmkmklUmqmqmkmkmklGmkmkmkmrl8mkmkmkmkmkmklGnJmkl8l8mkmkmkmkmqmkmkmkmqmomkmkmkmhmkmkmmmkmkmklHmkkzlVmkmkmkmkmk3nmkmkmkmqmomomkmkmkmkmkmol8momomkmklGmomkl8mkmqlklGlUlkmkmkmmmmmkmkmklHmkmkmkmkmkmkmkm9mkl8l8momml8momkmkmkmklGmjlkmolVlomomkmmmmmkmkl8mklGlamkmkmkmklolkmkmkm5lkmmmmmkl8l8mdlolkmomommmkmklHlamommmkl8mkmkm5lolmm5lololkmmmkmkmkl8mklalkmmmkl8l8l8lwlkl8l8mkmklmlwlolammmkmklmlwmdlomkmklklkmkl8lxlklulumdlolklkmkmkmklklkmmmkl8mklalalul8l8lmmkl8lwlwmmmkl8l8lmlmlmlwlolalklul8lmlolalolalamklmlkmkl8mdlklkl8l8lmlxlulululumkmkl8lmlmlplolalalklumklolelmlwlolalalalumkl8lwlamkmkl8l8l8lolelalkmmmklmlalalulul8l8lelm2vlalul8lxlul8l8lalkmkmklelwlwmflalalalalelsmblolWlililelolamflul8l8lslmkzlammmmmklalalalilummmkl8lelolWlimmlelelolAlumml8l8lwlplal8l8lelmlmlalalalalimklslwm3limml8lAlilimmmmlslalamml8lcl8lAlWlalalqlumklclemflAlsm3lAlAlqlilslxnJlWlalul8l8lelelslslxkzmbmmmml8lelwkzlalamml8l8lslAlimmmml8lclWlqlimmlclwlililulslslAlAlqlqlimml8l8lelslqlimml8lclelslAlclclelMlKlilelslslglMlKlqmmmmlekznJlAl8lclimmlclglymml8l8lclelslglqlemblAlqlymmlclClhlclclelslClglglAlAlil8l8lckznJlMlAlqlclclimmmmmmlclelelAlMlql8lclclclgl8lelelglMlKlKlymmkzlqlymmlclclclCnzlilclclglAlqlclclClymml8lclclelgnymmlclclelelClglhnzl8lclclSlCnylYlylylylclClMlqlclclclzlzl8kznJnylelelMmmlglglMlqlqlYljlzmmmwlglMlKlYlzmwmwlclQlKlymwmwlclclClgmwlQlSlgnzlrlzmwlQnzlzmmmwmwmwlhnymwmwmwlclelCnylclylQlClgl7lZmwmwlglglglzlclSlImwlcnzlrmwlQmwlgnylclQkznznymwmwmwlclgmwlclQlQlCkSnJmwmwlcnzmwmwlCl7nzlIkSlgnJnzkSlgnynzmwmwlclckEkSnznJo1o5lclQlIlgnYlIlcnAnAnAkzmwlSkSkSkSkSlhnznAnBmwlcnAnYl3o1mwlhl7nJmwnZnPlhnJo5mwkZnJlckCnznAmwkSnJodlInBlckZo5nZnJmwnBl3nBnBodkFkDodnJlInBnNlInJnPnNnBnPnNnNo7nNkznBnNnJnNnNnPo7nNnXnPm7nTnNm1nJnNnPobnNnVnNnVnVkxm1nTnVnVnVnXnTnVm6obnTm6obnNnNnUm0nUkUnXnUlOo8l4kXnJkznXo8nJm0nNnElOnEkUnTlOnEnEkxnElOkznFnEkUnEnEoenElOkUlOkxmynEl0nJnEnEkUkzorlOnEnCnJnNnCkznJnEkUkxnJnJnFnNnEkUlOlOnCnCnJkzkUonnGnJnCnNnCojnKnFnEnCnCkxkLnJnGmvnKnKnCnKkLnCnCkLnJnFnGnJkLnCkLnKnKkxnJkLnGnCnKmvnJnCkxkPnCojnGnKkPnCnKkRo3nCnCnJkRkPnGnKkzojojnCnGkwkxkRnCnGkMkPkPojnGkPnGnCnGnGkMnGnJkPkPnGnGnGnGkMkxo3nQnGkxnGkMnGnGnRmsnGmsnRnGmskwkxnGnRkMkMnQkwkxnRkwkwkwnQnQkwkwkxkwnRkwkzkxkwkwkwkwkxkwkwkzkzkzkxkzkHkxkHoholololkBkBolkBkBkBslslslslslslslslslslslslpzs5s5s5pzsdq3s5s5s5s5s5pzoDsbpzq7s5s5sfoBoBsboDoDozs5q7q3ozs5ozoxp9q3p9p9q3p9oBsbpVpVp9pVp8oxoxpzs7qdpHpHp8p8p8pnp8p1p1pNqdqdpmp8qxpNqts7s7pxpzpzp8p8p0q3pGpmpmpmp8p8p8qJqhpHqfqfpNqJs7pzp6p7pxpzqhpXpmp8pxs7pGpmp8pxqJp6pmp8p8p8p8p0qPs7pjpmp8p1s7s7qJqPqhpjpWp0p6pwpGp1pzs7p7p6pGpmp8pWqPpLpNpmp0pwpzqLpipGp8p0s7pLpmp8pwpxpzpqp6piqxpioQp1rop1oLoLqvovp7pirooLpgpmoLoLoLp0p1qEqvoQp1qBqxrooLoLpzqBqLpqpqp6pWqxpLpipmoQp6p6pipmqFqFoKoKoKoLqvrspiroropxoLoLpzqNoKpioIoLpmp0qvpgp0oKoLp6oKoKoLoLqvpqpipmoLoIqRqxpqpkoQoQp0oLpzqBqxpqpioKoKq2oKoLqvpqpipxoKoKp6pirooKqLoQp0oKoLoIoKpgoQp2oKoLoIp6p6ropgpmpxoKoLoTovpqpkoQpyoKoIqppqp6pioQqvoQp2oKoLoIoTqDoOpipdoLpkoQoLoIoSoQpdpxoLoIp2oKqvrooKoIqpqppopkpioQpcoSoSqtovoOpkpgoQoQoKoIoIoKoTqtpopcrqoIrqoIoSpkpgoQp2p2oKoIoIoKoOpkp2rqqtoOp2p2oSoVpopkrooQoQp2oIoSqtoQpcoSoSoToVrop2oIoIqDrooKoKpooQoOpkrgpcoIoIoSoUoVoOpkpkp2p2oIoSqDoOpkoQp2rqoIoSoSoVoVpopgpcoKoIoSoSqHp2oIqtoQoIoOpIpgqYpcoSqboOpsp2oIoSoUpkoQoQoIoIpopgpsp2oKoSoSoSqtovppoQoQr2p2oIoIoUoOoSoUoOoOoOpkr2pcrqoIoVoOoOp2qiqYror2oSoUpopIpgqYoYpAoKoIoSoSoUppoYpsp2qioIoSpooQp2oUqzoOpkr2pAoIoSqapsoIoIoSoUqYr2rqoIoSp4p4qYoQr2oIqYqYqioSoUoEqioIoUovoOpspApAoSoUp4oOoOoEoSoSoSoOr2oEoOqYqYoYoYoIrqoIr5qtp4pIoYpspAoGoSp5oOoIoGoUoOpIr8r2oEpsqmoIoIoGoUoUp4pAoGoOoYpAoIr8pAoIoSoUrsrsoYoIoOoOoYoIpepApeoGqzoOoEoGoUqYr6peoGp4oOr8r6oYoYoIoIoGoGoGp4oOoYoEoEovpar5peoGoGoGp4peoIoUoUp4qUoWoYoYoGoGoUqWoWoWoEp4qWqWoGoGoGrsrsoWoGoGoGparvqUoWoEoWoEpeoGpardoYoGp4r6r6oWoYoGrdqWqWoEpepepeoGoGp4oWpuoGoGpaqWqWqUoGpaqUqUr6oGoGoGoWoMoMoMpar0qUoWpepeoMoGparaoWper5rlrdoWoYoEoEoGoGoGpaoMoGoGoGpQrcraqWoEqSqSoGp4oWr501qWqUoWoWqSoGparHoEqSqSoMoMoGoGqtqWr0qUpOpOoWoGoGqWoWpuoMoGpaqWqUoEqSoMoGqVqWoEoGqWoEoEpuoMpapar5qUoMoMqVraraoEoMoGoGparGqUqUoEoEqSpuparGqWqUpOqSqSoMrBr0qUoMoGpaqWoEoMoGqVoEqSoGrGrGoEoMoGpapYqUoEqUoEoMoMoMoGryr0oEpuq9r0qUqUoMpaqVrHqUqUqUoEoGr0qSoMpYrBrGryqUqUqUqUoEoEoMq9qUoEqSqSoMriqSoEqSoMoMpZrwqUqSpuoMoMoMrRrLqSpEpuqSrHpZriqSrLrGqSoMoMqVrIrIqUqUoEoEqSqSqtr0qUqUqSrLrwriqUqUqUqSqSqSqSoMoMoMqSpFrIrIqUpzqUpEpFqSqSrwriqUqUqSqSqSrLqSoMoMqSqSs3rJrwqUqUqSoMrfqSqVqSqSqUqUqSpFqUqUqSpSqUqSqSrIqUpErIrMqSqUqSpFpDrwqUqSqSpDrJqUqSqVqUqUqUqUqSrfqUqTrwqUqUqSqTqSpDrJrMqUq5pCqUqTqSqUqUqSqTpDrwrErPrJqUqUqUqTqSqVqUqUrFqUqUrCrFrEqSqUqUqSqTpDrMqUqUrCrPq1s1qUrxrFqSqSqSqT01qUrFrErCqVrwqUqVrDrDrErwqUrErFpzqVrErxrDrErFrDrwpzrCrDrDrCrFqTpzrDrFrEqTpzrD01qVrDqTrTqVrDrDrD01rD01rFrFpzrDrFrFrFrDqT01rDqT01rD0101010101rD010101010101010101010101010101010101`,BZA=`0,1:jk.n,k6.9,kc.i;0,2:h8.10,ha.44,hc.1i,i4.e,ic.7;0,4:du.3t,dw.47,dy.2x,e0.62,e2.4z,e4.4y,e6.53,e8.4z,ea.1i,ec.3n,ee.1f,eg.2b,ei.1g,ek.49,em.2j,eo.j,eq.2t,es.1x,eu.2f,ey.13,f0.1p,f2.14,f4.17,f6.1m,f8.r,fa.o,fc.12,fe.f,fg.w,fk.17,fm.19,fo.10,fq.i,fs.w,fu.u,g0.11,g2.v,g6.v,g8.z,ga.17,ge.f,gk.c,gm.a,gs.k,iq.f;0,8:e2.e,eq.d,fa.7,im.5i,io.i3,iq.22,is.u,iu.s,iw.y,iy.i,j0.p;0,32:j8.1j;0,33:hm.d,jw.37,ka.9,ks.g;0,34:h6.3e,hg.1u,hi.29,hm.m,hy.8,ig.c,im.14,p2.16,p4.1f;0,36:e6.l,ee.11,eo.b,fc.1a,g0.b,gc.a,gg.k;0,40:hk.1v,im.x9,io.3b;0,128:lw.6x;0,513:g9.a,jl.35,jt.k,k7.p,kd.d,kj.13,kl.k,l1.l,l9.k,lb.p,ld.k,lh.k;0,514:f7.b,h9.3o,hb.z,hd.r,i5.m,id.7,k7.h;0,516:dv.3a,dx.21,dz.k,e1.1h,e3.19,e5.23,eb.3v,ed.c,eh.1w,ej.1d,en.y,ep.1j,er.g,et.e,f5.13,f9.x,fb.a,ff.v,fh.w,fr.l,g5.s,gn.g,gp.j,gz.1o;0,544:jd.1a;0,545:jb.n,jr.u,k5.o,kb.1e,kf.1f,kn.9,kr.18,l7.z;0,546:fj.c,h7.2o,hf.1u,hl.1d,hp.7,hr.t,ht.a,hx.23,hz.c,i1.r,if.d,il.n,jp.16,k5.19,kt.11;0,548:f3.w,fj.r,fp.e,fv.t,fx.1i,fz.12,gd.a,gj.p,hr.d,on.f;0,552:ip.k;0,1537:jt.11,jv.22,jz.1d,k1.1k,k3.1c,k7.1,k9.17,kh.f,kv.p,kx.l,kz.i,l3.1c,l5.p,ll.f,rh.7;0,1538:i9.c,ib.o;0,1540:e7.2,et.e,gv.v,gz.h,h1.o,h3.x,h5.r,ot.d;0,1552:lt.1z;0,1568:jf.k;0,1572:e7.2,ox.z,oz.r,p1.q;0,2049:jk.g;0,2050:h8.1h,hc.c;0,2052:du.7r,dw.20,dy.4s,e2.19,e4.n,e6.18,e8.1t,ea.6,ec.1s,ee.2l,eg.u,ei.1d,ek.g,em.p,eo.q,es.i,eu.8,ew.1p,ey.1s,f0.18,f2.1w,f6.e,fc.u,fe.h,fm.f,fq.k,g2.p,g4.l,ge.j,gq.q,gw.n;0,2056:fa.l,g6.p,im.10,io.1g,is.13,iu.y,iw.x,j0.b,j2.u;0,2080:j8.s;0,2081:jm.1u;0,2082:h6.1w,hm.z,hu.11,hy.s,jg.t,p2.1h,p4.1b;0,2084:eo.m,ew.7,fi.k,fs.t,fw.s;0,5632:lj.k;1,4:o6.b,oi.11,ou.q;1,8:q8.64,qa.3h,qo.24,qq.18,r0.1p,r2.e,ru.d;1,16:pc.i,qa.s,rk.43,rm.6g,ro.4m,rq.14,rs.x,ru.n,rw.p;1,32:ja.2k,r6.3x,r8.2h,re.1c;1,33:jm.1d,jo.1s;1,34:he.n,p2.9f,p4.7v,p6.t,rc.1g;1,36:oi.65,ok.5o,om.12,oo.51,oq.38,ou.z;1,40:ok.z,q8.74,qa.1n,qc.4o,qe.1e,qg.15,qk.1u,qs.18,qu.v,qw.1q;1,48:rs.n;1,64:n6.7,pa.pi,pc.s9,pe.ie,pg.9z,pi.84,pk.90,pm.2z,po.v,pq.3c,ps.16,pu.1c,pw.g,py.n,q2.x,rk.p,ro.c,s0.j,s4.r;1,128:pg.d,s0.2b8,s2.1i6,s4.do,s6.88,sa.7p,se.4p,sg.84,si.1z,sk.24,sm.18;1,160:qg.1b,qk.q,s0.3c,s4.2u,s8.6k,sc.5q,si.3x,sm.p;1,256:ly.r6,m0.6k,m2.92,m4.1u,m6.3x,m8.2w,ma.2c,mc.4a,mg.v,mi.j,mk.13,mm.q,mo.q,mq.c,my.7o,n0.5i,n2.6j,n4.76,n6.5h,n8.37,na.39,nc.19,ne.k,ng.m,ni.a,nk.7,ns.29,nu.29,nw.1l,ny.1p,o0.29,o4.x,o8.k,oa.s,oc.r,oe.5,og.k,rs.f;1,520:r3.g;1,528:rl.6s,rr.10;1,544:jn.13;1,545:rh.1f;1,548:on.2e;1,560:rx.b;1,576:pb.1p,pf.t,pp.1i,pv.p,px.19,rl.q;1,640:s5.l;1,768:lz.b0,m1.23,m5.6e,m9.1u,mb.1q,mh.14,mn.11,mr.r,mz.1t,n1.3r,n5.1v,n7.2r,nb.w,o3.1a,of.c,sv.k;1,1540:ot.e;1,1552:rz.i;1,1600:q1.11,q7.o,t7.c;1,1792:m5.2h,mf.2y,mt.19,mv.k,nn.s,sp.q,sr.9,st.l,sv.g,sx.6,sz.5,t1.4,t3.d,t5.4,t9.a;1,2056:m2.d,oi.x,qm.29,qq.19;1,2081:jo.v,rg.1d;1,2082:p2.1g;1,2084:p2.e;1,2112:pa.6h,pc.5i,pm.1i,ps.1f,py.b,q2.8;1,2304:ly.19g,m0.6b,m2.4r,m4.18,m6.3g,m8.28,ma.1s,mc.12,mg.19,mi.1i,mk.v,mo.e,my.5e,n0.4d,n2.6u,n4.3t,n6.2w,n8.2l,na.s,nc.20,ng.9,ni.b,nk.8,no.q,ns.15,nu.j,nw.t,o8.f;2,4:v0.q,vc.y,vk.d,vs.i;2,8:xc.8j,xk.11,xm.45,ym.1b;2,16:wy.m,y2.35,y4.13,y6.13;2,33:y0.13;2,34:vm.n,wm.19;2,36:uo.b,v0.65,v2.1q,v4.1d,v6.2n,v8.1u,va.31,vc.1e,ve.g,vg.p,vi.17,vm.v,vq.z,vs.l,w0.k,w2.j,xg.p,xi.19;2,40:v6.1b,vq.r,xc.8l,xe.b4,xg.aq,xi.4w,xk.3u,xm.m,xo.w;2,64:wo.1ic,ww.4m,wy.1e;2,96:wo.u;2,128:yg.1qg,yi.n8,yk.63,ym.4p;2,160:wo.l,yg.95,yi.5t,yk.dl,ym.av,yo.57;2,256:ti.4n,tk.3w,tm.4b,tq.4,ts.y,tu.1t,ty.69,u0.1y,u6.9,u8.9,ug.1k,ui.2b,uk.26,um.1b,uq.1e,us.f,uu.11,uw.8,uy.l;2,288:ug.10,ui.z,uk.2l,um.1c,uo.2w,v0.7;2,516:v5.x,vp.z,vx.k;2,528:y7.1p,y9.g,yf.s;2,546:wn.g;2,548:v5.1n,v9.1i,vh.b,vl.t,vn.5,vz.x,wb.y,wd.s;2,552:vn.13,xf.15;2,576:wp.1t,wz.24,yh.c;2,640:yh.5e;2,768:tj.91,tl.1p,tp.w,tr.1i,tx.h,tz.2q,u1.m,ut.11,yr.7;2,1088:wr.1s,wt.2o,wv.48,x1.2f,x5.g,x9.k;2,1280:u3.c,x5.c;2,1540:v5.m,vp.a,vv.u,w9.18,wf.u;2,1552:yb.14,yd.l;2,1600:wr.5c,wt.43,wv.10,x1.m,x3.1v,x5.10,x9.t,xb.o;2,1792:m5.2,tp.22,tr.6,u3.18,u5.m,yr.u,yt.a,yv.g,yx.8;2,2052:v0.j,vk.q,vw.m;2,2056:xc.1a,xm.y;2,2064:y2.2n,y4.13,y6.e;2,2081:y0.j;2,2084:v0.19,v2.4r,v8.10,va.n,ve.24,vg.t,vi.s;2,2088:xe.o,xi.q,xk.v;2,2112:ty.7,wo.9x,ww.i;2,2208:yk.t,yo.14;2,2304:ti.e8,tk.8i,tm.33,ts.n,ty.98,u0.i,u6.e,u8.7,ug.85,ui.39,uk.e,um.1t,uq.15,us.q,uu.f,uw.13,uy.9,xq.6,xy.f;2,2336:ug.13,uk.8,um.x,uo.y;2,6144:wo.7,xq.11,xs.a,xu.p;2,6176:w6.f;3,1:9y.74,a4.e;3,2:2e.y,42.j,4u.1q,4w.ao,50.1b,52.36,5a.k,5c.t,5e.1g,5g.1w,5m.1c,5q.k;3,4:2a.jm,2c.cn,2e.22,2g.5z,2i.25,2m.2e,2o.3w,2q.3k,2u.23,2w.2a,30.1c,34.18,3c.12,3e.1v,3g.o,3i.i,3m.9,3q.g,42.j,4g.8,4k.6,5g.9,7s.r,8e.i;3,8:2c.g,7s.yf,7u.gf,7w.3r,80.5g,82.4p,84.4v,86.2a,88.2g,8a.t,8c.2d,8e.1d,8g.1p,8m.p,8q.12,8s.s,8u.h;3,16:8s.h,bg.8g,bk.3m,bq.a;3,32:56.b,98.4j,9a.56,9c.1c,9e.25,9g.17,9i.27,9k.2k,9m.r,9o.f,9q.t,9s.s,9u.21,a2.2m,a6.y;3,33:56.a,9a.1o,9o.11,a0.87,a2.3q,a6.2i,ae.13,ag.u,ay.7;3,34:4u.x1,4y.3m,54.24,56.25,58.2v,5k.b,5o.w,5w.5,62.e,8o.1d,ac.1e,ag.h;3,36:2e.5w,2k.1q,2s.15,2y.s,32.f,38.1b,3k.b,3o.i,3u.s,3w.z,40.d,44.o,46.k;3,40:7y.6s,8a.v,8k.1j;3,64:g.d,12.c,6a.v2,6c.pm,6e.9n,6g.5a,6i.4f,6k.3z,6m.2b,6o.1t,6q.12,6s.27,6u.13,6w.18,6y.2m,72.i,76.3e,78.1b,7a.n,7e.y,7g.16,by.p;3,96:74.1j;3,128:78.12,84.k,bw.1u7,by.1j4,c0.18o,c2.vk,c4.wg,c6.v8,c8.kg,ca.hf,cc.bb,ce.af,cg.c2,ci.53,ck.5k,cm.2k;3,160:bw.8v,by.29,cc.2c,cm.q;3,256:2.eo,8.38,a.y,c.g,g.9,k.p,10.df,12.67,14.33,16.39,18.1l,1a.1r,1c.o,1e.f,1g.f,1i.v,1k.o,1m.h,1w.b,1y.x,20.7,22.v,24.x,6c.q,6e.5,6g.c,7a.e;3,288:2.b;3,513:7v.o,8b.11,9z.eo,a5.3z,ap.11,av.29;3,514:4z.1z,51.1u,5b.17,5d.1f,5f.1p,5n.g,5p.1j,5r.15,61.11,91.g;3,516:27.7,2h.1m,2j.4t,2r.j,31.1f,3b.1d,3d.y,3j.15,4h.4u,4j.2s,4l.2g,4p.13,4r.o;3,520:7v.1l,7x.47,81.d,89.11,8b.13,8j.1x;3,528:bh.7e,bl.2k,br.26;3,544:99.4l,9d.15,9h.n,9x.1k;3,545:a1.36,a9.2l,al.z,b1.r,b3.p,b7.5c,b9.d;3,546:55.1h,5j.14,99.n;3,548:3t.y,3z.n,4f.3o,55.d,5l.p;3,576:1h.e,6b.3z,6f.27,6t.b,6v.1x,6x.11,71.2i,73.17,7d.n,7l.m,7p.11,7r.k,br.e,ct.a;3,640:c9.g;3,768:3.fi,p.p,11.10,19.1a,1b.10,1d.w,1h.f,27.y;3,800:3.1j;3,1040:bj.3s,bn.1s,bp.1v;3,1280:j.7;3,1537:5j.1,a1.1z,ab.s;3,1538:4x.1,5t.15;3,1540:4f.1j,4t.f,a1.o,cr.h;3,1552:bj.30,bn.1i,bp.11,bt.k,bv.l;3,1568:99.s;3,1569:a1.1c,ab.v,b5.m;3,1570:4x.4;3,1572:3z.b,cr.f;3,1600:7j.z,7n.16;3,1792:3.13,5.30,j.r,n.m,r.h,13.4,cp.s,cr.d,ct.b,cv.b,cz.6,d1.2;3,1824:n.9;3,2049:9y.3p,a4.2h;3,2050:4w.2k,50.3d,52.2x,5a.30,5c.1b,5g.d,5m.n,9y.s,a4.e;3,2052:2a.8v,2c.3t,2g.10,2m.1w,2u.19,2y.1f,34.15,3a.i,3g.t,3m.k,3q.13,50.l,52.f,96.w;3,2056:2a.v,3m.g,7s.u,7u.2b,86.25,88.y,8c.f,8e.1f,8m.k,8y.n;3,2064:bg.g;3,2080:98.26,9c.55,9k.20,9m.v,9q.1q;3,2081:9i.g,9o.q,9u.3i,a0.38,ae.2f,ak.1c,aq.p,as.u;3,2082:2k.13,3u.c,4y.3x,54.y,56.y,58.12,5u.1b,5w.p,64.i,ag.9,as.g,aw.v;3,2084:2e.12,2k.4h,2s.27,32.2d,36.1k,38.x,3k.e,3o.q,3u.r,3w.t,4e.g,5k.1y;3,2088:7y.u,8a.1d;3,2112:6a.4m,6c.5f,6e.4v,6g.47,6i.16,6k.d,6m.1j,6o.21,6q.2a,6s.s,7a.h,7e.6;3,2176:c2.8j,c4.6n,cm.2c;3,2304:2.fa,8.d,a.16,c.18,g.v,10.a2,12.c3,14.3d,16.1w,18.16,1a.7,1c.t,1e.19,1o.e,1w.j,1y.i,20.t,22.e,28.k,6c.7,94.e;3,2336:4e.n;4,1:13e.j,13g.a,13i.1i;4,2:12g.fh,12k.19,12m.18,13e.w;4,4:10e.16,10g.88,10m.6a,10o.11,10q.h,10s.20,10u.2k,10w.4y,10y.b,112.2r,114.p,116.19,118.2z,11a.2h,11c.1s,11g.25,11i.17,11k.x,11m.29,11s.n,11u.m,11w.y,122.m;4,16:14k.11,14o.3a,14q.2m,14s.48,14w.2d,152.u,156.v,15a.e,15k.m;4,32:12g.e,12w.1p,12y.3k,130.1m,132.1c,134.t,138.b,13e.q,13i.j,142.d;4,33:12g.s,13c.22;4,34:10s.c,12g.1kd,12i.a2,12k.60,12w.f;4,36:10e.fo,10g.10,10i.cs,10k.93,10o.k,10q.2h,10s.5j,10y.6s,110.4r,114.1s,118.1s,11e.2b,11g.k,11i.g,11o.p,11s.v;4,40:10i.8,12s.ct;4,48:11e.m,14m.p,15a.c;4,64:12o.n;4,256:zc.1t,zi.a,zs.x,zy.2e,100.1s,10a.e,11o.p;4,513:12n.d,13f.2d,13h.1x,13p.u,13v.r,14b.g,14d.f;4,514:12h.3q,12n.11,14b.8;4,516:10d.8,10n.29,10p.a,10v.10,10x.y,113.28,115.14,11d.1c,11r.18,11v.i,11x.v,123.d,127.q,129.1e;4,528:14l.3e,14n.x,14r.1h,153.1q,157.1u,15b.r,15f.v;4,544:12z.59,133.34;4,545:13d.6z,13n.56,13p.i,13t.p,143.m;4,548:115.y;4,560:14n.2y,15h.w,15j.t;4,768:zd.4y,zj.k,zl.e,103.e,105.w,109.12,10d.q;4,1040:151.y,155.p,159.p;4,1072:155.w;4,1537:13l.2b,13r.18,13z.11,141.o,145.1d,147.l,14f.q;4,1538:12h.9,12n.f;4,1540:11z.1a,121.r,125.g,127.g,129.9,12b.1d,12d.k,12f.k;4,1552:14l.17,14n.3,14v.2h,14z.23,151.1f,155.10,159.1j,15d.1e,15p.k;4,1569:13n.6;4,1584:14z.a,151.c,15n.q;4,1792:zf.26;4,1824:zf.e;4,2049:12g.v,13g.37,13i.1i;4,2050:12g.hr,12k.1j,12m.42,12y.j,148.x;4,2052:10e.2g,10g.7b,10m.2w,10o.7a,10q.5r,10s.g,10u.5b,10w.3a,10y.k,112.32,114.j,116.5e,118.1q,11a.4d,11c.1x,11g.p,11i.2e,11k.2k,11m.s,11o.1d,11q.1a,11s.i,11u.9;4,2064:12u.a,14k.1s,14o.2z,14q.1q,14s.28,14w.z,152.f,15q.5;4,2080:12w.24,132.8,13c.y;4,2081:12w.10,138.n,13c.3k,13e.x,13w.o;4,2082:12g.l0,12i.84,12k.1t;4,2084:10e.8n,10i.3w,10k.5r,10o.z,10q.1l,10s.13,10y.z,110.35,114.26,11e.t,12s.u;4,2088:12s.1u;4,2096:14m.1q;4,2304:zc.1i,zk.7,zs.e,zy.10,100.20,106.l,14w.7;4,6144:14q.5;5,1:1ac.b,1bk.2j,1bm.l,1bu.u;5,2:16y.n,17g.d,1aa.b6,1ac.c3,1ae.1z,1ag.n,1ai.1z,1ak.17,1ao.8,1as.j,1b0.f;5,4:16g.97,16i.4a,16k.4t,16m.37,16o.8u,16q.2d,16s.1a,16u.2k,16w.1d,16y.3h,170.1n,172.1f,174.3a,176.1a,178.2i,17a.27,17c.1r,17g.27,17i.c,17k.2z,17m.3g,17o.1i,17q.7,17s.2c,17u.1z,17w.12,17y.s,182.1k,186.10,188.5,18g.h,18k.u,18o.c,18q.g,192.d,19e.f,19w.9,1ak.n,1b6.6,1b8.7;5,32:1be.2p,1bg.x,1bu.m;5,33:1bo.h,1bq.18;5,34:1aa.10,1ac.v,1ae.i,1ai.g;5,36:178.q,17e.h,17m.1a,1ak.l,1b6.f;5,513:1ad.p,1bf.1k,1bl.9c,1bn.3g,1bp.y,1bx.u,1c1.v;5,514:187.s,1ab.84,1an.23,1av.17,1ax.w;5,516:16n.7p,16v.13,16x.1x,173.42,177.q,179.17,17b.1b,17f.r,17l.11,17p.h,17r.v,17z.1u,185.28,187.1g,189.10,18d.1a,18f.16,18n.11,18p.9,18r.j,18t.l,18x.t,191.m,193.p,199.q,19r.1c,19v.1d,19x.15,1a3.u,1a5.b,1an.x,1bx.h;5,544:1bf.1n;5,545:1bp.q,1br.1o,1cb.10;5,548:179.l,17f.c,17z.r;5,768:169.1f;5,1040:1cd.1o;5,1537:1bn.2g;5,1538:1ad.2a;5,1540:17z.1,181.23,18v.s,18z.v,195.o,19h.i,19l.a,19p.1d,1a1.p,1a7.i;5,1552:1cd.2j,1cj.n,1cn.j;5,1570:1ad.f,1b3.j;5,1792:16b.15,16d.t,16f.w;5,2049:1au.r,1bk.f,1bm.3w,1bo.22;5,2050:170.p,17w.f,18g.t,1aa.oj,1ac.po,1ae.50,1ag.4k,1ai.16,1ao.2l,1aq.1y,1as.24,1ay.g,1b0.1u;5,2052:16g.ck,16i.dt,16k.b5,16m.5m,16o.5y,16q.c6,16s.bh,16u.6r,16w.68,16y.4a,170.5u,172.3a,174.5p,176.58,178.2n,17a.38,17c.4n,17e.2j,17g.2n,17i.51,17k.1e,17m.p,17o.4o,17q.3n,17s.2a,17u.1z,17w.2p,17y.i,180.g,182.19,184.c,186.g,188.1o,18a.2d,18g.n,18i.s,18o.15,18q.b,18u.i,19a.1g,1ag.b,1b6.46,1b8.i,1ba.2h;5,2080:1be.1z,1bo.t;5,2081:1bq.2f;5,2082:1aa.u,1ac.m,1ae.r,1ai.o,1ak.z;5,2084:17e.1j;5,4096:16k.f,1b6.b,1b8.b;5,5632:19l.c,1bd.2;5,6144:16k.k,16m.9,174.j,1b6.l,1b8.10;6,1040:lr.r,1cf.13;6,1280:7.1r,1r.b;6,1537:a1.o,jt.r,jz.4,kh.c,lf.h,13l.p;6,1538:4x.2,5t.h;6,1540:4b.1,4f.3,4h.b,4n.19,h1.i,ot.1a,w5.o,wh.p,wj.i,wl.i,181.10,197.n,19l.1f,19n.1q,19t.18,1a9.h;6,1552:bh.9,j7.3,lr.1v,lt.f,lv.n,14v.1j,14z.13,15v.d,163.1,1cf.25,1ch.16,1cl.i;6,1568:1bj.r;6,1569:1bj.u,1bt.1u,1bz.8;6,1572:19z.q;6,1600:q1.h,wh.1,x3.e,x7.1n,x9.7,12r.4,18v.s;6,1792:3.18,5.1g,7.2v,f.1g,t.2,v.1,x.1,z.1,13.e,1t.p,1v.9,a1.1,cx.f,d7.2,db.f,dd.5,dh.1,dp.1,m5.7,mf.h,mx.b,nr.3,sv.2,tb.b,td.2,tj.8,z1.9,z3.h,z5.7,z9.1,zb.1,zf.20,zh.y,zn.p,zr.l,zv.1d,zx.r,14v.4,15t.5,15v.8,15x.w,15z.1,167.2v,1cp.m,1ct.1c;6,1824:zr.26`;
 /* plantes de la flore : numéro|nom|groupe|famille|rôles (majuscule : remarquable)|royaumes|écorégions */
-const PLANTES=`2503|Sphaigne|Mousses et lichens|Mousses et lichens|R|C3,C1-nord,C1-sud,C2,C4,C5|C101000000000000000000000000000010110000000300000000000100000001R32001011101000010100001K000000000000000000000000000000000000000000000000000000001010040002011000000d0100201000000000000100000000000010001M1110012A2Z410000000000000002000010ooh000000000000000000000000000000000000000041001000000000000000000000005s000000000000000000000000010000100000100110010000002100220000000000001600000010120
-2507|Lichen des rennes|Mousses et lichens|Mousses et lichens|ECR|C3,C1-nord,C1-sud,C2,C4,C5|Zp000000000000000000000000S000000000000000000000000000000000000000ZG000000000000000000100000b0000000000000000000000000000000000000000100Y000y000000ZuooS000400000000000000000000000000000ZG000000000000060000000000000000
-2508|Massette|Plantes aquatiques|Plantes aquatiques|n|C3,C1-nord,C1-sud,C2,C4,C5,Océanique|000000000000000000000000000000000060000000000000000000000000000000000000030ed000000000000000010010000000100001010010010000E0000000z0000000000000000000000000000000000000000000000000000000100j7000000000ue0010000000000000000000000000000000075110000030000000000000001005000020070000000ec0000000000000000a00000000000000000000003110000000000000000000000010000005a00000000008000000000000000000000000000000044000u000000000000000000000700200000000000000000000000000000000000000000000000000000000004020f0000h000002
-2511|Pin sylvestre|Arbres|Conifères|EPR|C3,C1-nord|E01010010113000352111131030002143r3001103
-2512|Épicéa|Arbres|Conifères|EBP|C3,C1-nord|ZZZZZ30000110000000000100000l
-2513|Genévrier|Arbres|Conifères|ESBPR|C3,C1-nord|Zp0000000000000000000000000m400000000000000000000041100000000r0000000052100
+const PLANTES=`2503|Sphaigne|Mousses et lichens|Mousses et lichens|Res|C3,C1-nord,C1-sud,C2,C4,C5|C101000000000000000000000000000010110000000300000000000100000001R32001011101000010100001K000000000000000000000000000000000000000000000000000000001010040002011000000d0100201000000000000100000000000010001M1110012A2Z410000000000000002000010ooh000000000000000000000000000000000000000041001000000000000000000000005s000000000000000000000000010000100000100110010000002100220000000000001600000010120
+2504|Prêle des champs|Fougères et prêles|Fougères et prêles|res|C3,C1-nord,C1-sud,C2,C4,C5|C10000000000000000000000000000000000000000000001100000000000100000001r300001011107110000010Z9000000000000000000000000000000000000000000000000000000000000000011000000000000000001000000040142437544M1100000010h0500120010Z50010000000000000000000000000740101uh0000000000000000000000000000000000000000210000000ecn12000000000000000000000000000000000000000000100001000000000000000000000000000000000500h
+2505|Fougère aigle|Fougères et prêles|Fougères et prêles|es|C3,C1-nord,C1-sud,C2,C4,C5,Océanique|00000000000000000000000000000000004101000000000000000000000000000010110000000cZ5320010r0000000z00000000000000000000000000000000000000000000000000000000000j4e0174ba300100000000000000000000000000000000d11000003d2j400020ec0000000000000000a00100000000000000000000000081f0000005a00000000008000000000000000000000000000000000000561n00000000000000000000070020000000000000000000000000100000000000000000000000000000000000000000l0e000002
+2506|Lycopode en massue|Fougères et prêles|Fougères et prêles|res|C3,C1-nord,C1-sud,C2,C4,C5|C1010000000000000000000000000000101100000001100000000000100000001R11010010111010000100000001K0000000000000000000000000000000000000000000000000000000010000021000100001000000d01002010000000000001000000000000000001M1110012A2Z410000000000000002000010ooh00000000000000000000000000000000000000004000000000000000000000000000005s000000000000000000000000000000010000010011001000000210022000000000000005000000010000000
+2507|Lichen des rennes|Mousses et lichens|Mousses et lichens|ECRs|C3,C1-nord,C1-sud,C2,C4,C5|Zp000000000000000000000000S000000000000000000000000000000000000000ZG000000000000000000100000b0000000000000000000000000000000000000000100Y000y000000ZuooS000400000000000000000000000000000ZG000000000000060000000000000000
+2508|Massette|Plantes aquatiques|Plantes aquatiques|nes|C3,C1-nord,C1-sud,C2,C4,C5,Océanique|000000000000000000000000000000000060000000000000000000000000000000000000030ed000000000000000010010000000100001010010010000E0000000z0000000000000000000000000000000000000000000000000000000100j7000000000ue0010000000000000000000000000000000075110000030000000000000001005000020070000000ec0000000000000000a00000000000000000000003110000000000000000000000010000005a00000000008000000000000000000000000000000044000u000000000000000000000700200000000000000000000000000000000000000000000000000000000004020f0000h000002
+2509|Fétuque|Graminées|Graminées|es|C3,C1-nord,C1-sud,C2,C4,C5|ZZh0000000000010000015110000010001101000000000000000000ZY11300000000200000000000000000000000000000000000000000000Zk0240010001010ZI000006oY100000000000000000000000000000ZM750000000000000000
+2510|Graminée de savane|Graminées|Graminées|es|C3,C1-nord,C1-sud,C2,C4,C5|1f1001510Zi0010000000000001001000084302I0000000ZZT00j411w000000000000001005004007000001x2121E0000000000005600000p0O0w000000000000000100007wTl00000
+2511|Pin sylvestre|Arbres|Conifères|EPRs|C3,C1-nord|E01010010113000352111131030002143r3001103
+2512|Épicéa|Arbres|Conifères|EBPs|C3,C1-nord|ZZZZZ30000110000000000100000l
+2513|Genévrier|Arbres|Conifères|ESnBPR|C3,C1-nord|Zp0000000000000000000000000m400000000000000000000041100000000r0000000052100
 2514|Séquoia|Arbres|Conifères|ES|C1-nord|ZZZZY
-2515|Araucaria|Arbres|Conifères|ESP|C2|ZZZZZZZZZc01234
+2515|Araucaria|Arbres|Conifères|ESnP|C2|ZZZZZZZZZc01234
 2516|Kauri|Arbres|Conifères|ESPR|C4|ZZZZZZZZZZp00100501q
+2517|Podocarpe|Arbres|Conifères|es|C5|ZZZZZZZZZZZZw001000000000011000000113004630013234010000011
 2518|Cycas africain|Arbres|Cycas et ginkgo|ESn|C2|ZZZZZZZZO10J000211i0
-2519|Ginkgo|Arbres|Cycas et ginkgo|ES|C3|Z6
-2520|Welwitschia|Succulentes et plantes du désert|Succulentes et plantes du désert|E|C2|ZZZZZZZZZZ9
-2521|Nénuphar géant|Plantes aquatiques|Plantes aquatiques|E|C1-sud,C2|ZZZZZZs210220ZZ03Zc
-2522|Magnolia|Arbres|Feuillus|EP|C3,C1-nord|ZZZZi01382121035
-2523|Muscadier|Arbres|Épices|sD|C4|ZZZZZZZZZZp0020
-2524|Cannelier|Arbres|Épices|P|C3,C1-nord|0000000100000Z3
-2526|Drimys|Arbres|Feuillus|R|C5|ZZZZZZZZZZZZx0200200001101002040046010000002103
-2527|Taro sauvage|Herbes et fleurs|Ancêtres des cultures|N|C2|ZZZZZZZZG000020110Z100
-2528|Cattleya|Épiphytes|Épiphytes|E|C1-sud,C2|ZZZZZZs000100000100000TNc000022Zm
-2529|Ail sauvage|Herbes et fleurs|Ancêtres des cultures|R|C1-nord|ZZZZZt0V
-2530|Agave|Succulentes et plantes du désert|Succulentes et plantes du désert|EB|C1-sud|ZZZZZZZ3024e00000101030w00011010
-2531|Tulipe sauvage|Herbes et fleurs|Herbes et fleurs|E|C3|ZZh001001101110
+2519|Ginkgo|Arbres|Cycas et ginkgo|ESnr|C3|Z6
+2520|Welwitschia|Succulentes et plantes du désert|Succulentes et plantes du désert|Es|C2|ZZZZZZZZZZ9
+2521|Nénuphar géant|Plantes aquatiques|Plantes aquatiques|Es|C1-sud,C2|ZZZZZZs210220ZZ03Zc
+2522|Magnolia|Arbres|Feuillus|EPrs|C3,C1-nord|ZZZZi01382121035
+2523|Muscadier|Arbres|Épices|snDre|C4|ZZZZZZZZZZp0020
+2524|Cannelier|Arbres|Épices|nPres|C3,C1-nord|0000000100000Z3
+2525|Poivrier noir|Lianes|Lianes|nres|C1-sud,C2|ZZZZZZs01101021000ZIc01022Zm
+2526|Drimys|Arbres|Feuillus|nRes|C5|ZZZZZZZZZZZZx0200200001101002040046010000002103
+2527|Taro sauvage|Herbes et fleurs|Ancêtres des cultures|Nes|C2|ZZZZZZZZG000020110Z100
+2528|Cattleya|Épiphytes|Épiphytes|Ens|C1-sud,C2|ZZZZZZs000100000100000TNc000022Zm
+2529|Ail sauvage|Herbes et fleurs|Ancêtres des cultures|nRes|C1-nord|ZZZZZt0V
+2530|Agave|Succulentes et plantes du désert|Succulentes et plantes du désert|EnBrs|C1-sud|ZZZZZZZ3024e00000101030w00011010
+2531|Tulipe sauvage|Herbes et fleurs|Herbes et fleurs|Es|C3|ZZh001001101110
 2532|Palmier dattier|Arbres|Palmiers|ESNB|C1-sud,C2|ZZZZZZJ000000000000000ZO100
 2533|Cocotier|Arbres|Palmiers|ESNb|C3,C1-sud,C2,C4,C5,Océanique|14130000850JZZq00000000000000000000ZZr4600c1EL000000000000003023200Nr00000000001020010OB1e0000000ZT00
-2534|Engrain sauvage|Graminées|Céréales sauvages|ENB|C3|ZZj1001101110L0100
+2534|Engrain sauvage|Graminées|Céréales sauvages|ENBs|C3|ZZj1001101110L0100
 2535|Riz sauvage|Graminées|Céréales sauvages|ESNB|C3|0200300040100000000Ny000119
 2536|Téosinte|Graminées|Céréales sauvages|ESNB|C1-sud|ZZZZZZZ1101201e
-2537|Canne à sucre sauvage|Graminées|Céréales sauvages|B|C4|ZZZZZZZZZZp00201P
-2538|Bambou géant|Graminées|Bambous|E|C3|091A7d23
-2539|Stipe des steppes|Graminées|Graminées|E|C3,C1-nord|ZZZZZt00000000O
-2541|Papyrus|Plantes aquatiques|Plantes aquatiques|En|C2|ZZZZZZZZG0000201000H000211800
-2542|Bananier sauvage|Herbes et fleurs|Ancêtres des cultures|Nb|C4|ZZZZZZZZZZp002050
-2543|Gingembre|Herbes et fleurs|Épices|R|C4|ZZZZZZZZZZp03230
-2545|Pavot|Herbes et fleurs|Ancêtres des cultures|EsDR|C3|ZZc800112110L0000000
-2546|Protée|Arbustes|Arbustes|E|C2|ZZZZZZZZZZ30010
-2547|Banksia|Arbustes|Arbustes|EB|C4|ZZZZZZZZZZql4315002000009x000000000000000000000
-2548|Embothrium|Arbres|Feuillus|E|C5|ZZZZZZZZZZZZw00100000000001100000011300463001323
+2537|Canne à sucre sauvage|Graminées|Céréales sauvages|nBes|C4|ZZZZZZZZZZp00201P
+2538|Bambou géant|Graminées|Bambous|Ens|C3|091A7d23
+2539|Stipe des steppes|Graminées|Graminées|Es|C3,C1-nord|ZZZZZt00000000O
+2540|Graminée en touffes|Graminées|Graminées|es|C5|ZZZZZZZZZZZZZJ7600000010000000
+2541|Papyrus|Plantes aquatiques|Plantes aquatiques|Ens|C2|ZZZZZZZZG0000201000H000211800
+2542|Bananier sauvage|Herbes et fleurs|Ancêtres des cultures|Nbes|C4|ZZZZZZZZZZp002050
+2543|Gingembre|Herbes et fleurs|Épices|nRes|C4|ZZZZZZZZZZp03230
+2544|Renoncule âcre|Herbes et fleurs|Herbes et fleurs|res|C1-nord|ZZZZ5010002020000000000000200000001000000000001000500220010101000013001042o5
+2545|Pavot|Herbes et fleurs|Ancêtres des cultures|EsnDR|C3|ZZc800112110L0000000
+2546|Protée|Arbustes|Arbustes|Ens|C2|ZZZZZZZZZZ30010
+2547|Banksia|Arbustes|Arbustes|EnBs|C4|ZZZZZZZZZZql4315002000009x000000000000000000000
+2548|Embothrium|Arbres|Feuillus|Ers|C5|ZZZZZZZZZZZZw00100000000001100000011300463001323
 2549|Lotus|Plantes aquatiques|Plantes aquatiques|ESN|C3,C1-nord|0000000000000000000000000000000000a312148614Zg00
-2550|Platane d'Orient|Arbres|Feuillus|E|C3,C1-nord|F1010010112000011gOZ90000000
-2551|Saxifrage à feuilles opposées|Herbes et fleurs|Herbes et fleurs|E|C3,C1-nord|ZZZZZaa11e0000000000000000000000000000000000000000100
-2552|Vigne sauvage|Lianes|Ancêtres des cultures|EB|C3,C1-nord|F1010010112000011gZY0000000
-2553|Eucalyptus|Arbres|Feuillus|EPR|C4|ZZZZZZZZZZxc102020002000000100109x00000000000000000010
-2554|Grenadier|Arbustes|Ancêtres des cultures|EC|C4|ZZZZZZZZZZZW000020100000101
+2550|Platane d'Orient|Arbres|Feuillus|Ers|C3,C1-nord|F1010010112000011gOZ90000000
+2551|Saxifrage à feuilles opposées|Herbes et fleurs|Herbes et fleurs|Ers|C3,C1-nord|ZZZZZaa11e0000000000000000000000000000000000000000100
+2552|Vigne sauvage|Lianes|Ancêtres des cultures|EnBs|C3,C1-nord|F1010010112000011gZY0000000
+2553|Eucalyptus|Arbres|Feuillus|EnPRs|C4|ZZZZZZZZZZxc102020002000000100109x00000000000000000010
+2554|Grenadier|Arbustes|Ancêtres des cultures|EnCrs|C4|ZZZZZZZZZZZW000020100000101
 2555|Acacia de savane|Arbres|Feuillus|ES|C1-sud,C2|ZZZZZZRy0000000010020w000113Zb000000110k
-2556|Mimosa|Arbres|Feuillus|EnC|C4|ZZZZZZZZZZxc102020002000000100109x00000000000000000010
-2557|Soja sauvage|Herbes et fleurs|Ancêtres des cultures|N|C1-nord|ZZZZ501000230000101022001003030123x00
-2558|Lentille sauvage|Herbes et fleurs|Ancêtres des cultures|N|C3|ZZc6100112110L200
-2559|Pommier sauvage|Arbres|Ancêtres des cultures|B|C3,C1-nord|ZlZZH000000000000000000000000000000000000100000000000000000100j900000594ba
-2560|Figuier étrangleur|Arbres|Feuillus|S|C1-sud,C2|ZZZZZZs00010000010000000000000100000ENc010201001Zi
-2561|Orme|Arbres|Feuillus|E|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100j44001x
-2562|Chanvre|Herbes et fleurs|Ancêtres des cultures|sD|C1-nord|ZZZZ5010002020000000000000200000000000100000000001w00010w
+2556|Mimosa|Arbres|Feuillus|EnCrs|C4|ZZZZZZZZZZxc102020002000000100109x00000000000000000010
+2557|Soja sauvage|Herbes et fleurs|Ancêtres des cultures|Nes|C1-nord|ZZZZ501000230000101022001003030123x00
+2558|Lentille sauvage|Herbes et fleurs|Ancêtres des cultures|Nes|C3|ZZc6100112110L200
+2559|Pommier sauvage|Arbres|Ancêtres des cultures|nBes|C3,C1-nord|ZlZZH000000000000000000000000000000000000100000000000000000100j900000594ba
+2560|Figuier étrangleur|Arbres|Feuillus|Sne|C1-sud,C2|ZZZZZZs00010000010000000000000100000ENc010201001Zi
+2561|Orme|Arbres|Feuillus|Es|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100j44001x
+2562|Chanvre|Herbes et fleurs|Ancêtres des cultures|snDe|C1-nord|ZZZZ5010002020000000000000200000000000100000000001w00010w
 2563|Chêne|Arbres|Feuillus|ESN|C3|E0120010112000011ZZg00001
-2564|Hêtre|Arbres|Feuillus|E|C1-nord|ZZZZ5030230101022211040300
-2565|Bouleau|Arbres|Feuillus|ESBR|C3,C1-nord|E010100101130003c1131030002143
-2566|Noyer|Arbres|Ancêtres des cultures|C|C1-nord|ZZZZ50100023000010102200100110300023
-2570|Manioc sauvage|Arbustes|Ancêtres des cultures|NB|C1-sud|ZZZZZZs00010000010011000000010000s222101M
-2571|Palétuvier|Arbres|Mangroves|c|C3,C1-sud,C2,C4,C5,Océanique|1a0000fZZZb00000000000000000000ZZw8eZr000000000000003a00Lt0000000000220SS0000000ZT00
-2573|Baobab|Arbres|Feuillus|ESb|C1-sud,C2|ZZZZZZRy0100000100001ZT000100010
+2564|Hêtre|Arbres|Feuillus|Ens|C1-nord|ZZZZ5030230101022211040300
+2565|Bouleau|Arbres|Feuillus|ESnBR|C3,C1-nord|E010100101130003c1131030002143
+2566|Noyer|Arbres|Ancêtres des cultures|nCes|C1-nord|ZZZZ50100023000010102200100110300023
+2567|Saule arctique|Arbustes|Arbustes|res|C3,C1-nord|ZZZZZL0023430006
+2568|Euphorbe-cactus|Succulentes et plantes du désert|Succulentes et plantes du désert|res|C3|ZP0312100000100110dY003130
+2569|Hévéa|Arbres|Feuillus|es|C1-sud|ZZZZZZs401023
+2570|Manioc sauvage|Arbustes|Ancêtres des cultures|NBes|C1-sud|ZZZZZZs00010000010011000000010000s222101M
+2571|Palétuvier|Arbres|Mangroves|ces|C3,C1-sud,C2,C4,C5,Océanique|1a0000fZZZb00000000000000000000ZZw8eZr000000000000003a00Lt0000000000220SS0000000ZT00
+2572|Lin sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C3|ZZc800112110L0000000
+2573|Baobab|Arbres|Feuillus|ESnbr|C1-sud,C2|ZZZZZZRy0100000100001ZT000100010
 2574|Fromager|Arbres|Feuillus|ES|C1-sud,C2|ZZZZZZs011010010000000000000100000E2Kc010201001Zi
-2575|Cacaoyer|Arbres|Ancêtres des cultures|B|C1-sud|ZZZZZZs03010202
-2577|Diptérocarpe|Arbres|Feuillus|p|C3,C1-nord|000000010000030200000000000J
-2578|Érable à sucre|Arbres|Feuillus|E|C3,C1-nord|ZZZZ50302331022211071002Zf
-2579|Agrume sauvage|Arbres|Ancêtres des cultures|P|C3,C1-nord|00000000000000frb1211
-2581|Arbre à encens|Succulentes et plantes du désert|Succulentes et plantes du désert|SP|C3|ZZZA
-2583|Saguaro|Succulentes et plantes du désert|Succulentes et plantes du désert|ES|C1-sud,C2|ZZZZZZZZf000113
-2584|Santal|Arbres|Feuillus|SP|C4|ZZZZZZZZZZx0O0w00000000000000010000
-2586|Bruyère|Arbustes|Arbustes|E|C1-sud,C2|ZZZZZZZd11000003F000010S0210000000000000000318h000000
-2587|Myrtille|Arbustes|Arbustes|C|C3,C1-nord|ZZZZ4000000000000001110000000000001000120000022140002100010000200000e230100000000000010000000000000100
-2588|Théier|Arbustes|Ancêtres des cultures|B|C4|ZZZZZZZZZZB27g8
-2589|Ébène|Arbres|Feuillus|S|C1-sud,C2|ZZZZZZs011010010000000000000100000ENc010201001Zi
-2590|Noyer du Brésil|Arbres|Feuillus|N|C1-sud|ZZZZZZs4010202
-2591|Caféier|Arbustes|Ancêtres des cultures|B|C1-sud,C2|ZZZZZZZZGo
-2592|Gentiane jaune|Herbes et fleurs|Herbes et fleurs|bR|C3|Vd10
+2575|Cacaoyer|Arbres|Ancêtres des cultures|nBes|C1-sud|ZZZZZZs03010202
+2576|Coton sauvage|Arbustes|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZRy010000010002ZT000000110
+2577|Diptérocarpe|Arbres|Feuillus|pes|C3,C1-nord|000000010000030200000000000J
+2578|Érable à sucre|Arbres|Feuillus|Ens|C3,C1-nord|ZZZZ50302331022211071002Zf
+2579|Agrume sauvage|Arbres|Ancêtres des cultures|nPres|C3,C1-nord|00000000000000frb1211
+2580|Acajou d'Afrique|Arbres|Feuillus|res|C1-sud,C2|ZZZZZZs00010000010000000000000100000r22210001Kc01020100I0002110p
+2581|Arbre à encens|Succulentes et plantes du désert|Succulentes et plantes du désert|SPre|C3|ZZZA
+2582|Manguier|Arbres|Ancêtres des cultures|nes|C2|ZZZZZZZZG0102011
+2583|Saguaro|Succulentes et plantes du désert|Succulentes et plantes du désert|ESn|C1-sud,C2|ZZZZZZZZf000113
+2584|Santal|Arbres|Feuillus|SnPre|C4|ZZZZZZZZZZx0O0w00000000000000010000
+2585|Cornouiller|Arbres|Feuillus|nes|C3,C1-nord|ZZZZ50333010000251000210201201Zc
+2586|Bruyère|Arbustes|Arbustes|Es|C1-sud,C2|ZZZZZZZd11000003F000010S0210000000000000000318h000000
+2587|Myrtille|Arbustes|Arbustes|nCes|C3,C1-nord|ZZZZ4000000000000001110000000000001000120000022140002100010000200000e230100000000000010000000000000100
+2588|Théier|Arbustes|Ancêtres des cultures|Bres|C4|ZZZZZZZZZZB27g8
+2589|Ébène|Arbres|Feuillus|Sne|C1-sud,C2|ZZZZZZs011010010000000000000100000ENc010201001Zi
+2590|Noyer du Brésil|Arbres|Feuillus|Nes|C1-sud|ZZZZZZs4010202
+2591|Caféier|Arbustes|Ancêtres des cultures|Bes|C1-sud,C2|ZZZZZZZZGo
+2592|Gentiane jaune|Herbes et fleurs|Herbes et fleurs|bRes|C3|Vd10
 2593|Olivier sauvage|Arbres|Ancêtres des cultures|ESN|C3,C1-nord|ZZcZ90000000
 2594|Frêne|Arbres|Feuillus|ES|C3,C1-nord|ZZZZ50100023000000022200100200100001010pL
-2596|Pomme de terre sauvage|Herbes et fleurs|Ancêtres des cultures|N|C1-sud|ZZZZZZZd11
-2598|Patate douce|Lianes|Ancêtres des cultures|N|C1-sud,C2|ZZZZZZs00010000010000000000000100000r22210001Kc010201001G0002110p
-2599|Armoise des steppes|Arbustes|Arbustes|EsDP|C3,C1-nord|ZZZZZt00000000O
-2600|Tournesol sauvage|Herbes et fleurs|Ancêtres des cultures|Ec|C3,C1-nord|ZZZZZu0000000
-2601|Azorella|Herbes et fleurs|Herbes et fleurs|R|C5|ZZZZZZZZZZZZZJ750000000000000000
-2602|Carotte sauvage|Herbes et fleurs|Ancêtres des cultures|n|C2|ZZZZZZZZZa101211155h8
-2603|Sureau|Arbustes|Arbustes|BCR|C3,C1-nord|E01010010112000011g
-2609|Pilgerodendron|Arbres|Conifères|E|C5|ZZZZZZZZZZZZx0100010000100000100110010012009013234010100001
+2595|Teck|Arbres|Feuillus|es|C3|020030140120100N
+2596|Pomme de terre sauvage|Herbes et fleurs|Ancêtres des cultures|Nes|C1-sud|ZZZZZZZd11
+2597|Tomate sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZZ307e00000101030w000113
+2598|Patate douce|Lianes|Ancêtres des cultures|Nes|C1-sud,C2|ZZZZZZs00010000010000000000000100000r22210001Kc010201001G0002110p
+2599|Armoise des steppes|Arbustes|Arbustes|EsDPr|C3,C1-nord|ZZZZZt00000000O
+2600|Tournesol sauvage|Herbes et fleurs|Ancêtres des cultures|Encs|C3,C1-nord|ZZZZZu0000000
+2601|Azorella|Herbes et fleurs|Herbes et fleurs|Res|C5|ZZZZZZZZZZZZZJ750000000000000000
+2602|Carotte sauvage|Herbes et fleurs|Ancêtres des cultures|nres|C2|ZZZZZZZZZa101211155h8
+2603|Sureau|Arbustes|Arbustes|nBCRes|C3,C1-nord|E01010010112000011g
+2607|Cyprès de Nootka|Arbres|Conifères|es|C4|ZZZZZZZZZZI0000000000000000000010000210020000
+2608|Sassafras austral|Arbres|Feuillus|nres|C4|ZZZZZZZZZZN24031300120000I
+2609|Pilgerodendron|Arbres|Conifères|Es|C5|ZZZZZZZZZZZZx0100010000100000100110010012009013234010100001
+2610|Tawa|Arbres|Feuillus|nes|C5|ZZZZZZZZZZZZs40200200001101002030003021100000000000520E
 2611|Alerce|Arbres|Conifères|ES|C1-sud,C2|ZZZZZZZf1100
-2612|Laurelia|Arbres|Feuillus|R|C1-sud,C2|ZZZZZZZf100000
+2612|Laurelia|Arbres|Feuillus|nRes|C1-sud,C2|ZZZZZZZf100000
+2613|Bois puant|Arbres|Feuillus|res|C1-sud,C2|ZZZZZZs00000000000000000u20000hNc0000012g06111012003E
 2614|Pin du Paraná|Arbres|Conifères|ESN|C2|ZZZZZZZZGg2002000
+2615|Podocarpe tropical|Arbres|Conifères|es|C1-sud,C2|ZZZZZZs00000000000000000f00000010000rNc00000126000000000Z6
 2616|Mélèze|Arbres|Conifères|ESpC|C3,C1-nord|Zp000000000000116Z7011201001000020000
-2617|Bouleau nain|Arbustes|Arbustes|E|C3,C1-nord|Zp00000000000010020100S0000000010000000010000000000000000000
-2618|Sapin baumier|Arbres|Conifères|PR|C3,C1-nord|ZZZZZ470361
-2619|Camarine|Arbustes|Arbustes|ENC|C4|ZZZZZZZZZZqS0004000000000000000000000000000005
-2621|Saxaoul|Succulentes et plantes du désert|Succulentes et plantes du désert|E|C3,C1-nord|ZZh001104140R0000000000000
-2622|Tamaris|Succulentes et plantes du désert|Succulentes et plantes du désert|C|C3,C1-nord|ZZc402000010100102I20086
-2623|Aloès|Succulentes et plantes du désert|Succulentes et plantes du désert|cR|C1-sud,C2|ZZZZZZZZZC0000000010d000001000
-2624|Arbre à chameau|Arbres|Feuillus|En|C1-sud,C2|ZZZZZZZZZC000000110k000
-2625|Prosopis|Arbres|Feuillus|nR|C1-sud,C2|ZZZZZZZr00000101030w00011010
-2626|Quillaja|Arbres|Feuillus|R|C1-sud,C2|ZZZZZZZZ7220
-2627|Peumo|Arbres|Feuillus|R|C1-sud,C2|ZZZZZZZi02J0000000
-2628|Herbe de la pampa|Graminées|Graminées|E|C1-sud,C2|ZZZZZZZr0101210001700TO00001001070000
-2629|Puya|Herbes et fleurs|Herbes et fleurs|E|C1-sud,C2|ZZZZZZZZ22
-2630|Restio|Graminées|Graminées|R|C1-sud,C2|ZZZZZZZZZZ300000
-2631|Pohutukawa|Arbres|Feuillus|ES|C5|ZZZZZZZZZZZZr00032433203031030211000010100000010000B0100
-2632|Kowhai|Arbres|Feuillus|ECR|C5|ZZZZZZZZZZZZr00020240013200203103021100000000000000010000B0100
-2633|Nikau|Arbres|Palmiers|ES|C5|ZZZZZZZZZZZZr00037332030310302300002100000010000B01
-2635|Pseudopanax|Arbres|Feuillus|R|C5|ZZZZZZZZZZZZq000020240000301002031030211000000000000000000000me00000
+2617|Bouleau nain|Arbustes|Arbustes|Es|C3,C1-nord|Zp00000000000010020100S0000000010000000010000000000000000000
+2618|Sapin baumier|Arbres|Conifères|PRes|C3,C1-nord|ZZZZZ470361
+2619|Camarine|Arbustes|Arbustes|ENCs|C4|ZZZZZZZZZZqS0004000000000000000000000000000005
+2620|Camarine rouge|Arbustes|Arbustes|nes|C5|ZZZZZZZZZZZZZD0000000000000050000000000000000
+2621|Saxaoul|Succulentes et plantes du désert|Succulentes et plantes du désert|Es|C3,C1-nord|ZZh001104140R0000000000000
+2622|Tamaris|Succulentes et plantes du désert|Succulentes et plantes du désert|nCes|C3,C1-nord|ZZc402000010100102I20086
+2623|Aloès|Succulentes et plantes du désert|Succulentes et plantes du désert|cRes|C1-sud,C2|ZZZZZZZZZC0000000010d000001000
+2624|Arbre à chameau|Arbres|Feuillus|Ens|C1-sud,C2|ZZZZZZZZZC000000110k000
+2625|Prosopis|Arbres|Feuillus|nRes|C1-sud,C2|ZZZZZZZr00000101030w00011010
+2626|Quillaja|Arbres|Feuillus|Res|C1-sud,C2|ZZZZZZZZ7220
+2627|Peumo|Arbres|Feuillus|nRes|C1-sud,C2|ZZZZZZZi02J0000000
+2628|Herbe de la pampa|Graminées|Graminées|Es|C1-sud,C2|ZZZZZZZr0101210001700TO00001001070000
+2629|Puya|Herbes et fleurs|Herbes et fleurs|Es|C1-sud,C2|ZZZZZZZZ22
+2630|Restio|Graminées|Graminées|Res|C1-sud,C2|ZZZZZZZZZZ300000
+2631|Pohutukawa|Arbres|Feuillus|ESr|C5|ZZZZZZZZZZZZr00032433203031030211000010100000010000B0100
+2632|Kowhai|Arbres|Feuillus|ECRs|C5|ZZZZZZZZZZZZr00020240013200203103021100000000000000010000B0100
+2633|Nikau|Arbres|Palmiers|ESn|C5|ZZZZZZZZZZZZr00037332030310302300002100000010000B01
+2634|Kahikatea|Arbres|Conifères|nes|C5|ZZZZZZZZZZZZr0002024001320303103023010010000000010000E
+2635|Pseudopanax|Arbres|Feuillus|Res|C5|ZZZZZZZZZZZZq000020240000301002031030211000000000000000000000me00000
+2636|Syzygium des brumes|Arbres|Feuillus|nes|C4|ZZZZZZZZZZp0000004000001
 2637|Rhododendron des brumes|Arbustes|Arbustes|EsD|C4|ZZZZZZZZZZB
-2640|Manzanita|Arbustes|Arbustes|b|C3,C1-nord|ZZZZ59511002300022001000102000nLe00
+2638|Schefflera|Arbres|Feuillus|res|C4|ZZZZZZZZZZp001005012
+2639|Olearia|Arbustes|Arbustes|es|C4|ZZZZZZZZZZqh000000000000000100000000000000460m7000000000000000000000
+2640|Manzanita|Arbustes|Arbustes|nbes|C3,C1-nord|ZZZZ59511002300022001000102000nLe00
 2641|Polylepis|Arbres|Feuillus|ES|C3,C1-nord|ZZZZZF02
+2642|Drinn|Graminées|Graminées|es|C3,C1-nord|ZZZu0001010010
+2643|Herbe des dunes côtières|Graminées|Graminées|es|C1-sud,C2|ZZZZZZZZZZ9000
 2644|Nénuphar bleu|Plantes aquatiques|Plantes aquatiques|ESnD|C1-sud,C2|ZZZZZZs0000000000000000000000000100000r01000000000001Kc00002010000G00000000107001d
-2646|Orge sauvage|Graminées|Céréales sauvages|NB|C3,C1-nord|ZZc400000000000000000000J0000000
-2647|Sorgho sauvage|Graminées|Céréales sauvages|NB|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
-2648|Mil à chandelle sauvage|Graminées|Céréales sauvages|N|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
-2649|Avoine sauvage|Graminées|Céréales sauvages|N|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
-2650|Seigle sauvage|Graminées|Céréales sauvages|N|C4|ZZZZZZZZZZZq
-2651|Quinoa sauvage|Herbes et fleurs|Ancêtres des cultures|N|C3,C1-nord|ZZka126000000000000
-2652|Sarrasin sauvage|Herbes et fleurs|Ancêtres des cultures|N|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
-2653|Pois chiche sauvage|Herbes et fleurs|Ancêtres des cultures|n|C4|ZZZZZZZZZZZW000000000000000000000
-2654|Pois sauvage|Lianes|Ancêtres des cultures|n|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
-2655|Haricot sauvage|Lianes|Ancêtres des cultures|N|C1-sud,C2|ZZZZZZK000010401000011001
-2656|Arachide sauvage|Herbes et fleurs|Ancêtres des cultures|n|C1-sud,C2|ZZZZZZZr10010000011
-2657|Niébé sauvage|Lianes|Ancêtres des cultures|n|C1-sud,C2|ZZZZZZZZZC0000000010
-2658|Lupin blanc|Herbes et fleurs|Ancêtres des cultures|N|C5|ZZZZZZZZZZZZs200000000000000000000000000000000000000000000000000000000152C21
-2661|Tamarinier|Arbres|Feuillus|n|C3,C1-nord|vZj00000000000000000000000000dX
-2662|Caroubier|Arbres|Feuillus|N|C1-sud,C2|ZZZZZZZZZO000007000000
-2663|Igname|Lianes|Ancêtres des cultures|N|C1-sud,C2|ZZZZZZs00000000000000000G0000000000000000Kc00000002K0000000010p
-2665|Navette sauvage|Herbes et fleurs|Ancêtres des cultures|n|C3,C1-nord|E00000000000000000000000000000000000005eE0000000010000000000
-2666|Radis sauvage|Herbes et fleurs|Ancêtres des cultures|n|C3,C1-nord|ZZZZZt00000000
-2667|Courge sauvage|Lianes|Ancêtres des cultures|N|C1-sud,C2|ZZZZZZJ0000000000000000000000000000r2o0000000z000003000000000R1000000
-2675|Ortie|Herbes et fleurs|Herbes et fleurs|R|C3,C1-nord|ZZZZ4000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000c2875
-2677|Jacquier|Arbres|Feuillus|c|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
-2678|Merisier|Arbres|Feuillus|E|C3,C1-nord|ZlZZH0000000000000000000000000000000000000000000000000000000100f34G
-2681|Ugni|Arbustes|Arbustes|B|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000000520B0100
-2685|Avocatier|Arbres|Feuillus|c|C1-sud,C2|ZZZZZZs001000000000000g000000000000Zt000000026000000000Rd
-2691|Châtaignier|Arbres|Feuillus|N|C3,C1-nord|E01010010112000011815
-2692|Noisetier|Arbustes|Arbustes|N|C3,C1-nord|E01010010112000011815
-2693|Pacanier|Arbres|Feuillus|N|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
-2694|Pin pignon|Arbres|Conifères|N|C3,C1-nord|ZZcZ90000000
-2695|Pistachier|Arbres|Feuillus|P|C1-sud,C2|ZZZZZZZZZZ200000000000
-2698|Avellano|Arbres|Feuillus|N|C1-sud,C2|ZZZZZZZd000000000
-2699|Macadamia|Arbres|Feuillus|N|C4|ZZZZZZZZZZI00000000000000000000000000000004
-2700|Avellano austral|Arbres|Feuillus|N|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000010101000C200
-2701|Palmier à huile|Arbres|Palmiers|b|C1-sud,C2|ZZZZZZs00000000000000000TNc00000002Zm
-2705|Carthame sauvage|Herbes et fleurs|Ancêtres des cultures|C|C4|ZZZZZZZZZZZW000000000000000000000
-2706|Rônier|Arbres|Palmiers|B|C3,C1-nord|1f0000000000001Zj00000000000000000000000000dX
-2707|Giroflier|Arbres|Épices|P|C4|ZZZZZZZZZZp000000
-2708|Vanillier|Lianes|Lianes|P|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
-2709|Safran sauvage|Herbes et fleurs|Épices|C|C4|ZZZZZZZZZZZX00010000000100001
-2710|Curcuma|Herbes et fleurs|Épices|CR|C3,C1-nord|03311kI
-2713|Tabac sauvage|Herbes et fleurs|Herbes et fleurs|sbD|C1-sud,C2|ZZZZZZZ0000000000000v0000000000000000
-2714|Cocaïer|Arbustes|Arbustes|sbD|C1-sud,C2|ZZZZZZZ0000011001
-2715|Maté|Arbres|Feuillus|B|C1-sud,C2|ZZZZZZZZX000000000R
-2716|Khat|Arbustes|Arbustes|sbD|C1-sud,C2|ZZZZZZZZZa000000000000000000131
-2717|Kolatier|Arbres|Feuillus|B|C1-sud,C2|ZZZZZZs001000000000000ZW00000002Zm
-2718|Houblon|Lianes|Lianes|B|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
-2719|Kava|Arbustes|Arbustes|sBD|C3,C1-nord|03311kI
-2720|Guarana|Lianes|Lianes|B|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
-2721|Aréquier|Arbres|Palmiers|sbD|C4|ZZZZZZZZZZp000000
-2724|Raphia|Arbres|Palmiers|B|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
-2726|Saule blanc|Arbres|Feuillus|R|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2646|Orge sauvage|Graminées|Céréales sauvages|NBes|C3,C1-nord|ZZc400000000000000000000J0000000
+2647|Sorgho sauvage|Graminées|Céréales sauvages|NBes|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
+2648|Mil à chandelle sauvage|Graminées|Céréales sauvages|Nes|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
+2649|Avoine sauvage|Graminées|Céréales sauvages|Nes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2650|Seigle sauvage|Graminées|Céréales sauvages|Nes|C4|ZZZZZZZZZZZq
+2651|Quinoa sauvage|Herbes et fleurs|Ancêtres des cultures|Nes|C3,C1-nord|ZZka126000000000000
+2652|Sarrasin sauvage|Herbes et fleurs|Ancêtres des cultures|Nes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2653|Pois chiche sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C4|ZZZZZZZZZZZW000000000000000000000
+2654|Pois sauvage|Lianes|Ancêtres des cultures|nes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
+2655|Haricot sauvage|Lianes|Ancêtres des cultures|Nes|C1-sud,C2|ZZZZZZK000010401000011001
+2656|Arachide sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZZr10010000011
+2657|Niébé sauvage|Lianes|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZZZZC0000000010
+2658|Lupin blanc|Herbes et fleurs|Ancêtres des cultures|Nes|C5|ZZZZZZZZZZZZs200000000000000000000000000000000000000000000000000000000152C21
+2659|Luzerne|Herbes et fleurs|Herbes et fleurs|es|C3,C1-nord|ZZh00000000000000000000
+2660|Trèfle|Herbes et fleurs|Herbes et fleurs|es|C4|ZZZZZZZZZZI000000000000000000000000000000046
+2661|Tamarinier|Arbres|Feuillus|nes|C3,C1-nord|vZj00000000000000000000000000dX
+2662|Caroubier|Arbres|Feuillus|Nes|C1-sud,C2|ZZZZZZZZZO000007000000
+2663|Igname|Lianes|Ancêtres des cultures|Nres|C1-sud,C2|ZZZZZZs00000000000000000G0000000000000000Kc00000002K0000000010p
+2664|Chou sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C1-nord|ZZZZj79200262
+2665|Navette sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C3,C1-nord|E00000000000000000000000000000000000005eE0000000010000000000
+2666|Radis sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C3,C1-nord|ZZZZZt00000000
+2667|Courge sauvage|Lianes|Ancêtres des cultures|Nes|C1-sud,C2|ZZZZZZJ0000000000000000000000000000r2o0000000z000003000000000R1000000
+2668|Calebassier|Lianes|Ancêtres des cultures|nres|C1-sud,C2|ZZZZZZJ000000000000000r000000000000001Z6000000G0000000010
+2669|Melon sauvage|Lianes|Ancêtres des cultures|nes|C3,C1-nord|1f0000000000001Zj00000000000000000000000000dX
+2670|Piment sauvage|Arbustes|Ancêtres des cultures|nres|C1-sud,C2|ZZZZZZJ000000000000000ZO100
+2671|Aubergine sauvage|Arbustes|Ancêtres des cultures|nes|C3,C1-nord|0000000000000030000000000000000I
+2672|Gombo|Herbes et fleurs|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZZZZC0000000010
+2673|Bette maritime|Herbes et fleurs|Ancêtres des cultures|nes|C3|ZZcZ9000100
+2674|Laitue sauvage|Herbes et fleurs|Ancêtres des cultures|nres|C3,C1-nord|ZZZZZt00000000
+2675|Ortie|Herbes et fleurs|Herbes et fleurs|nRes|C3,C1-nord|ZZZZ4000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000c2875
+2676|Figuier|Arbres|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZZZZO0000006000000
+2677|Jacquier|Arbres|Feuillus|nces|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
+2678|Merisier|Arbres|Feuillus|Ens|C3,C1-nord|ZlZZH0000000000000000000000000000000000000000000000000000000100f34G
+2679|Poirier sauvage|Arbres|Ancêtres des cultures|nes|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000000520E
+2680|Abricotier sauvage|Arbres|Ancêtres des cultures|nes|C3,C1-nord|ZZZZZt00000000
+2681|Ugni|Arbustes|Arbustes|nBes|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000000520B0100
+2682|Fraisier des bois|Herbes et fleurs|Herbes et fleurs|nes|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000000520E
+2683|Papayer|Arbres|Ancêtres des cultures|nres|C1-sud,C2|ZZZZZZs00000000000000000TNc0000012Zm
+2684|Ananas|Herbes et fleurs|Ancêtres des cultures|nres|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
+2685|Avocatier|Arbres|Feuillus|nces|C1-sud,C2|ZZZZZZs001000000000000g000000000000Zt000000026000000000Rd
+2686|Goyavier|Arbres|Feuillus|nres|C3,C1-nord|00000000000000f3I
+2687|Litchi|Arbres|Feuillus|nes|C4|ZZZZZZZZZZp000000
+2688|Durian|Arbres|Feuillus|nes|C3,C1-nord|020001001kI
+2689|Jujubier|Arbres|Feuillus|nres|C3,C1-nord|1f0000000000001Zj00000000000000000000000000dX
+2690|Amandier sauvage|Arbres|Ancêtres des cultures|nes|C3,C1-nord|ZZc4000000001000001000J0000000
+2691|Châtaignier|Arbres|Feuillus|Nes|C3,C1-nord|E01010010112000011815
+2692|Noisetier|Arbustes|Arbustes|Nes|C3,C1-nord|E01010010112000011815
+2693|Pacanier|Arbres|Feuillus|Nes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
+2694|Pin pignon|Arbres|Conifères|Nes|C3,C1-nord|ZZcZ90000000
+2695|Pistachier|Arbres|Feuillus|nPres|C1-sud,C2|ZZZZZZZZZZ200000000000
+2696|Anacardier|Arbres|Feuillus|nes|C1-sud,C2|ZZZZZZZr00000000000110
+2697|Cocotier du Chili|Arbres|Palmiers|nes|C1-sud,C2|ZZZZZZZZ7220
+2698|Avellano|Arbres|Feuillus|Nes|C1-sud,C2|ZZZZZZZd000000000
+2699|Macadamia|Arbres|Feuillus|Nes|C4|ZZZZZZZZZZI00000000000000000000000000000004
+2700|Avellano austral|Arbres|Feuillus|Nes!|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000010101000C200
+2701|Palmier à huile|Arbres|Palmiers|nbes|C1-sud,C2|ZZZZZZs00000000000000000TNc00000002Zm
+2702|Karité|Arbres|Feuillus|nes|C3,C1-nord|vZj00000000000000000000000000dX
+2703|Sésame sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C3,C1-nord|h0000000100
+2704|Ricin|Arbustes|Arbustes|nres|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
+2705|Carthame sauvage|Herbes et fleurs|Ancêtres des cultures|nCres|C4|ZZZZZZZZZZZW000000000000000000000
+2706|Rônier|Arbres|Palmiers|nBes|C3,C1-nord|1f0000000000001Zj00000000000000000000000000dX
+2707|Giroflier|Arbres|Épices|nPres|C4|ZZZZZZZZZZp000000
+2708|Vanillier|Lianes|Lianes|nPes|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2709|Safran sauvage|Herbes et fleurs|Épices|nCres|C4|ZZZZZZZZZZZX00010000000100001
+2710|Curcuma|Herbes et fleurs|Épices|nCRes|C3,C1-nord|03311kI
+2711|Cardamome|Herbes et fleurs|Épices|nres|C4|ZZZZZZZZZZp00000040000000
+2712|Cumin|Herbes et fleurs|Épices|nres|C1-sud,C2|ZZZZZZZZ70000000000000000000
+2713|Tabac sauvage|Herbes et fleurs|Herbes et fleurs|sbDre|C1-sud,C2|ZZZZZZZ0000000000000v0000000000000000
+2714|Cocaïer|Arbustes|Arbustes|sbDre|C1-sud,C2|ZZZZZZZ0000011001
+2715|Maté|Arbres|Feuillus|Bres|C1-sud,C2|ZZZZZZZZX000000000R
+2716|Khat|Arbustes|Arbustes|sbDe|C1-sud,C2|ZZZZZZZZZa000000000000000000131
+2717|Kolatier|Arbres|Feuillus|Bres|C1-sud,C2|ZZZZZZs001000000000000ZW00000002Zm
+2718|Houblon|Lianes|Lianes|Bres|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
+2719|Kava|Arbustes|Arbustes|sBDe|C3,C1-nord|03311kI
+2720|Guarana|Lianes|Lianes|Bres|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2721|Aréquier|Arbres|Palmiers|sbDre|C4|ZZZZZZZZZZp000000
+2722|Jute|Herbes et fleurs|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZs00000000000000000G000000000000001Kc00000002K0000000010p
+2723|Ramie|Herbes et fleurs|Herbes et fleurs|es|C3,C1-nord|E010100101120000115215
+2724|Raphia|Arbres|Palmiers|Bes|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
+2725|Rotin|Lianes|Lianes|es|C3,C1-nord|00000000000000f3I
+2726|Saule blanc|Arbres|Feuillus|Res|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2727|Peuplier|Arbres|Feuillus|es|C3,C1-nord|E00000000000000000000000000000000000005eE02000010100100
 2728|Cèdre|Arbres|Conifères|ESP|C3,C1-nord|Zh
-2729|If|Arbres|Conifères|ES|C3,C1-nord|ZlZZH0000000000000000000000000000000000000000000000000000000100f34G
-2733|Quinquina|Arbres|Feuillus|R|C1-sud,C2|ZZZZZZZ000001102
-2734|Camphrier|Arbres|Feuillus|SPR|C4|ZZZZZZZZZZI00000000000000000000000000000004
-2735|Ginseng|Herbes et fleurs|Herbes et fleurs|R|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
-2736|Margousier (neem)|Arbres|Feuillus|R|C1-sud,C2|ZZZZZZJ000000000000000ZO100
-2737|Réglisse|Herbes et fleurs|Herbes et fleurs|R|C4|ZZZZZZZZZZZqv000000000000000000000
-2738|Éphédra|Succulentes et plantes du désert|Succulentes et plantes du désert|bDR|C3,C1-nord|ZZh000000000000000000000Q0000000000000
-2739|Digitale|Herbes et fleurs|Herbes et fleurs|R|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
-2740|Peyotl|Succulentes et plantes du désert|Succulentes et plantes du désert|sD|C1-sud,C2|ZZZZZZZZf020000000
-2741|Liane des esprits|Lianes|Lianes|sD|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
-2742|Iboga|Arbustes|Arbustes|sD|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
-2743|Datura|Herbes et fleurs|Herbes et fleurs|sD|C3,C1-nord|ZZZZZt00000000
-2744|Mandragore|Herbes et fleurs|Herbes et fleurs|sDR|C1-sud,C2|ZZZZZZZZZZ30010
-2745|Indigotier|Arbustes|Arbustes|C|C1-sud,C2|ZZZZZZJ0000000010000ZP100
-2746|Pastel|Herbes et fleurs|Herbes et fleurs|C|C3,C1-nord|ZZh00000000000000000000
-2747|Garance|Herbes et fleurs|Herbes et fleurs|C|C4|ZZZZZZZZZZZW000000000000000000000
-2748|Henné|Arbustes|Arbustes|C|C3,C1-nord|1f0000000000001ZZX0000000000000
-2749|Rocouyer|Arbustes|Arbustes|C|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
-2750|Campêche|Arbres|Feuillus|C|C1-sud,C2|ZZZZZZJ0000000010000ZP100
-2751|Myrrhe|Succulentes et plantes du désert|Succulentes et plantes du désert|PR|C3,C1-nord|ZZZu0000000000000
-2752|Laquier|Arbres|Feuillus|p|C4|ZZZZZZZZZZI00000000000000000000000000000004
-2753|Gommier arabique|Arbres|Feuillus|p|C1-sud,C2|ZZZZZZZr00000000000110w00000000000
-2759|Palmier à huile oriental|Arbres|Palmiers|b|C3,C1-nord|00000000000000f3I
-2762|Caroubier des pampas|Arbres|Feuillus|n|C1-sud,C2|ZZZZZZZI0000000000000000
-2765|Pommier de C4|Arbres|Ancêtres des cultures|B|C4|ZZZZZZZZZZI00000000000000000000000000000004
-2766|Noyer de galip|Arbres|Feuillus|p|C4|ZZZZZZZZZZp000000
-2767|Millet commun sauvage|Graminées|Céréales sauvages|N|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
-2768|Millet des oiseaux sauvage|Graminées|Céréales sauvages|N|C4|ZZZZZZZZZZI000000000000000000000000000000046
-2769|Teff sauvage|Graminées|Céréales sauvages|N|C1-sud,C2|ZZZZZZZZZ800000000000102001k00000
-2770|Éleusine sauvage|Graminées|Céréales sauvages|nB|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
-2771|Amarante sauvage|Herbes et fleurs|Ancêtres des cultures|sn|C3,C1-nord|1f0000000000001Zj00000000000000000000000000dX
-2772|Fève sauvage|Herbes et fleurs|Ancêtres des cultures|N|C5|ZZZZZZZZZZZZs200000000000000000000000000000000000000000000000000000000152C21
-2773|Sagoutier|Arbres|Palmiers|Nb|C4|ZZZZZZZZZZp000000
-2774|Arbre à pain|Arbres|Ancêtres des cultures|N|C1-sud,C2|ZZZZZZs00000000000000000TNc0000012Zm
-2775|Ensète|Herbes et fleurs|Ancêtres des cultures|N|C3,C1-nord|09Z6
-2777|Plaqueminier kaki|Arbres|Feuillus|c|C1-sud,C2|ZZZZZZZZZ8000000000000000000000031
-2778|Mangoustanier|Arbres|Feuillus|c|C3,C1-nord|020001001kI
-2779|Figuier de Barbarie|Succulentes et plantes du désert|Succulentes et plantes du désert|c|C1-sud,C2|ZZZZZZZZ70000000000000000000
-2780|Menthe|Herbes et fleurs|Aromates|PR|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
-2781|Thym|Arbustes|Aromates|PR|C4|ZZZZZZZZZZZW000000000000000000000
-2782|Sauge|Arbustes|Aromates|PR|C1-sud,C2|ZZZZZZZZZZ30010
-2783|Romarin|Arbustes|Aromates|PR|C1-sud,C2|ZZZZZZZZ7220
-2784|Lavande|Arbustes|Aromates|EPR|C3,C1-nord|ZZcZ90000000
-2785|Basilic|Herbes et fleurs|Aromates|SR|C3,C1-nord|h0000000100
-2786|Laurier noble|Arbres|Feuillus|ES|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000000520B0100
-2787|Rosier sauvage|Arbustes|Arbustes|EP|C4|ZZZZZZZZZZqh00000000000000000000000000000004C000000000000000000000
-2789|Figuier des pagodes|Arbres|Feuillus|S|C1-sud,C2|ZZZZZZJ000000000000000ZO100
-2790|Gui|Arbustes|Arbustes|S|C3,C1-nord|E00000000000000000000000000000000000005e
+2729|If|Arbres|Conifères|ESr|C3,C1-nord|ZlZZH0000000000000000000000000000000000000000000000000000000100f34G
+2730|Acajou d'Amérique|Arbres|Feuillus|es|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2731|Palissandre|Arbres|Feuillus|es|C1-sud,C2|ZZZZZZJ0000000010000ZP100
+2732|Chêne-liège|Arbres|Feuillus|es|C3,C1-nord|ZZcZ90000000
+2733|Quinquina|Arbres|Feuillus|Res|C1-sud,C2|ZZZZZZZ000001102
+2734|Camphrier|Arbres|Feuillus|SnPRe|C4|ZZZZZZZZZZI00000000000000000000000000000004
+2735|Ginseng|Herbes et fleurs|Herbes et fleurs|Res|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
+2736|Margousier (neem)|Arbres|Feuillus|nRes|C1-sud,C2|ZZZZZZJ000000000000000ZO100
+2737|Réglisse|Herbes et fleurs|Herbes et fleurs|nRes|C4|ZZZZZZZZZZZqv000000000000000000000
+2738|Éphédra|Succulentes et plantes du désert|Succulentes et plantes du désert|bDRes|C3,C1-nord|ZZh000000000000000000000Q0000000000000
+2739|Digitale|Herbes et fleurs|Herbes et fleurs|Res|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
+2740|Peyotl|Succulentes et plantes du désert|Succulentes et plantes du désert|sDe|C1-sud,C2|ZZZZZZZZf020000000
+2741|Liane des esprits|Lianes|Lianes|sDre|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2742|Iboga|Arbustes|Arbustes|sDre|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
+2743|Datura|Herbes et fleurs|Herbes et fleurs|sDre|C3,C1-nord|ZZZZZt00000000
+2744|Mandragore|Herbes et fleurs|Herbes et fleurs|sDRe|C1-sud,C2|ZZZZZZZZZZ30010
+2745|Indigotier|Arbustes|Arbustes|Ces|C1-sud,C2|ZZZZZZJ0000000010000ZP100
+2746|Pastel|Herbes et fleurs|Herbes et fleurs|Ces|C3,C1-nord|ZZh00000000000000000000
+2747|Garance|Herbes et fleurs|Herbes et fleurs|Cres|C4|ZZZZZZZZZZZW000000000000000000000
+2748|Henné|Arbustes|Arbustes|Cres|C3,C1-nord|1f0000000000001ZZX0000000000000
+2749|Rocouyer|Arbustes|Arbustes|nCes|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2750|Campêche|Arbres|Feuillus|Ces|C1-sud,C2|ZZZZZZJ0000000010000ZP100
+2751|Myrrhe|Succulentes et plantes du désert|Succulentes et plantes du désert|PRes|C3,C1-nord|ZZZu0000000000000
+2752|Laquier|Arbres|Feuillus|pes|C4|ZZZZZZZZZZI00000000000000000000000000000004
+2753|Gommier arabique|Arbres|Feuillus|pres|C1-sud,C2|ZZZZZZZr00000000000110w00000000000
+2754|Arbre à gutta-percha|Arbres|Feuillus|es|C3,C1-nord|00000000000000f3I
+2755|Mûrier à papier|Arbres|Feuillus|es|C1-sud,C2|ZZZZZZZd0000000003
+2756|Mûrier blanc|Arbres|Feuillus|nes|C1-sud,C2|ZZZZZZZZZ8000000000000000000000031
+2757|Carnauba|Arbres|Palmiers|es|C1-sud,C2|ZZZZZZJ0000000010000ZP100
+2758|Vomiquier à curare|Lianes|Lianes|res|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2759|Palmier à huile oriental|Arbres|Palmiers|Nbes!|C3,C1-nord|00000000000000f3I
+2760|Cerisier des steppes|Arbustes|Arbustes|Nres!|C3,C1-nord|ZZh000000000000000000000
+2761|Palmier des pampas|Arbres|Palmiers|Nes!|C1-sud,C2|ZZZZZZZI0000000000000000
+2762|Caroubier des pampas|Arbres|Feuillus|Nes!|C1-sud,C2|ZZZZZZZI0000000000000000
+2763|Chaura des forêts froides|Arbustes|Arbustes|Nres!|C1-sud,C2|ZZZZZZZd0000000000000
+2764|Olivier austral|Arbres|Feuillus|Nres!|C1-sud,C2|ZZZZZZZZZ8000000000000000000000031d000000
+2765|Pommier de C4|Arbres|Ancêtres des cultures|NBes!|C4|ZZZZZZZZZZI00000000000000000000000000000004
+2766|Noyer de galip|Arbres|Feuillus|Npes!|C4|ZZZZZZZZZZp000000
+2767|Millet commun sauvage|Graminées|Céréales sauvages|Nes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2768|Millet des oiseaux sauvage|Graminées|Céréales sauvages|Nes|C4|ZZZZZZZZZZI000000000000000000000000000000046
+2769|Teff sauvage|Graminées|Céréales sauvages|Nes|C1-sud,C2|ZZZZZZZZZ800000000000102001k00000
+2770|Éleusine sauvage|Graminées|Céréales sauvages|nBes|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000Z600000H0000000010
+2771|Amarante sauvage|Herbes et fleurs|Ancêtres des cultures|sne|C3,C1-nord|1f0000000000001Zj00000000000000000000000000dX
+2772|Fève sauvage|Herbes et fleurs|Ancêtres des cultures|Nes|C5|ZZZZZZZZZZZZs200000000000000000000000000000000000000000000000000000000152C21
+2773|Sagoutier|Arbres|Palmiers|Nbes|C4|ZZZZZZZZZZp000000
+2774|Arbre à pain|Arbres|Ancêtres des cultures|Nes|C1-sud,C2|ZZZZZZs00000000000000000TNc0000012Zm
+2775|Ensète|Herbes et fleurs|Ancêtres des cultures|Nes|C3,C1-nord|09Z6
+2776|Pêcher sauvage|Arbres|Ancêtres des cultures|nres|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34G
+2777|Plaqueminier kaki|Arbres|Feuillus|nces|C1-sud,C2|ZZZZZZZZZ8000000000000000000000031
+2778|Mangoustanier|Arbres|Feuillus|ncres|C3,C1-nord|020001001kI
+2779|Figuier de Barbarie|Succulentes et plantes du désert|Succulentes et plantes du désert|ncres|C1-sud,C2|ZZZZZZZZ70000000000000000000
+2780|Menthe|Herbes et fleurs|Aromates|nPRes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2781|Thym|Arbustes|Aromates|nPRes|C4|ZZZZZZZZZZZW000000000000000000000
+2782|Sauge|Arbustes|Aromates|nPRes|C1-sud,C2|ZZZZZZZZZZ30010
+2783|Romarin|Arbustes|Aromates|nPRes|C1-sud,C2|ZZZZZZZZ7220
+2784|Lavande|Arbustes|Aromates|EPRs|C3,C1-nord|ZZcZ90000000
+2785|Basilic|Herbes et fleurs|Aromates|SnRe|C3,C1-nord|h0000000100
+2786|Laurier noble|Arbres|Feuillus|ESnr|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000000520B0100
+2787|Rosier sauvage|Arbustes|Arbustes|EnPrs|C4|ZZZZZZZZZZqh00000000000000000000000000000004C000000000000000000000
+2788|Coriandre|Herbes et fleurs|Épices|nres|C3,C1-nord|ZZZZZt00000000
+2789|Figuier des pagodes|Arbres|Feuillus|Sre|C1-sud,C2|ZZZZZZJ000000000000000ZO100
+2790|Gui|Arbustes|Arbustes|Sre|C3,C1-nord|E00000000000000000000000000000000000005e
 2791|Cyprès|Arbres|Conifères|ESP|C4|ZZZZZZZZZZZW000000000000000000000
-2794|Bois de braise|Arbres|Feuillus|EC|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
-2799|Rauwolfia|Arbustes|Arbustes|R|C1-sud,C2|ZZZZZZJ0000000010000ZP100
-2803|Ergot des graminées|Champignons|Sacrés et vénéneux|sD|C3,C1-nord,C1-sud,C2,C4,C5|E000000000000000000000000000000000000040ez400000000101001024110000010r0000000z0000000000000000000000000000000000000000000000000000000100f3420000000400074ba300L001000003h050012001040000000S000000000000000000000031812010006000000hh00000000000000000000000000000004610000000e70000000000000000000009200000000000000000000000000000000000000000000000000000000004020k00e00000
-2804|Cordyceps|Champignons|Remèdes|R|C3|ZZJ11210
+2792|Roseau commun|Graminées|Graminées|es|C1-sud,C2|ZZZZZZZd110000030000000000000001005000020070000000xk00000000000000000000003110000000010000000060000004
+2793|Lin des marais|Herbes et fleurs|Herbes et fleurs|es|C1-sud,C2|ZZZZZZZZZa000000000000000000131
+2794|Bois de braise|Arbres|Feuillus|ECs|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2795|Savonnier|Arbres|Feuillus|res|C4|ZZZZZZZZZZI00000000000000000000000000000004
+2796|Aconit|Herbes et fleurs|Herbes et fleurs|res|C3,C1-nord|ZZZZ4000000000000000000000000000000000000000000000000000000010000000000000000000000000000l2875
+2797|Grande ciguë|Herbes et fleurs|Herbes et fleurs|es|C5|ZZZZZZZZZZZZs200000000000000000000000000000000000000000000000000000000152F
+2798|Barbasco|Lianes|Lianes|es|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
+2799|Rauwolfia|Arbustes|Arbustes|Res|C1-sud,C2|ZZZZZZJ0000000010000ZP100
+2800|Levure sauvage|Champignons|Levures et moisissures|es|C3,C1-nord,C1-sud,C2,C4,C5,Océanique|00000000000000000000000000000000007000000000000000000000000000000101130ed0000000000000000100000000200000010100102I0000000z0010100000000100000010001000000000001000000000000100f342000010we0010000000000000000000000000000000075001000003000000000000000100500120070000000ec0000000000000000a00000000000000000000003110000000000000100060000005a0000000000900002001000200000000000004400v0000000000000000000007003001000000000011000000100200030211000000000004020fl000002
+2801|Moisissure du koji|Champignons|Levures et moisissures|es|C3,C1-nord,C1-sud,C2,C4,C5,Océanique|000000000000000000000000000000000090300101000101010100101130s0000000000000000100000000dXz0a2112023000101101000101000200jZ500000000000000000000000000000000d12000030000000000000001Kc0000000000000000a04111100020031100000000000pa0000000000c430020000020000090B1b90040240000301002031030211000000000004020fn04
+2802|Pénicillium|Champignons|Levures et moisissures|res|C3,C1-nord,C1-sud,C2,C4,C5|C1000000000000000000000000000000000000000000000100000000000001000000000m40000000010100102I0000000z0000000000000000000000000000000000000000000000000000000000000000110000000000000000010000000c2875800L001000000000h0500120070000000S00000000000000000000000000000712010006000000hh00000000000000000000000000000000000000002v00000000000000000000071200000000000000000000000000000000000000000000000000000000000000000000000000000000000m00000
+2803|Ergot des graminées|Champignons|Sacrés et vénéneux|sDe|C3,C1-nord,C1-sud,C2,C4,C5|E000000000000000000000000000000000000040ez400000000101001024110000010r0000000z0000000000000000000000000000000000000000000000000000000100f3420000000400074ba300L001000003h050012001040000000S000000000000000000000031812010006000000hh00000000000000000000000000000004610000000e70000000000000000000009200000000000000000000000000000000000000000000000000000000004020k00e00000
+2804|Cordyceps|Champignons|Remèdes|Res|C3|ZZJ11210
+2805|Truffe|Champignons|Comestibles|nes|C3,C1-nord|E000000000000000000000000000000010150ezZ90000000z0000000000000000000000000000000000000000000000000000000100f34Ge00
+2806|Morille|Champignons|Comestibles|nes|C3,C1-nord,C1-sud,C2,C4,C5|C1000000000000000000000000000000000000000000000100000000000001000000000ZZe00000000000000000000000000000000000000000000000000000000000000001100000000000000000l28759M001000000000ZG000000000000000000000000000007Fh0000000000000000000000000000000000000000Dn1200000000000000000000000000000000000000000000000000000000000000000000000000000000000p
 2807|Amanite tue-mouches|Champignons|Sacrés et vénéneux|EsD|C3,C1-nord|E000000000000000000000000000000000000040300000000000001000000000ZZe0000000000000000000000000000000000000000000000000000000100000001100000000000000000l2875
-2810|Psilocybe|Champignons|Sacrés et vénéneux|sD|C3,C1-nord,C1-sud,C2,C4,C5,Océanique|0000000000000000000000000000000000Ix00000000000000001000000002101012302PZZ320P000000000000000000000000000000007j000000000000001005001200tc0000000000000000E00000000000031ia0000000000N0B1b90Zqn5
-2814|Amadouvier|Champignons|Utiles|R|C3,C1-nord|E000000000000000000000000000000000000040300000000000001000000000ZZe0000000000000000000000000000000000000000000000000000000100000001100000000000000000l2875
-2815|Mangu|Graminées|Céréales sauvages|EN|C5|ZZZZZZZZZZZZs200000000000000000000000000000000000000000000000000000000152C200
+2808|Cèpe|Champignons|Comestibles|nes|C3,C1-nord|C1000000000000000000000000000000000000000000000100000000000001000000000ZZe00000000000000000000000000000000000000000000000000000000000000001100000000000000000l28759
+2809|Matsutake|Champignons|Comestibles|nes|C3,C1-nord|CD0000000100000000000001000000000ZZQf1000000001100000000000000000l28d9
+2810|Psilocybe|Champignons|Sacrés et vénéneux|sDe|C3,C1-nord,C1-sud,C2,C4,C5,Océanique|0000000000000000000000000000000000Ix00000000000000001000000002101012302PZZ320P000000000000000000000000000000007j000000000000001005001200tc0000000000000000E00000000000031ia0000000000N0B1b90Zqn5
+2811|Champignon des termitières|Champignons|Comestibles|nes|C3,C1-sud,C2,C4,C5,Océanique|0000000000000000000000000000000000Ix0000000000000000100000000dXZZX00000000000000000000000000000000r000000000000001Kc000001000000000E00000000000pa0000000000N0B1b90Zqn5
+2812|Charbon du maïs|Champignons|Comestibles|nes|C1-sud,C2,Océanique|ZZZZZZJ000000000000000d4000030000000000000001005001200M100000000a08110120031100000000000031
+2813|Shiitake|Champignons|Comestibles|nres|C4|ZZZZZZZZZZI0000000000000001000000000000004
+2814|Amadouvier|Champignons|Utiles|Res|C3,C1-nord|E000000000000000000000000000000000000040300000000000001000000000ZZe0000000000000000000000000000000000000000000000000000000100000001100000000000000000l2875
+2815|Mangu|Graminées|Céréales sauvages|ENs|C5|ZZZZZZZZZZZZs200000000000000000000000000000000000000000000000000000000152C200
 2816|Hoheria|Arbres|Feuillus|ESR|C5|ZZZZZZZZZZZZs20000000000000000000000000000000000000000000000000000000010101000C200
-2817|Glycine sauvage de C4|Lianes|Ancêtres des cultures|n|C4|ZZZZZZZZZZI000000000000000000000000000000046v000000000000000000000
-2819|Pituri|Arbustes|Arbustes|sbD|C4|ZZZZZZZZZZZqv000000000000000000000
-2820|Gesse cultivée sauvage|Herbes et fleurs|Ancêtres des cultures|n|C3,C1-nord|E00000000000000000000000000000000000005eE0000000010000000000
-2822|Pin cembro|Arbres|Conifères|Ep|C3,C1-nord|ZZZZW50000000000000000000000000l28d
-2823|Pin blanc|Arbres|Conifères|p|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
-2824|Palmier à sucre|Arbres|Palmiers|n|C3,C1-nord|00000000000000f3I
-2825|Pois ailé|Lianes|Ancêtres des cultures|n|C3,C1-nord|020001001kI
-2826|Pois d'Angole|Arbustes|Ancêtres des cultures|n|C3,C1-nord|1f0000000000001Zj00000000000000000000000000Zc
-2827|Chêne blanc|Arbres|Feuillus|E|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
-2828|Courbaril|Arbres|Feuillus|p|C1-sud,C2|ZZZZZZs00000000000000000000000000000000Ztc0000000000000Zj
-2829|Inga|Arbres|Feuillus|n|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
-2830|Dolique|Lianes|Ancêtres des cultures|n|C1-sud,C2|ZZZZZZs000000000000000010000000000000e00100000Z6c000000000010d00000000000000000001031C
-2831|Copalier|Arbres|Feuillus|SP|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
-2833|Marula|Arbres|Feuillus|B|C1-sud,C2|ZZZZZZZZMO00000000100000000
-2859|Thuya géant|Arbres|Conifères|ES|C4|ZZZZZZZZZZN0121053112000030D
-2860|Genévrier de C4|Arbustes|Arbustes|P|C4|ZZZZZZZZZZqh00000000000000000000000000000004000040000000e7000000000000000000000
-2862|Thé du Labrador|Arbustes|Arbustes|BDR|C4|ZZZZZZZZZZZk00065000101002200
-2863|Plaquebière|Herbes et fleurs|Herbes et fleurs|EN|C4|ZZZZZZZZZZqS00065000000000000000000000
-2864|Sorbier de C4|Arbres|Feuillus|ES|C4|ZZZZZZZZZZI0000001000000000000000000000004100410010r
-2865|Épilobe|Herbes et fleurs|Herbes et fleurs|EbR|C4|ZZZZZZZZZZqh0000000000000000000000000000000400004000000000000000000000000000005
-2866|Érable mono|Arbres|Feuillus|E|C4|ZZZZZZZZZZJ30101103003001300
-2867|Vigne de l'Amour|Lianes|Lianes|B|C4|ZZZZZZZZZZI00000000000000000000000000000004
-2870|Périlla|Herbes et fleurs|Herbes et fleurs|R|C4|ZZZZZZZZZZJ30101103003001
-2871|Bardane|Herbes et fleurs|Herbes et fleurs|nR|C4|ZZZZZZZZZZI0000000000000000000000000000000400002
-2872|Kudzu|Lianes|Lianes|n|C4|ZZZZZZZZZZN021147
-2873|Bambou nain des Kouriles|Graminées|Bambous|n|C4|ZZZZZZZZZZN04147c
-2874|Mélaleuque|Arbres|Feuillus|PR|C4|ZZZZZZZZZZp03y52Z5
-2875|Fougère arborescente|Fougères et prêles|Fougères et prêles|E|C4|ZZZZZZZZZZp000000400000147813105
-2877|Poivrier de montagne|Arbustes|Arbustes|R|C4|ZZZZZZZZZZN24031300120000I
-2878|Waratah|Arbustes|Arbustes|ES|C4|ZZZZZZZZZZQ03040512Hd102
+2817|Glycine sauvage de C4|Lianes|Ancêtres des cultures|Nes!|C4|ZZZZZZZZZZI000000000000000000000000000000046v000000000000000000000
+2818|Kurrajong|Arbres|Feuillus|nes|C4|ZZZZZZZZZZqh00000000000000000000000000000004C000000000000000000000
+2819|Pituri|Arbustes|Arbustes|sbDe|C4|ZZZZZZZZZZZqv000000000000000000000
+2820|Gesse cultivée sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C3,C1-nord|E00000000000000000000000000000000000005eE0000000010000000000
+2821|Kénaf|Herbes et fleurs|Ancêtres des cultures|nes|C3,C1-nord|1f0000000000001Zj00000000000000000000000000dX
+2822|Pin cembro|Arbres|Conifères|Enps|C3,C1-nord|ZZZZW50000000000000000000000000l28d
+2823|Pin blanc|Arbres|Conifères|pes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2824|Palmier à sucre|Arbres|Palmiers|nes|C3,C1-nord|00000000000000f3I
+2825|Pois ailé|Lianes|Ancêtres des cultures|nes|C3,C1-nord|020001001kI
+2826|Pois d'Angole|Arbustes|Ancêtres des cultures|nes|C3,C1-nord|1f0000000000001Zj00000000000000000000000000Zc
+2827|Chêne blanc|Arbres|Feuillus|Ens|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000100f34100000000w
+2828|Courbaril|Arbres|Feuillus|npres|C1-sud,C2|ZZZZZZs00000000000000000000000000000000Ztc0000000000000Zj
+2829|Inga|Arbres|Feuillus|nes|C1-sud,C2|ZZZZZZs00000000000000000ZIc0000012Zm
+2830|Dolique|Lianes|Ancêtres des cultures|nes|C1-sud,C2|ZZZZZZs000000000000000010000000000000e00100000Z6c000000000010d00000000000000000001031C
+2831|Copalier|Arbres|Feuillus|SPe|C1-sud,C2|ZZZZZZs00000000000000000ZIc00000002Zm
+2832|Poivre de Guinée|Lianes|Lianes|nres|C1-sud,C2|ZZZZZZs00000000000000000s000000000Z6c00000002g000000000000000000000031C
+2833|Marula|Arbres|Feuillus|nBes|C1-sud,C2|ZZZZZZZZMO00000000100000000
+2834|Bambou des pinèdes|Graminées|Bambous|nes|C1-sud,C2|ZZZZZZZZX0000000000000000000000000000000031o
+2835|Bambou des Andes|Graminées|Bambous|nes|C1-sud,C2|ZZZZZZZ00000000000000000000000
+2859|Thuya géant|Arbres|Conifères|ESr|C4|ZZZZZZZZZZN0121053112000030D
+2860|Genévrier de C4|Arbustes|Arbustes|nPres|C4|ZZZZZZZZZZqh00000000000000000000000000000004000040000000e7000000000000000000000
+2861|Airelle rouge|Arbustes|Arbustes|nres|C4|ZZZZZZZZZZqh0000000000000000000000000000000000000000650000000000000000000005
+2862|Thé du Labrador|Arbustes|Arbustes|BDRes|C4|ZZZZZZZZZZZk00065000101002200
+2863|Plaquebière|Herbes et fleurs|Herbes et fleurs|ENs|C4|ZZZZZZZZZZqS00065000000000000000000000
+2864|Sorbier de C4|Arbres|Feuillus|ESn|C4|ZZZZZZZZZZI0000001000000000000000000000004100410010r
+2865|Épilobe|Herbes et fleurs|Herbes et fleurs|EnbRs|C4|ZZZZZZZZZZqh0000000000000000000000000000000400004000000000000000000000000000005
+2866|Érable mono|Arbres|Feuillus|Ens|C4|ZZZZZZZZZZJ30101103003001300
+2867|Vigne de l'Amour|Lianes|Lianes|nBes|C4|ZZZZZZZZZZI00000000000000000000000000000004
+2868|Kiwi sauvage|Lianes|Lianes|nes|C4|ZZZZZZZZZZqi200100000001000010000000000000H
+2869|Camélia à huile|Arbustes|Arbustes|nres|C4|ZZZZZZZZZZQ55302
+2870|Périlla|Herbes et fleurs|Herbes et fleurs|nRes|C4|ZZZZZZZZZZJ30101103003001
+2871|Bardane|Herbes et fleurs|Herbes et fleurs|nRes|C4|ZZZZZZZZZZI0000000000000000000000000000000400002
+2872|Kudzu|Lianes|Lianes|nres|C4|ZZZZZZZZZZN021147
+2873|Bambou nain des Kouriles|Graminées|Bambous|nes|C4|ZZZZZZZZZZN04147c
+2874|Mélaleuque|Arbres|Feuillus|nPRes|C4|ZZZZZZZZZZp03y52Z5
+2875|Fougère arborescente|Fougères et prêles|Fougères et prêles|Ens|C4|ZZZZZZZZZZp000000400000147813105
+2876|Pin de Huon|Arbres|Conifères|es|C4|ZZZZZZZZZZW53320000
+2877|Poivrier de montagne|Arbustes|Arbustes|nRes|C4|ZZZZZZZZZZN24031300120000I
+2878|Waratah|Arbustes|Arbustes|ESn|C4|ZZZZZZZZZZQ03040512Hd102
 2879|Bunya|Arbres|Conifères|ESN|C4|ZZZZZZZZZZp0100500000004g1310
-2880|Herbe aux kangourous|Graminées|Graminées|n|C4|ZZZZZZZZZZqi0000200100020000000000000441v000000000000000000000
-2881|Murnong|Herbes et fleurs|Herbes et fleurs|N|C4|ZZZZZZZZZZK10202000200000010010bv00000000000000000010
-2882|Millet indigène|Graminées|Céréales sauvages|N|C4|ZZZZZZZZZZZox000000000000000000000
-2886|Riz sauvage de C4|Graminées|Céréales sauvages|n|C4|ZZZZZZZZZZp020S
-2888|Damar|Arbres|Feuillus|P|C4|ZZZZZZZZZZp03
-2889|Cèdre rouge de C4|Arbres|Feuillus|C|C4|ZZZZZZZZZZp03601o52
-2890|Indigotier de C4|Arbustes|Arbustes|C|C4|ZZZZZZZZZZp032P
-2891|Karri|Arbres|Feuillus|E|C4|ZZZZZZZZZZZb300
+2880|Herbe aux kangourous|Graminées|Graminées|nes|C4|ZZZZZZZZZZqi0000200100020000000000000441v000000000000000000000
+2881|Murnong|Herbes et fleurs|Herbes et fleurs|Nes|C4|ZZZZZZZZZZK10202000200000010010bv00000000000000000010
+2882|Millet indigène|Graminées|Céréales sauvages|Nes|C4|ZZZZZZZZZZZox000000000000000000000
+2883|Quandong|Arbustes|Arbustes|nres|C4|ZZZZZZZZZZZo1w0001000000010002
+2884|Citron caviar|Arbustes|Arbustes|nes|C4|ZZZZZZZZZZp03601o52
+2885|Hibiscus tilleul|Arbres|Feuillus|res|C4|ZZZZZZZZZZp00000040000000ZA000000
+2886|Riz sauvage de C4|Graminées|Céréales sauvages|nes|C4|ZZZZZZZZZZp020S
+2887|Rotin épineux|Lianes|Lianes|nes|C4|ZZZZZZZZZZp0360
+2888|Damar|Arbres|Feuillus|Pes|C4|ZZZZZZZZZZp03
+2889|Cèdre rouge de C4|Arbres|Feuillus|Cres|C4|ZZZZZZZZZZp03601o52
+2890|Indigotier de C4|Arbustes|Arbustes|Ces|C4|ZZZZZZZZZZp032P
+2891|Karri|Arbres|Feuillus|Es|C4|ZZZZZZZZZZZb300
 2892|Sugi|Arbres|Conifères|ES|C4|ZZZZZZZZZZN7
-2894|Klinki|Arbres|Conifères|Ep|C4|ZZZZZZZZZZp0360
-2895|Diptérocarpe géant|Arbres|Feuillus|p|C4|ZZZZZZZZZZp03
-2896|Copaïba|Arbres|Feuillus|PR|C1-sud,C2|ZZZZZZs00000000000000000000000000000000r5210001Kc000001000000H000211q
-2897|Baumier de Tolu|Arbres|Feuillus|PR|C1-sud,C2|ZZZZZZs00000000000000000000000000000000Ztc000001000000Zj
-2898|Poivrier rose|Arbres|Feuillus|pc|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000o0000000311r00000H0000000010d000000
-2899|Riz sauvage du Nord|Graminées|Céréales sauvages|N|C3,C1-nord|ZZZZ400000000000000000000000000000000000000000000000000000000000100400020110000003001d28759
-2900|Riz sauvage d'Amazonie|Graminées|Céréales sauvages|N|C1-sud,C2|ZZZZZZs00000000000000000G52110Mc000022K1518000e
-2901|Fonio sauvage|Graminées|Céréales sauvages|N|C1-sud,C2|ZZZZZZZZO100I00020010
-2902|Millet japonais sauvage|Graminées|Céréales sauvages|n|C4|ZZZZZZZZZZI000000000000000100000000000005
-2903|Vesce sauvage|Herbes et fleurs|Ancêtres des cultures|n|C3|E012001011200001181U8001101110L0000000
-2904|Apios|Lianes|Ancêtres des cultures|N|C1-nord|ZZZZ50110230000102221102103003
-2905|Haricot mungo sauvage|Lianes|Ancêtres des cultures|n|C4|ZZZZZZZZZZp01002ea500310aE
-2906|Haricot adzuki sauvage|Lianes|Ancêtres des cultures|n|C4|ZZZZZZZZZZN021147
-2907|Châtaigne de terre|Herbes et fleurs|Herbes et fleurs|n|C3|E0120010112000011Z680210111M0000000
-2908|Topinambour|Herbes et fleurs|Ancêtres des cultures|N|C1-nord|ZZZZ5010002020000000000000200000000000100000000001x0010w
-2909|Nénuphar de C4|Plantes aquatiques|Plantes aquatiques|n|C4|ZZZZZZZZZZp0000001P2Bb
-2914|Aubépine|Arbustes|Arbustes|ESR|C3,C1-nord|E01010010112000011gO80210111M0000000
-2915|Ronce commune|Arbustes|Arbustes|c|C3,C1-nord|C101010010112000011c0010NZ90000000
-2918|Prunier japonais|Arbres|Ancêtres des cultures|E|C4|ZZZZZZZZZZI0000001000000000000000000000004
-2923|Châtaigne d'eau|Plantes aquatiques|Plantes aquatiques|n|C4|ZZZZZZZZZZp000000c00000000000000010000000000000047
-2924|Noix de bancoul|Arbres|Feuillus|c|C4|ZZZZZZZZZZp0010050
-2925|Cycas de C4|Arbres|Cycas et ginkgo|ES|C4|ZZZZZZZZZZp032P
-2926|Pain des montagnes|Champignons|Comestibles|ESN|C3,C1-nord,C1-sud,C2,C4,C5|CD0000000100000000000001000000000R110000010ZLf1000000001100000000000000000d00042437544R1000000z0Zr00000007Zu0000000040000000ecUe40031000000000000000000000000000500h
+2893|Taïwania|Arbres|Conifères|es|C4|ZZZZZZZZZZN7
+2894|Klinki|Arbres|Conifères|Eps|C4|ZZZZZZZZZZp0360
+2895|Diptérocarpe géant|Arbres|Feuillus|pes|C4|ZZZZZZZZZZp03
+2896|Copaïba|Arbres|Feuillus|PRes|C1-sud,C2|ZZZZZZs00000000000000000000000000000000r5210001Kc000001000000H000211q
+2897|Baumier de Tolu|Arbres|Feuillus|PRes|C1-sud,C2|ZZZZZZs00000000000000000000000000000000Ztc000001000000Zj
+2898|Poivrier rose|Arbres|Feuillus|npces|C1-sud,C2|ZZZZZZJ00000000000000s0000000000000000o0000000311r00000H0000000010d000000
+2899|Riz sauvage du Nord|Graminées|Céréales sauvages|Nes|C3,C1-nord|ZZZZ400000000000000000000000000000000000000000000000000000000000100400020110000003001d28759
+2900|Riz sauvage d'Amazonie|Graminées|Céréales sauvages|Nes|C1-sud,C2|ZZZZZZs00000000000000000G52110Mc000022K1518000e
+2901|Fonio sauvage|Graminées|Céréales sauvages|Nes|C1-sud,C2|ZZZZZZZZO100I00020010
+2902|Millet japonais sauvage|Graminées|Céréales sauvages|nes|C4|ZZZZZZZZZZI000000000000000100000000000005
+2903|Vesce sauvage|Herbes et fleurs|Ancêtres des cultures|nes|C3|E012001011200001181U8001101110L0000000
+2904|Apios|Lianes|Ancêtres des cultures|Nes|C1-nord|ZZZZ50110230000102221102103003
+2905|Haricot mungo sauvage|Lianes|Ancêtres des cultures|nes|C4|ZZZZZZZZZZp01002ea500310aE
+2906|Haricot adzuki sauvage|Lianes|Ancêtres des cultures|nes|C4|ZZZZZZZZZZN021147
+2907|Châtaigne de terre|Herbes et fleurs|Herbes et fleurs|nes|C3|E0120010112000011Z680210111M0000000
+2908|Topinambour|Herbes et fleurs|Ancêtres des cultures|Nes|C1-nord|ZZZZ5010002020000000000000200000000000100000000001x0010w
+2909|Nénuphar de C4|Plantes aquatiques|Plantes aquatiques|nes|C4|ZZZZZZZZZZp0000001P2Bb
+2910|Épinard de Nouvelle-Zélande|Herbes et fleurs|Herbes et fleurs|nes|C4|ZZZZZZZZZZql30300200000200000H0000000000000000000000000000
+2911|Fuki|Herbes et fleurs|Herbes et fleurs|nres|C4|ZZZZZZZZZZN0101103130012000030D
+2912|Myoga|Herbes et fleurs|Épices|nes|C4|ZZZZZZZZZZN04147
+2913|Fougère-autruche|Fougères et prêles|Fougères et prêles|nes|C4|ZZZZZZZZZZqh0000000000000000000000000000000000000000D
+2914|Aubépine|Arbustes|Arbustes|ESnR|C3,C1-nord|E01010010112000011gO80210111M0000000
+2915|Ronce commune|Arbustes|Arbustes|nces|C3,C1-nord|C101010010112000011c0010NZ90000000
+2916|Asiminier|Arbres|Feuillus|nes|C1-nord|ZZZZ5033301010830283
+2917|Amélanchier|Arbustes|Arbustes|nes|C3,C1-nord|ZZZZ40000000000000000000000000000000000000000000000000000000000000000110000000000000000010000000c28759
+2918|Prunier japonais|Arbres|Ancêtres des cultures|Ens|C4|ZZZZZZZZZZI0000001000000000000000000000004
+2919|Yuzu|Arbustes|Arbustes|nes|C4|ZZZZZZZZZZQ553022
+2920|Akébie|Lianes|Lianes|nres|C4|ZZZZZZZZZZJ301011030030012
+2921|Néflier du Japon|Arbres|Ancêtres des cultures|nres|C4|ZZZZZZZZZZN203030030012
+2922|Sapucaia|Arbres|Feuillus|nes|C1-sud|ZZZZZZs0020000202
+2923|Châtaigne d'eau|Plantes aquatiques|Plantes aquatiques|nes|C4|ZZZZZZZZZZp000000c00000000000000010000000000000047
+2924|Noix de bancoul|Arbres|Feuillus|ncres|C4|ZZZZZZZZZZp0010050
+2925|Cycas de C4|Arbres|Cycas et ginkgo|ESn|C4|ZZZZZZZZZZp032P
+2926|Pain des montagnes|Champignons|Comestibles|ESNr!|C3,C1-nord,C1-sud,C2,C4,C5|CD0000000100000000000001000000000R110000010ZLf1000000001100000000000000000d00042437544R1000000z0Zr00000007Zu0000000040000000ecUe40031000000000000000000000000000500h
 2927|Tilleul|Arbres|Feuillus|ESR|C3,C1-nord|C101010010112000011c00104030002143
-2929|Fromager rouge|Arbres|Feuillus|E|C4|ZZZZZZZZZZp0000001PE
-2931|Paulownia|Arbres|Feuillus|E|C4|ZZZZZZZZZZI0000001000000000000000000000004
-2932|Cèdre d'Amérique|Arbres|Feuillus|P|C1-sud,C2|ZZZZZZs00000000000000000000000000000000Ztc000001000000Zj
-2937|Acacia à farine|Arbustes|Arbustes|N|C4|ZZZZZZZZZZxP1w0001000000010002
-2938|Araucaria des montagnes|Arbres|Conifères|ESNB|C4|ZZZZZZZZZZN021147
-2939|Mil des cendres|Graminées|Céréales sauvages|N|C4|ZZZZZZZZZZJ0000200100020000000000000441v000000000000000000000
-2941|Pommier des glaces|Arbres|Ancêtres des cultures|EB|C3,C1-nord|ZZZZ4000000000000000000000000000000000000000000000000000000010000000110000000000000000010000000c2875
-2942|Palmier-radeau|Arbres|Palmiers|EB|C1-sud|ZZZZZZs0020000202
-2943|Riz flottant|Graminées|Céréales sauvages|N|C2|ZZZZZZZZK22K10239
+2928|Abaca|Herbes et fleurs|Herbes et fleurs|es|C4|ZZZZZZZZZZp0360
+2929|Fromager rouge|Arbres|Feuillus|Es|C4|ZZZZZZZZZZp0000001PE
+2930|Jonc épars|Herbes et fleurs|Herbes et fleurs|es|C4|ZZZZZZZZZZp000000c000000100000000000000000000000000001003z
+2931|Paulownia|Arbres|Feuillus|Ers|C4|ZZZZZZZZZZI0000001000000000000000000000004
+2932|Cèdre d'Amérique|Arbres|Feuillus|Pes|C1-sud,C2|ZZZZZZs00000000000000000000000000000000Ztc000001000000Zj
+2933|Balsa|Arbres|Feuillus|es|C1-sud,C2|ZZZZZZs00010000200000ZIc01022Zm
+2934|Arbre à cire du Japon|Arbres|Feuillus|es|C4|ZZZZZZZZZZN2403130012
+2935|Palmier pêche|Arbres|Palmiers|nes|C1-sud|ZZZZZZs0020000202
+2936|Vomiquier de C4|Arbres|Feuillus|res|C4|ZZZZZZZZZZp0202
+2937|Acacia à farine|Arbustes|Arbustes|Nes!|C4|ZZZZZZZZZZxP1w0001000000010002
+2938|Araucaria des montagnes|Arbres|Conifères|ESNB!|C4|ZZZZZZZZZZN021147
+2939|Mil des cendres|Graminées|Céréales sauvages|Nes!|C4|ZZZZZZZZZZJ0000200100020000000000000441v000000000000000000000
+2940|Mélaleuque à papier|Arbres|Feuillus|es|C4|ZZZZZZZZZZp0100h303002000002001du0000100000000000010
+2941|Pommier des glaces|Arbres|Ancêtres des cultures|ENBs!|C3,C1-nord|ZZZZ4000000000000000000000000000000000000000000000000000000010000000110000000000000000010000000c2875
+2942|Palmier-radeau|Arbres|Palmiers|ENBs!|C1-sud|ZZZZZZs0020000202
+2943|Riz flottant|Graminées|Céréales sauvages|Nes!|C2|ZZZZZZZZK22K10239
+2944|Amadouvier-cuir|Champignons|Utiles|es|C3,C1-nord|E0000000000000000000000000000000000000403100000000000100000001ZZe0000000000000000000000000000000000000000000000000000000100000001100000000000000000l2875
+2945|Perlier des maquis|Arbustes|Arbustes|Nes!|C1-nord,C1-sud|ZZZZZZo00ZF220
 2960|Mycène lumineuse|Champignons|Comestibles|ESD|C3,C1-sud,C2,C4,C5,Océanique|0000000100000000h0GZZZZZa01101021000f1222Zhc01022651Z7a00206ZZZJ`;
 
 </script><script>
@@ -7283,7 +7409,7 @@ function surB(f,k,b){const r=[],g=geo(f),v=b.pl?'pousse':'vit',tr=ELEVE.includes
 const PORTE={H:'un Humain',N:'un Nain',G:'un Géant',E:'un Elfe',B:'un Gobelin',O:'un Orc'};
 function noteB(f,k,b){const g=geo(f),p=g?partB(g,b):0,c=f.cadre,oui=[],d=b.dom,V=b.pl?'Pousse ':'Vit ';let s=0;
  if(g){s+=p*.45;if(p>=.03)oui.push(V+(p>=.75?'presque partout dans ':p>=.25?'dans une bonne partie de ':'dans une petite partie de ')+g.ou+'.');else oui.push(`${V}à l'état sauvage ailleurs en ${royB(b)}.`)}
- if(b.pl){s+=(b.ro.includes(PQ[k].toUpperCase())?.4:.1)*(p<.03?.5:1);return{s:g?s:0,oui:g?oui:[]}}
+ if(b.pl){s+=(b.ro.includes(PQ[k].toUpperCase())?.4:.1)*(p<.03&&!(p>0&&b.ro.includes('!'))?.5:1)+(p>0&&b.ro.includes('!')?.36:0)/* plantes inventées pour ce monde */;return{s:g?s:0,oui:g?oui:[]}}
  /* bêtes de mer : seulement au bord de l'eau */
  if(b.mer&&!(c.milieux.some(x=>x=='cote'||x=='ile')||!c.milieux.length&&g&&g.m>g.t*.4))s-=.6;
  if(ELEVE.includes(k))s+=Math.min(.45,d.o?.45:Math.sqrt(d.q)*.6);
