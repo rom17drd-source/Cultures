@@ -3681,7 +3681,11 @@ Oui ; Chacune garde ses lois ; Non : certaines ont moins de droits
 
 !Quotidien|qu|Cuisine|culture
 %Manger
-@a1|De quoi se nourrit-on ?|99||La première réponse est la base des repas.
+@a7|Quelle place tient la cuisine ?|1
+Un besoin, sans plus : On mange pour tenir. {+bande} ; Un plaisir partagé : Le repas est le bon moment de la journée. {+tribu} ; Une fierté : On la défend, et l'on juge celle des autres. ; Un art : Elle a ses maîtres, ses règles et ses recettes. {+etat,urb ~5} ; Un acte sacré : Préparer et manger suivent des règles. ; Un signe de rang : On ne mange pas la même chose en haut et en bas. {+etat,chef}
+@a8|Quels goûts aime-t-on ?|99
+Doux et simple ; Épicé {+trop,aride} ; Fumé {+chasse,froid} ; Aigre et fermenté {+past,froid} ; Salé {+cote,ile} ; Sucré {+medit} ; Amer ; Gras {+froid,past}
+@a1|Sur quoi reposent les repas ?|99||La première réponse est la base des repas.
 De viande {+chasse,past,froid} ; De poisson {+peche,cote,eau} ; De coquillages {+cote} ; De racines et de tubercules {+trop} ; De graines sauvages et de noix {+semi,temp} ; De grain cultivé {+cult =agri} ; De lait {+past =elevage} ; De fruits {+trop,medit} ; De champignons ; D'insectes {+trop,B} ; De légumes de jardin {=agri}
 @a2|Comment prépare-t-on ?|99
 Cru {+froid,O} ; Sur la braise ; Sur des pierres chaudes ; Dans la terre ; Bouilli {~3} ; Au four {=agri} ; Séché ou fumé ; Fermenté ; Frit {~5}
@@ -3695,6 +3699,10 @@ Personne ; Le plus âgé {+N,E,G} ; Les enfants {+B} ; L'invité {+past} ; Le ch
 On ne la connaît pas ; Dans les rites seulement ; Aux fêtes ; Un peu tous les jours {=ferment} ; On la refuse
 >cuisine
 %Habiter
+@b6|Quelle ambiance donnent les bâtiments ?|99|Habitat
+Sobre : Rien de trop, rien qui dépasse. ; Monumentale : Tout rend petit celui qui entre. {+etat} ; Chaleureuse et serrée : On vit les uns contre les autres, autour du feu. {+tribu,bande} ; Colorée et décorée : Aucun mur n'est laissé nu. ; Légère et ouverte : L'air et la lumière passent partout. {+trop,ile} ; Massive et fermée : Murs épais, petites ouvertures. {+mont,aride,N} ; Fondue dans le paysage : De loin, on la voit à peine. {+chasse,E} ; Ordonnée : Lignes droites, mêmes mesures partout. {+etat,urb} ; Foisonnante : Des ajouts sur des ajouts, jamais finis. {+cite,B}
+@b7|Bâtit-on pour durer ?|1|Habitat
+Non, on démonte et on repart {+chasse,past !cult/urb/marc/cite/etat(des bâtiments qu'on démonte chez un peuple installé)} ; Pour quelques saisons {+semi,trop,peche} ; Pour une ou deux vies {+cult} ; Pour toujours {+etat,N} ; On rebâtit toujours à l'identique
 @b1|Reste-t-on au même endroit ?|1|Habitat
 On déplace le camp {+chasse,past !cult/urb/cite(un camp qui bouge chez un peuple installé)} ; Deux ou trois lieux, selon la saison {+semi,peche,past} ; Un village fixe {+cult =village !chasse(un village fixe chez des chasseurs nomades)} ; Un village refait ailleurs au bout de quelques années {+trop,cult =village} ; Une ville {+urb,cite =ville !chasse/past/bande/fam/tribu(une ville pour un si petit peuple, ou un peuple nomade)} ; La maison voyage avec nous {+past,eau ~4}
 @b2|Comment sont placées les maisons ?|1|Habitat
@@ -4053,7 +4061,7 @@ const SPNOM={egalite:'Rangs',roles:'Femmes et hommes',anciens:'Anciens',filiatio
 const SPFAM={'Chasse et pêche':'na','Territoire et déplacement':'na','Guerre et honneur':'gu','Guerre des États':'gu','Hospitalité et échange':'au','Famille et lignée':'fa','Artisanat et savoir-faire':'ex','Savoirs':'ex','Savants et livres':'ex','Corps et caractère':'qu','Nourriture':'qu','Mort et ancêtres':'pa','Temps et mémoire':'ex','Rang et groupes':'so','Rapport à la nature':'na','Champs et villages':'na','Troupeaux et steppe':'na','Mer et grands voyages':'na','Identité':'es','Ville et métiers':'so','État et loi':'ju','Cour et grandes maisons':'so','Peuples sous un empire':'au'};
 /* contradictions : liste=numéro */
 const ALI={'egalite:Égalité stricte':'so_a1=1','egalite:Castes fermées':'so_a1=5','etrangers:Refus':'au_a1=5','etrangers:Accueil chaleureux':'au_a1=1','especes:Aucun contact':'au_c1=1','especes:Des légendes seulement':'au_c1=2','conflit:Le tribunal':'ju_c2=7',"ame:Pas d'âme":'mo_a1=1',"ame:L'âme est dans les os":'mo_a2=3','apres:Renaître selon ses actes':'mo_b3=4','apres:Un jugement':'mo_b4=2','apres:Rien':'mo_b1=1','funerailles:Crémation':'mo_c1=2','funerailles:Exposé aux oiseaux':'mo_c1=4','morale:Un dieu juge':'co_a3=4','punition:Après la mort':'co_b1=8','forme:Voie sans dieu':'di_a1=12','servir:Une lignée':'or_a2=5','servir:Des gens formés':'or_a3=4','servir:Tout le monde':'or_a1=1','filiation:Par la mère':'fa_a1=1','filiation:Par le père':'fa_a1=2','roles:Hommes au premier plan':'so_c2=2','roles:Femmes au premier plan':'so_c2=3'};
-const CONTRE=[['so_a1=1','so_b1=3','tous égaux, mais la servitude est dans l\'ordre des choses'],['so_a1=1','so_a6=4','tous égaux, mais un écart de richesse immense'],['so_a1=1','so_c1=3','tous égaux, sauf entre femmes et hommes'],['so_a1=1','ju_a2=2','tous égaux, mais la règle dépend du rang'],['gu_a1=1','ethos1:Belliqueux','un peuple belliqueux qui évite la guerre'],['gu_a1=1','ethos1:Conquérant','un peuple conquérant qui évite la guerre'],['gu_a1=1','gu_d1=2','on évite la guerre, mais on admire le guerrier'],['gu_d1=5','ethos1:Belliqueux','un peuple belliqueux qui méprise le guerrier'],['au_a1=5','au_a5=5','on chasse l\'étranger, mais il peut rester librement'],['au_a1=5','ethos1:Hospitalier','un peuple hospitalier qui chasse l\'étranger'],['na_c3=4','na_b1=1','on ne tue aucune bête, mais on vit de la chasse'],['na_c3=4','na_b1=2','on ne tue aucune bête, mais on vit de la pêche'],['na_c3=4','qu_a1=1','on ne tue aucune bête, mais on mange de la viande'],['na_c3=4','qu_a1=2','on ne tue aucune bête, mais on mange du poisson'],['na_a2=5','na_a3=3','on épuise le milieu, mais on protège des lieux'],['ec_a4=1','ec_a1=8','aucune réserve chez des cultivateurs'],['ec_c1=1','au_b1=3','presque pas d\'échanges, mais ils règlent les rapports avec les voisins'],['ec_a2=1','ec_e1=4','tout circule, mais on accumule'],['ec_a2=1','so_a6=4','tout circule, mais l\'écart de richesse est immense'],['ec_d3=4','ec_d3=3','prêter pour gagner est permis et interdit'],['so_a1=1','ec_a3=4','tous égaux, mais on ne partage pas la nourriture'],['fa_b3=1','fa_b5=1','les époux choisissent, mais ils sont promis dès l\'enfance'],['fa_b7=5','fa_b2=2','une union qui dure tant que cela va, mais sans séparation possible'],['fa_b7=5','fa_b2=3','une union de quelques saisons, mais sans séparation possible'],['fa_b7=1','fa_b2=1','une union pour la vie, mais on se sépare librement'],['fa_b4=2','fa_b4=3','hors du clan et dans le groupe'],['fa_a1=1','fa_e1=2','la lignée passe par la mère, mais les biens vont aux fils'],['fa_a1=2','fa_e1=3','la lignée passe par le père, mais les biens vont aux filles'],['fa_a1=2','fa_e1=6','la lignée passe par le père, mais on hérite de l\'oncle maternel'],['qu_c1=1','qu_d3=3','on ne cache presque rien, mais la nudité se cache'],['qu_c1=4','qu_d3=1','tout est couvert, mais la nudité est ordinaire'],['ex_a1=6','ex_a2=1','les livres gardent le savoir, mais il ne passe que par la parole'],['ex_a4=1','ethos1:Inventif','un peuple inventif qui refuse la nouveauté'],['ex_a4=1','ethos1:Avide de nouveau','un peuple avide de nouveau qui refuse la nouveauté'],['di_a1=12','di_a4=3','rien à prier, mais un regard qui voit tout'],['di_a1=12','co_a1=1','rien à prier, mais le divin dit ce qui est bien'],['di_a1=7','di_a1=5','un seul dieu et plusieurs dieux'],['di_a1=7','di_a1=6','un seul dieu et un dieu au-dessus des autres'],['di_a4=1','co_a3=4','un sacré indifférent qui voit pourtant la faute'],['di_a4=1','co_a1=1','un sacré indifférent qui dit pourtant ce qui est bien'],['mo_a1=1','mo_b1=2','aucune âme, mais on va ailleurs'],['mo_a1=1','mo_b1=3','aucune âme, mais on revient vivre'],['mo_b1=1','di_a1=2','les morts ne deviennent rien, mais on vénère les ancêtres'],['mo_b1=1','co_b1=8','rien après la mort, mais on y paie ses fautes'],['mo_b1=1','co_b1=12','rien après la mort, mais on y erre'],['mo_c1=2','mo_b1=7','le corps brûlé attend un réveil'],['or_a1=1','or_c4=3','aucun spécialiste, mais un chef de la foi'],['or_d1=1','or_d3=3','on ignore les autres croyances, mais quitter la foi est puni'],['or_b2=1','pr_a2=1','des rites rares, mais chaque jour'],['pr_c2=4','di_a6=1','le montrer est interdit, mais on sait à quoi il ressemble'],['pr_a4=5','co_a2=7','offrir des personnes, quand la souffrance est la faute']];
+const CONTRE=[['qu_b7=4','qu_b3=1','on bâtit pour toujours, mais en branches'],['qu_b7=4','qu_b3=2','on bâtit pour toujours, mais en étoffe'],['qu_b7=4','qu_b3=8','on bâtit pour toujours, mais en neige'],['qu_b6=2','qu_b3=1','des bâtiments monumentaux, mais en branches'],['qu_b6=2','qu_b7=1','des bâtiments monumentaux, mais qu\'on démonte'],['so_a1=1','so_b1=3','tous égaux, mais la servitude est dans l\'ordre des choses'],['so_a1=1','so_a6=4','tous égaux, mais un écart de richesse immense'],['so_a1=1','so_c1=3','tous égaux, sauf entre femmes et hommes'],['so_a1=1','ju_a2=2','tous égaux, mais la règle dépend du rang'],['gu_a1=1','ethos1:Belliqueux','un peuple belliqueux qui évite la guerre'],['gu_a1=1','ethos1:Conquérant','un peuple conquérant qui évite la guerre'],['gu_a1=1','gu_d1=2','on évite la guerre, mais on admire le guerrier'],['gu_d1=5','ethos1:Belliqueux','un peuple belliqueux qui méprise le guerrier'],['au_a1=5','au_a5=5','on chasse l\'étranger, mais il peut rester librement'],['au_a1=5','ethos1:Hospitalier','un peuple hospitalier qui chasse l\'étranger'],['na_c3=4','na_b1=1','on ne tue aucune bête, mais on vit de la chasse'],['na_c3=4','na_b1=2','on ne tue aucune bête, mais on vit de la pêche'],['na_c3=4','qu_a1=1','on ne tue aucune bête, mais on mange de la viande'],['na_c3=4','qu_a1=2','on ne tue aucune bête, mais on mange du poisson'],['na_a2=5','na_a3=3','on épuise le milieu, mais on protège des lieux'],['ec_a4=1','ec_a1=8','aucune réserve chez des cultivateurs'],['ec_c1=1','au_b1=3','presque pas d\'échanges, mais ils règlent les rapports avec les voisins'],['ec_a2=1','ec_e1=4','tout circule, mais on accumule'],['ec_a2=1','so_a6=4','tout circule, mais l\'écart de richesse est immense'],['ec_d3=4','ec_d3=3','prêter pour gagner est permis et interdit'],['so_a1=1','ec_a3=4','tous égaux, mais on ne partage pas la nourriture'],['fa_b3=1','fa_b5=1','les époux choisissent, mais ils sont promis dès l\'enfance'],['fa_b7=5','fa_b2=2','une union qui dure tant que cela va, mais sans séparation possible'],['fa_b7=5','fa_b2=3','une union de quelques saisons, mais sans séparation possible'],['fa_b7=1','fa_b2=1','une union pour la vie, mais on se sépare librement'],['fa_b4=2','fa_b4=3','hors du clan et dans le groupe'],['fa_a1=1','fa_e1=2','la lignée passe par la mère, mais les biens vont aux fils'],['fa_a1=2','fa_e1=3','la lignée passe par le père, mais les biens vont aux filles'],['fa_a1=2','fa_e1=6','la lignée passe par le père, mais on hérite de l\'oncle maternel'],['qu_c1=1','qu_d3=3','on ne cache presque rien, mais la nudité se cache'],['qu_c1=4','qu_d3=1','tout est couvert, mais la nudité est ordinaire'],['ex_a1=6','ex_a2=1','les livres gardent le savoir, mais il ne passe que par la parole'],['ex_a4=1','ethos1:Inventif','un peuple inventif qui refuse la nouveauté'],['ex_a4=1','ethos1:Avide de nouveau','un peuple avide de nouveau qui refuse la nouveauté'],['di_a1=12','di_a4=3','rien à prier, mais un regard qui voit tout'],['di_a1=12','co_a1=1','rien à prier, mais le divin dit ce qui est bien'],['di_a1=7','di_a1=5','un seul dieu et plusieurs dieux'],['di_a1=7','di_a1=6','un seul dieu et un dieu au-dessus des autres'],['di_a4=1','co_a3=4','un sacré indifférent qui voit pourtant la faute'],['di_a4=1','co_a1=1','un sacré indifférent qui dit pourtant ce qui est bien'],['mo_a1=1','mo_b1=2','aucune âme, mais on va ailleurs'],['mo_a1=1','mo_b1=3','aucune âme, mais on revient vivre'],['mo_b1=1','di_a1=2','les morts ne deviennent rien, mais on vénère les ancêtres'],['mo_b1=1','co_b1=8','rien après la mort, mais on y paie ses fautes'],['mo_b1=1','co_b1=12','rien après la mort, mais on y erre'],['mo_c1=2','mo_b1=7','le corps brûlé attend un réveil'],['or_a1=1','or_c4=3','aucun spécialiste, mais un chef de la foi'],['or_d1=1','or_d3=3','on ignore les autres croyances, mais quitter la foi est puni'],['or_b2=1','pr_a2=1','des rites rares, mais chaque jour'],['pr_c2=4','di_a6=1','le montrer est interdit, mais on sait à quoi il ressemble'],['pr_a4=5','co_a2=7','offrir des personnes, quand la souffrance est la faute']];
 /* guerre (gu_a1) / non libres (so_b1) / métiers (so_e1) des cultures prêtes. De mémoire, à vérifier ; « - » : inconnu ou trop débattu */
 const PRETS2=`egypte-ancienne 4/2/4;mesopotamie 4/2/4;vallee-de-l-indus -/-/4;minoens -/-/4;cucuteni-trypillia -/-/2;catal-hoyuk -/-/2;natoufiens -/-/1;magdaleniens -/-/1;grecs 4/3/4;spartiates 4/3/3;romains 5/3/4;etrusques 4/3/4;celtes 4/2/3;vikings 4/2/2;scythes 4/2/3;mongols 5/2/2;perses-achemenides 5/2/4;nabateens 2/2/3;garamantes 3/2/3;aksoum-et-ethiopie 4/2/3;mali-et-songhai 5/3/4;benin-et-yoruba 4/2/4;grand-zimbabwe -/-/3;dogon 2/-/3;san 1/1/1;maasai 4/1/2;himba 2/-/1;chine-imperiale 4/2/4;japon-feodal 4/2/4;jomon -/-/2;ainous 3/2/1;inde-classique 4/2/4;khmers 5/3/4;na-du-yunnan 2/2/2;toraja 3/2/2;kalash 2/-/2;sames 1/1/1;tchouktches-et-peuples-de-siberie 3/2/1;inuits 2/1/1;haidas-et-voisins 4/2/2;iroquois 4/2/1;lakotas 4/1/1;hopi-et-pueblos 2/1/2;cahokia -/-/3;mayas 4/2/4;azteques 5/2/4;incas 5/2/4;caral -/-/3;moche 4/-/4;chachapoyas 3/-/2;tupi-guaranis 4/2/1;polynesiens 4/2/3;maoris 4/2/2;rapa-nui 3/2/2;trobriandais 3/1/2;aborigenes-d-australie 3/1/1;guanches 3/-/2;byzantins 4/2/4;ottomans 5/2/4;venise 4/2/4;islande-medievale 3/2/2;cosaques 4/-/2;pheniciens-et-carthage 4/2/4;hittites 5/2/4;assyriens 5/2/4;hebreux 4/2/3;koush-et-meroe 4/2/4;touaregs 4/2/3;akan 4/2/4;kongo 4/2/3;zoulous 5/2/2;swahili 2/3/4;pygmees-aka-et-mbuti 1/1/1;arabes-abbassides 4/2/4;germains 4/2/2;slaves-et-rus 4/2/3;france-medievale 4/2/4;tibetains 3/2/3;coree-de-joseon 2/3/4;vietnamiens 4/2/4;javanais 4/2/4;ifugao 3/2/2;papous 4/1/2;fidjiens 4/2/2;micronesiens 3/1/2;olmeques -/-/3;teotihuacan -/-/4;muiscas 4/2/3;mapuches 4/2/2;yanomami 3/1/1;navajos 3/2/2;comanches 4/2/1;gravettiens -/-/1;batisseurs-de-megalithes -/-/2;hauts-elfes 2/1/4;elfes-sylvains 2/1/2;elfes-mers 2/1/4;gnomes 1/1/3;nains-montagnes 2/1/4;hobbits 1/1/2;nains-collines 2/1/3;royaume-chevaliers 4/2/4;cavaliers-plaines 4/1/2;gens-du-nord 4/2/2;nomades-desert 3/1/2;clans-orcs 4/2/2;orcs-chasseurs 3/1/1;gobelins-bricoleurs 1/1/4;gobelins-grottes 2/1/1;geants-glaces 1/1/1;geants-collines 2/1/2`;
 /* ce que dit déjà le mode de vie */
@@ -4063,7 +4071,7 @@ const MODE_NA={chasse:'na_b1=1,3 qu_b1=1',peche:'na_b1=2,3',semi:'na_b1=3,1 qu_b
 /* Le tri du 26/12, 23 h (Romain : « trop détaillé… pas assez de place à la souplesse », puis « Oui ok »).
    Le culturel reste une question : ce qu'un peuple trouve normal, attend ou refuse. Ce qui résulte des circonstances revient à la simulation.
    Les questions absentes d'ici ne s'affichent plus ; pouvoir.js et arbres.js les gardent pour relire les anciennes fiches. */
-const GARDEES='po_a1 po_b1 po_b2 po_b3 po_c8 po_d1 po_e1 po_e3 po_f1 po_g1 po_h4 po_m6 po_n1 es_a1 es_a2 es_a3 so_a1 so_a2 so_a3 so_b1 so_c1 so_c2 so_d1 so_e4 ju_a1 ju_a2 ju_a3 ju_b1 ju_b3 ju_d1 ju_d4 fa_a1 fa_b1 fa_b2 fa_b3 fa_b4 fa_c1 fa_d1 fa_e1 ec_a1 ec_a3 ec_b2 ec_c1 ec_d3 ec_e1 gu_a1 gu_a2 gu_b1 gu_c1 gu_c2 gu_c4 gu_d1 au_a1 au_a5 au_b2 au_b3 au_c2 au_c4 qu_a3 qu_a5 qu_a6 qu_c1 qu_c3 qu_d4 qu_d5 na_a1 na_a2 na_a3 na_c1 na_c3 na_d1 na_d2 ex_a1 ex_a3 ex_a4 ex_b1 ex_b3 ex_c3 ex_d4 pa_a3 pa_a4 pa_a5 pa_b1 pa_b3 pa_d2 pa_d3 pa_d5 pa_d6 di_a1 di_a2 di_a3 di_a4 di_a5 di_b1 di_b3 di_c1 mo_a1 mo_a2 mo_b1 mo_b2 mo_b3 mo_b4 mo_b5 mo_c1 co_a1 co_a2 co_a3 co_b1 co_b3 co_b4 or_a1 or_a2 or_a3 or_b1 or_b3 or_b5 or_d1 or_d2 re_n1 pr_a3 pr_a4 pr_a5 pr_b2 pr_c2'.split(' ');
+const GARDEES='po_a1 po_b1 po_b2 po_b3 po_c8 po_d1 po_e1 po_e3 po_f1 po_g1 po_h4 po_m6 po_n1 es_a1 es_a2 es_a3 so_a1 so_a2 so_a3 so_b1 so_c1 so_c2 so_d1 so_e4 ju_a1 ju_a2 ju_a3 ju_b1 ju_b3 ju_d1 ju_d4 fa_a1 fa_b1 fa_b2 fa_b3 fa_b4 fa_c1 fa_d1 fa_e1 ec_a1 ec_a3 ec_b2 ec_c1 ec_d3 ec_e1 gu_a1 gu_a2 gu_b1 gu_c1 gu_c2 gu_c4 gu_d1 au_a1 au_a5 au_b2 au_b3 au_c2 au_c4 qu_a7 qu_a8 qu_a1 qu_a3 qu_a5 qu_a6 qu_b6 qu_b3 qu_b7 qu_c1 qu_c3 qu_d4 qu_d5 na_a1 na_a2 na_a3 na_c1 na_c3 na_d1 na_d2 ex_a1 ex_a3 ex_a4 ex_b1 ex_b3 ex_c3 ex_d4 pa_a3 pa_a4 pa_a5 pa_b1 pa_b3 pa_d2 pa_d3 pa_d5 pa_d6 di_a1 di_a2 di_a3 di_a4 di_a5 di_b1 di_b3 di_c1 mo_a1 mo_a2 mo_b1 mo_b2 mo_b3 mo_b4 mo_b5 mo_c1 co_a1 co_a2 co_a3 co_b1 co_b3 co_b4 or_a1 or_a2 or_a3 or_b1 or_b3 or_b5 or_d1 or_d2 re_n1 pr_a3 pr_a4 pr_a5 pr_b2 pr_c2'.split(' ');
 /* une seule réponse ; partout ailleurs, plusieurs */
 const UNE='po_a1 po_b1 po_f1 po_m6 so_a1 so_b1 so_c1 so_c2 gu_a1 fa_b1 mo_a1 or_a1 di_a4'.split(' ');
 const NEUVES=[
@@ -5709,8 +5717,9 @@ meprise|Que méprise-t-on le plus ?
 groupe|Le groupe ou l'individu ?
 risque|La prudence ou le risque ?
 regles|Des règles strictes ou souples ?
-cuisine|Que mange-t-on, et comment ?
-habitat|Où et comment habite-t-on ?
+cuisine|Quels plats ou habitudes à table les distinguent ?
+qu_b3|En quoi bâtit-on ?
+habitat|Quelles constructions les distinguent ?
 parure|Comment s'habille-t-on et se pare-t-on ?
 corps|Quel rapport a-t-on au corps ?
 animaux|Que vit-on avec les animaux ?
@@ -5814,7 +5823,8 @@ un État qui organise/le repli sur soi
 un État qui organise/un peuple qui se serre les coudes
 le commerce/le repli sur soi
 l'enfant accueilli par tous/l'enfant encore fragile
-un monde plein d'esprits/la raison plutôt que le divin`.split('\n').map(l=>l.split('/'));
+un monde plein d'esprits/la raison plutôt que le divin
+bâtir pour rester/bâtir léger`.split('\n').map(l=>l.split('/'));
 /* 27/12, 23 h 29 (« Améliore ») : religions, naissance, deuil. « nom|… » complète la logique du même nom ou en ouvre une.
    liste:Réponse+Réponse ; @mode, @taille, @milieux, @periode : le cadre compte comme une réponse. */
 const LOGIQUES2=`la vie de chasse et de marche|@mode:chasse+semi;puissances:Le seigneur aux animaux+La grande bête+Le prédateur;rites:Transe dansée+Lecture des os;temps:Premier gibier de l'année;interdits:Un animal+Un nom;principes:La bête consent+Parenté des vivants;especes_o:Animaux changés+Frères séparés;lieux:Grotte+Rocher étrange;objets:Os gravé+Crâne;specialistes:Chaman|pa_d2=1 pa_d5=2,3 pa_a3=4 pa_a5=4 pa_b1=4 ec_b2=2
@@ -5869,7 +5879,49 @@ un deuil bien réglé|regles:Strictes|pa_d2=3 pa_d3=4,5,6 pa_d5=2 qu_c3=8 es_a2=
 un temps qui tourne|temps:Solstices+Cycle long;principes:Le monde se répète;rites:Renouvellement du monde|ex_b3=1 es_a3=2 di_c1=2 mo_b1=3 mo_b3=1,2 pa_d5=4
 une fin attendue|temps:Temps annoncé;principes:La fin approche;specialistes:Prophète|di_c1=3 ex_b3=2 mo_b1=7 di_b3=4
 l'équilibre du monde|puissances:Les jumeaux;monde:Deux mondes en miroir;origine:Né d'un œuf;principes:Une lutte éternelle+La mesure;rites:Renouvellement du monde|di_a1=4,8,10 di_b3=3 di_c1=4 co_a1=3 co_a2=5 co_b1=4 pr_a3=9 pr_b2=4
-on répond de ses actes|puissances:La justice;principes:Sauvé par les actes|mo_b2=7 mo_b4=2 co_a2=1,7 co_b1=8,9 co_b3=2,4 co_b4=2,6 di_a5=4 ju_d4=1`;
+on répond de ses actes|puissances:La justice;principes:Sauvé par les actes|mo_b2=7 mo_b4=2 co_a2=1,7 co_b1=8,9 co_b3=2,4 co_b4=2,6 di_a5=4 ju_d4=1
+une société d'égaux||qu_a7=2 qu_b6=3
+la naissance décide||qu_a7=6 qu_b6=2
+un État qui organise||qu_a7=4,6 qu_b6=2,8 qu_b7=4
+un souverain au-dessus des hommes||qu_b6=2 qu_b7=4
+la vie de chasse et de marche||qu_a7=1 qu_a8=1,3 qu_b6=3,7 qu_b7=1
+la vie aux champs||qu_a7=2 qu_a8=1 qu_b7=3
+la vie des troupeaux||qu_a8=4,8 qu_b6=3,5 qu_b7=1
+le commerce||qu_a7=3,4 qu_a8=2 qu_b6=4,9
+le sacré au centre||qu_a7=5 qu_b6=2 qu_b7=4
+l'honneur des armes||qu_a7=1 qu_b6=6
+le respect des anciens||qu_a7=3 qu_b7=5
+les ancêtres présents||qu_a7=3 qu_b7=5
+la pureté||qu_a7=5 qu_a8=1 qu_b6=1
+la retenue||qu_a7=4 qu_a8=1 qu_b6=1,8
+la chaleur et la fête||qu_a7=2,3 qu_a8=2,6 qu_b6=3,4
+l'accueil des autres||qu_a7=2,3
+le goût du nouveau||qu_a7=4 qu_b6=9
+les gens de métier||qu_a7=4 qu_b6=4 qu_b7=4
+un monde plein d'esprits||qu_b6=7
+ménager la nature||qu_b6=7 qu_b7=2
+la vie austère||qu_a7=1 qu_a8=1 qu_b6=1
+la vie au bord de l'eau||qu_a8=5 qu_b6=5
+un pays froid||qu_a8=3,8 qu_b6=3,6
+un pays sec||qu_a8=2 qu_b6=6
+un pays de montagne||qu_b6=6
+un pays de forêt||qu_b6=7 qu_b7=2
+une cité de citoyens||qu_b6=8 qu_b7=4
+un État qui organise||qu_b3=6,7
+un souverain au-dessus des hommes||qu_b3=7
+une cité de citoyens||qu_b3=6,7
+le commerce||qu_b3=4,6
+la vie de chasse et de marche||qu_b3=1,2
+la vie des troupeaux||qu_b3=2
+la vie aux champs||qu_b3=4,5
+un pays froid||qu_b3=2,8
+un pays sec||qu_b3=5
+un pays de forêt||qu_b3=4,1
+un pays de montagne||qu_b3=7,9
+la vie au bord de l'eau||qu_b3=10,4 qu_b7=2,3
+bâtir pour rester||qu_b7=4 qu_b3=6,7,9 qu_b6=2,6,8
+bâtir léger||qu_b7=1,2 qu_b3=1,2,10 qu_b6=5,7
+bâtir chaque génération||qu_b7=3,5 qu_b3=4,5`;
 for(const x of LOGIQUES2.split('\n')){const[n,a,b]=x.split('|'),l=[...a?a.split(';').flatMap(y=>{const i=y.indexOf(':');return y.slice(i+1).split('+').map(z=>y.slice(0,i+1)+z)}):[],...b?b.split(' ').flatMap(y=>{const[q,v]=y.split('=');return v.split(',').map(i=>q+'='+i)}):[]],o=LOGIQUES.find(y=>y.n==n);if(o)o.l.push(...l);else LOGIQUES.push({n,l})}
 
 </script><script>
@@ -5965,6 +6017,8 @@ const TITRE={},OLDK=[...Object.keys(VERS),'traditions'],VO=['mariage',...Object.
  for(let i=CONTRAIRES.length;i--;)if(CONTRAIRES[i][0]==CONTRAIRES[i][1])CONTRAIRES.splice(i,1);
  for(const c of CROISEES)for(const i of[0,1])c[i]=nom(c[i]);
  for(const k of[...ORD.culture,...ORD.religion])if(MEC(k)&&(!PO(k)||k=='po_c8'||k=='po_h4')&&CH[k].max>1)for(const o of CH[k].ops)if(/^(Rien|Aucune?|Non|Personne|Tout le monde|À rien|De rien|Très peu|On ne paie pas|Peu importe|Oui|On ne peut pas|La question n'a pas de sens|Jamais)\b(?! les petits|, par choix)/.test(o.n))SEULS.push(k+':'+o.n)}
+/* listes de détails : autant de réponses qu'on veut ; seuls les trois principes et la légitimité restent limités */
+for(const k in CH)if(CH[k].max>1&&k!='principes'&&k!='po_d1')CH[k].max=99;
 const DB=Object.fromEntries(Object.entries(DOUBLONS).map(([x,v])=>[x.slice(0,x.indexOf(':')+1)+slug(x.slice(x.indexOf(':')+1)),v]));
 const RT=new Set(Object.entries(RETIREES).flatMap(([k,l])=>l.split('|').map(n=>k+':'+slug(n))));
 /* « a1:2,3 & b1:!1 / c1:+ » */
@@ -6430,7 +6484,7 @@ function conseiller(f,k){const V=[];for(const q in f.choix)if(q!=k&&CH[q]&&eta(f
   for(const[b,why]of KC[id]||[]){const j=b.indexOf(':'),q=b.slice(0,j),y=q!=k&&(f.choix[q]||[]).find(z=>z.id==b.slice(j+1));if(y)non.push('Contredit « '+y.n+' » : '+why+'.')}non.push(...croise(f,k,o.id));if(jumeau&&f.choix[jumeau]?.[0]?.id==o.id)non.push('Déjà choisi à l\'autre question.');
   const l=L.filter(x=>x.s.has(id)).sort((x,y)=>force(y.p)-force(x.p));let s=l.reduce((t,x)=>t+force(x.p),0),oui=[];s-=.7*LOGI.reduce((t,x)=>x.s.has(id)?Math.max(t,contre[x.n]||0):t,0);
   if(l.length){const p=[...new Set(l.flatMap(x=>[...x.p].sort((v,w)=>PRES[v[0]]-PRES[w[0]]).map(v=>v[1])))].slice(0,2);oui.push('Va avec '+p.map(x=>'« '+x+' »').join(' et ')+' : '+l[0].n+'.')}
-  if(a.nat.length){s+=Math.min(1.4,a.nat.reduce((t,x)=>t+(ESP[x]?.4:.7),0));oui.push('Naturel pour ton cadre : '+liste(a.nat).map(x=>x.replace(/ \(.*/,'')).join(', ').toLowerCase()+'.')}
+  if(a.nat.length){s+=Math.min(1.4,a.nat.reduce((t,x)=>t+(ESP[x]?.4:.7),0));oui.push('Naturel pour ton cadre : '+liste(a.nat).map(x=>(x=x.replace(/ \(.*/,''),x=='État'?x:x.toLowerCase())).join(', ')+'.')}
   if(sait&&W&&M.length>14){const h=M.filter(x=>x.s.has(id)),p=h.reduce((t,x)=>t+x.w,0)/W,b=h.length/M.length;s+=Math.max(0,p*1.2+(p-b)*2);const r=h.filter(x=>x.m.reel&&x.e>=(V.length<4?1:2)).sort((x,y)=>y.e-x.e).slice(0,2).map(x=>x.m.nom);if(r.length&&(p>.12||p>b*1.3))oui.push('Sur Terre, peuples proches : '.replace('peuples',f.type=='religion'?'croyances':'peuples')+r.join(', ')+'.')}
   return{o,s:non.length?-1:s,oui,non,i}})}
 /* l'ordre se fixe à l'arrivée sur la question : rien ne bouge sous le doigt */
