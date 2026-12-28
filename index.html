@@ -3648,7 +3648,7 @@ On le comprend {+B,bande} ; On se moque de lui ; On le tient à l'écart ; On le
 !Les autres|au|Voisins et autres espèces|culture
 %L'étranger
 @a1|Quand un inconnu arrive ?|1
-On l'accueille aussitôt {+past,aride,tribu} ; On l'observe, puis on l'accueille {+bande} ; On le salue de loin {+E} ; On s'en méfie {+N,cult} ; On le chasse ; On se cache {+B,bande} ; On le met à l'épreuve {+O}
+On l'accueille aussitôt {+past,aride,tribu} ; On l'observe, puis on l'accueille {+bande} ; On le salue de loin {+E} ; On s'en méfie {+N,cult} ; On le chasse ; On se cache {+B,bande} ; On le met à l'épreuve {+O} ; On l'adopte : S'il le veut, il reste et devient l'un des nôtres. {+B,tribu} ; On le laisse passer, pas rester
 @a2|À quoi a-t-il droit ?|99|||a1:!5
 À manger et à boire ; À un toit ; À la protection de son hôte ; À un cadeau ; À la justice, comme tous {~5} ; À un temps limité ; À rien
 @a3|Où dort-il ?|1|||a1:!5
@@ -4042,7 +4042,7 @@ Chaque lieu a ses façons {+bande,tribu} ; Des liens, sans chef ; Un chef au-des
 @d1|Que pense-t-on des autres croyances ?|1|Croyances (catégories)
 On ignore qu'il y en a {+bande} ; Elles sont vraies, chez les autres {+tribu,cite} ; Ce sont les mêmes puissances, sous d'autres noms {+etat ~4} ; Elles sont intéressantes ; Elles se trompent {~5} ; Elles souillent {~4}
 @d2|Que fait-on ?|99|Croyances (catégories)||d1:!1
-Rien : chacun les siennes ; On adopte leurs dieux et leurs rites ; On convainc {~5} ; On force {+etat ~6} ; On fait payer {+etat =etat ~7} ; On débat {~5} ; On poursuit ceux qui croient autrement {+etat ~6} ; On fait la guerre pour elle {~6} ; On cache la sienne ; On garde ses rites pour soi ; On cherche les tièdes parmi les siens {~6}
+Rien : chacun les siennes ; On adopte leurs dieux et leurs rites ; On convainc {~5} ; On force {+etat ~6} ; On fait payer {+etat =etat ~7} ; On débat {~5} ; On poursuit ceux qui croient autrement {+etat ~6} ; On fait la guerre pour elle {~6} ; On cache la sienne ; On garde ses rites pour soi ; On cherche les tièdes parmi les siens {~6} ; On n'en connaît pas d'autre {+bande} ; On y voit les mêmes puissances, sous d'autres noms {+etat,cite}
 @d3|Peut-on quitter la foi ?|1|Croyances (catégories)
 Oui ; C'est mal vu ; C'est puni {~6} ; C'est impensable {+bande,tribu}
 %Les spécificités
@@ -7218,6 +7218,12 @@ const PORTES={pt_e1:['es_sp','so_sp','po_sp','ju_sp','fa_sp','ec_sp','gu_sp','au
 for(const g in PORTES)PORTES[g].forEach((k,i)=>{CH[k].si=g+':'+(i+1);PORTE_DE[k]=g});
 /* les spécificités suivent la question qui les ouvre */
 for(const[t,g]of[['culture','pt_e1'],['religion','pr_e1']]){const l=PORTES[g].filter(k=>k.endsWith('_sp')),o=ORD[t]=ORD[t].filter(k=>!l.includes(k));if(t=='culture')o.splice(o.indexOf(g)+1,0,...l);else o.push(...l)}
+/* questions qu'on ne pose plus (28/12, 18 h 43) : dites par le lieu, ou déjà dites ailleurs. Une réponse déjà donnée reste ; la vue par listes les montre encore */
+const RETQ=new Set('qu_a1 qu_b3 qu_b7 na_c3 na_d1 na_d2 ex_b3 ex_d4 ec_b2 ju_a2 gu_d1 po_c8 au_a5 pr_a3 pr_b2 or_d1'.split(' ')),
+ /* détails posés seulement si leur domaine est coché */
+ SOUS={pa_a4:'pa_e1:1',pa_a5:'pa_e1:1',pa_d2:'pa_e1:4',pa_d3:'pa_e1:4',pa_d5:'pa_e1:4',qu_a5:'qu_e1:1',qu_d4:'qu_e1:4',ex_d1:'ex_e1:4'};
+const fermee=(f,k)=>{if(CLASS||P_(f))return false;if(RETQ.has(k)||k=='pa_d6'&&(f.liens||[]).length>0)return true;const s=SOUS[k];if(!s)return false;const[g,n]=s.split(':');return!NUM(f,g).includes(+n)};
+for(const k of['qu_a5','qu_d4','ex_d1']){const o=ORD.culture,g=SOUS[k].split(':')[0];o.splice(o.indexOf(k),1);o.splice(o.indexOf(g)+1,0,k)}
 /* fiches et modèles déjà remplis : chaque liste qui a des réponses ouvre son domaine */
 const portes=ch=>{for(const g in PORTES){const l=PORTES[g].map((k,i)=>ch[k]?.length?i+1:0).filter(Boolean);if(l.length)repond(ch,g+'='+l,'')}return ch};
 const DB=Object.fromEntries(Object.entries(DOUBLONS).map(([x,v])=>[x.slice(0,x.indexOf(':')+1)+slug(x.slice(x.indexOf(':')+1)),v]));
@@ -7228,7 +7234,7 @@ const VI=Object.fromEntries(Object.entries(VERS).map(([k,m])=>[k,Object.fromEntr
 const OLD=Object.fromEntries(Object.entries({...VIEUX}).map(([n,x])=>[slug(n),x])),OLDR=Object.fromEntries(Object.entries(LIENS).map(([n,x])=>[slug(n),x])),SPE=new Set(CH.po_sp.ops.map(o=>o.id));
 /* numéro d'une réponse dans sa question (0 : réponse ajoutée par Romain), et questions ouvertes */
 const NUM=(f,k)=>(f.choix[k]||[]).map(s=>CH[CH[k].src].ops.findIndex(o=>o.id==s.id)+1);
-function pose(f,k){if(PORTE_DE[k]&&(CLASS||P_(f)))return true;if(CH[k].si)return ouvre(f,k);if(!PO(k)||k=='po_sp')return true;const loc=k.startsWith('lo_'),q=k.slice(3),v=x=>NUM(f,(loc?'lo_':'po_')+x),a=(x,...n)=>v(x).some(y=>n.includes(y));
+function pose(f,k){if(fermee(f,k))return false;if(PORTE_DE[k]&&(CLASS||P_(f)))return true;if(CH[k].si)return ouvre(f,k);if(!PO(k)||k=='po_sp')return true;const loc=k.startsWith('lo_'),q=k.slice(3),v=x=>NUM(f,(loc?'lo_':'po_')+x),a=(x,...n)=>v(x).some(y=>n.includes(y));
  if(loc&&!(NUM(f,'po_k5')[0]==2&&pose(f,'po_k5')))return false;const jam=!loc&&a('a1',1),tous=a('b1',5),l=q[0];
  if(jam&&!/^(a[134]|g\d|j3|n1|o\d)$/.test(q))return false;if(tous&&(l=='e'||l=='f'||q=='h4'||q=='m6'||q=='b5'||q=='j1'||q=='j2'))return false;
  switch(q){case'b2':return a('b1',1,2,6);case'b3':return a('b1',3,4,5,6);case'b4':return a('b1',2,3,4,5,6);case'e2':case'e3':return a('e1',2);case'e4':case'e5':return a('e1',6,7,8,9,10);case'e6':return a('e1',12,13);case'e7':return a('e1',2,5,14);case'f2':return a('f1',1,2,3);case'i2':return v('i1').some(x=>x!=1);case'j2':return !a('f1',7)||v('j1').some(x=>x!=1);case'n2':return a('a1',4)}
@@ -7309,7 +7315,7 @@ ORD.ensemble=[...ORD.trait,...ORD.culture,...ORD.religion];
 const ord=f=>ORD[f.type=='piece'?f.nature:f.type],P_=f=>f.type=='piece',TYP=f=>P_(f)?(f.nature=='trait'?'Trait':'Ensemble'):f.type=='religion'?'Religion':'Culture',CL=f=>P_(f)?'pce':f.type=='religion'?'rel':'';
 /* vue essentielle : une dizaine de listes ; une liste déjà remplie reste toujours visible */
 const ESS={culture:['ethos1','admire','so_a1','so_c1','po_a1','po_b1','po_b2','po_b3','po_d1','po_e1','po_f1','ju_b1','fa_a1','fa_b1','fa_c1','ec_c1','gu_a1','au_a1','na_a1','qu_e1','cuisine','habitat','pa_e1','deuil'],religion:['di_a1','puissances','di_a4','origine','mo_b1','mo_c1','co_a1','co_b1','or_a1','specialistes','or_b1','pr_e1','rites','interdits','principes']};
-const ess=f=>!P_(f)&&f.vue!='tout',possibles=f=>ess(f)?ord(f).filter(k=>ESS[f.type].includes(k)||f.choix[k]?.length):ord(f),ouvertes=(f,l)=>l.filter(k=>pose(f,k)||f.choix[k]?.length),visibles=f=>ouvertes(f,possibles(f)),dansT=(f,s)=>s=='Essentiel'?possibles(f):ord(f).filter(k=>CH[k].sec==s),dans=(f,s)=>ouvertes(f,dansT(f,s));
+const ess=f=>!P_(f)&&f.vue!='tout',possibles=f=>ess(f)?ord(f).filter(k=>ESS[f.type].includes(k)||f.choix[k]?.length):ord(f),ouvertes=(f,l)=>l.filter(k=>pose(f,k)||f.choix[k]?.length&&!(RETQ.has(k)&&fermee(f,k)&&f.choix[k].every(s=>s.mo))),visibles=f=>ouvertes(f,possibles(f)),dansT=(f,s)=>s=='Essentiel'?possibles(f):ord(f).filter(k=>CH[k].sec==s),dans=(f,s)=>ouvertes(f,dansT(f,s));
 const secs=f=>['Cadre',...ess(f)?['Essentiel']:new Set(ord(f).map(k=>CH[k].sec)),'Bilan'];
 /* code de la fiche : tiré de son identifiant, il ne change jamais et ne sert qu'une fois */
 const code=f=>{let h=2166136261,g=5381;for(const c of f.souche||f.id){h=Math.imul(h^c.charCodeAt(0),16777619);g=Math.imul(g,33)^c.charCodeAt(0)}h=(h^h>>>13)>>>0;g>>>=0;const A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let t='';for(let i=0;i<5;i++)t+=A[(i<3?h>>>i*5:g>>>i*5)&31];return(P_(f)?'P':f.type=='religion'?'R':'C')+'-'+t};
@@ -7352,7 +7358,7 @@ function avis(f,k,o){const c=f.cadre,t=[c.espece,...c.milieux,c.mode,c.taille].f
  const m=c.precis&&!P_(f)?o.acq.filter(a=>!c.acquis.includes(a)):[];return{nat,sur,manque:m}}
 function alertes(f,k,s){const o=brut(k,s.id),r=[];if(o){const a=avis(f,k,o);r.push(...a.sur);if(a.manque.length)r.push('Acquis absent du cadre : '+liste(a.manque).join(', ')+'.')}
  for(const[b,why]of KC[k+':'+s.id]||[]){const i=b.indexOf(':'),kk=b.slice(0,i);const y=(f.choix[kk]||[]).find(z=>z.id==b.slice(i+1));if(y)r.push('Contredit « '+y.n+' » ('+CH[kk].lab+') : '+why+'.')}
- if(!pose(f,k)&&!PORTE_DE[k])r.push('Cette question ne se pose plus avec tes autres réponses.');
+ if(!pose(f,k)&&!PORTE_DE[k]&&!fermee(f,k))r.push('Cette question ne se pose plus avec tes autres réponses.');
  if(SEUL.has(k+':'+s.id)&&f.choix[k].length>1)r.push('Va mal avec les autres choix de cette liste.');
  if(k=='ethos2'&&f.choix.ethos1?.[0]?.id==s.id)r.push('Identique à l\'ethos principal.');r.push(...croise(f,k,s.id));return r}
 function cadreAvis(f){const c=f.cadre,r=[];if(c.espece&&c.region&&!CHEZ[c.espece].includes(c.region))r.push(`Les ${ESP[c.espece]} vivent au départ en ${CHEZ[c.espece].map(x=>REG[x]).join(' et ')} : il faudra une migration pour les amener ici.`);
@@ -7604,7 +7610,7 @@ const deModele=m=>{const f={type:m.type,nom:m.nom,resume:m.resume,etat:'brouillo
  for(const k in m.c)f.choix[k]=m.c[k].split(';').map(x=>{const[n,note]=x.split('>>'),o=brut(k,slug(n));return{id:slug(n),n:o?.n||n,t:o?.d||'',dom:domaine(k,o),...(note?{note}:{})}});
  const q=TOUT[m.id];if(q){const n=f.choix.decide?.[0]?.note;delete f.choix.po_b1;for(const k in f.choix)if(PO(k)&&k!='po_sp')delete f.choix[k];const g=f.choix.decide?.[0];if(g&&SPE.has(g.id))(f.choix.po_sp??=[]).push(g);if(g?.id=='un-roi-de-guerre-elu-sur-le-pavois')(f.choix.po_sp??=[]).push({id:'eleve-sur-un-bouclier',n:'Élevé sur un bouclier',t:'On le soulève, on pourra le lâcher.',dom:'Organisation'});delete f.choix.decide;repond(f.choix,q,'po_',n)}
  versArbre(f.choix);if(f.type=='culture'){if(TOUT2[m.id])repond(f.choix,TOUT2[m.id],'');if(MODE_NA[f.cadre.mode])0}const r=f.type=='culture'&&m.avec&&MODELES.find(x=>x.id==m.avec)?.c.pouvoir;if(r){const v=OLDR[slug(r.split('>>')[0])];if(v)repond(f.choix,v)}
- retire(f.choix);if(f.type!='piece')portes(f.choix);return f};
+ retire(f.choix);if(f.type!='piece'){portes(f.choix);for(const k of RETQ)delete f.choix[k]}return f};
 const TOUT2=Object.fromEntries(PRETS2.split(';').map(l=>{const[n,v]=l.split(' ');return[MODELES.some(m=>m.id=='reel-'+n)?'reel-'+n:n,v.split('/').map((x,i)=>x!='-'&&['gu_a1','so_b1','so_e1'][i]+'='+x).map(x=>x&&tri(x)).filter(Boolean).join(' ')]}));
 const TOUT=Object.fromEntries(PRETS.trim().split('\n').map(l=>{const[n,a,...x]=l.split(' ');return[MODELES.some(m=>m.id=='reel-'+n)?'reel-'+n:n,a.split('/').map((v,i)=>v!='-'&&['a1','b1','b2','b3','d1','e1','f1','h3'][i]+'='+v).filter(Boolean).concat(x).join(' ')].map((x,i)=>i?tri(x,'po_'):x)}));
 const prise=id=>Object.values(F).find(f=>f.modele==id);
