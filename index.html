@@ -7307,44 +7307,44 @@ const FAMST=[['Savoir',{inv:['Invention','Fréquence des nouveautés'],emp:['Emp
  ['Religion',{fer:['Ferveur','Force de la croyance'],cnv:['Conversion','Vitesse à laquelle la croyance se répand'],tol:['Tolérance','Place laissée aux autres croyances']}]];
 /* part de l'espèce, en %. « * » : valeur déjà validée par Romain (chapitres 11, 13 et 17, et habitat groupé). Les autres suivent la même règle : un point d'écart de tempérament vaut 1 %. « = » : la simulation le calcule déjà par le corps et le rythme de vie. */
 const ESPST={ordre:'HNGEBO',inv:'* -5 -10 -5 15 -10 5',emp:'* 1 -7 -6 3 -8 7',tra:'* 5 15 5 10 -5 -5',nou:'=',res:'5 15 5 10 -5 -5',com:'4 -6 -7 -2 -8 7',art:'3 10 1 3 0 0',vil:'* 3 -12 2 -5 -8 10',exp:'0 -20 5 -3 10 18',nav:'0 -8 1 1 11 9',mil:'3 8 10 13 8 -8',bel:'0 10 -17 -2 8 3',pui:'0 8 16 0 -10 15',rst:'0 17 -2 3 0 0',aut:'5 8 5 3 -5 0',sta:'1 -1 13 5 0 -8',pre:'0 0 0 0 0 0',coh:'5 -5 -8 -5 -8 8',nat:'=',san:'=',all:'2 -4 3 -4 -13 7',acc:'3 -4 -1 -1 -7 6',ass:'3 -9 -13 -1 -9 9',fer:'* 5 15 5 10 -5 -5',cnv:'* -5 -10 -5 15 -10 5',tol:'0 -5 0 5 -8 5'};
-const EFFETS=`ethos1|1 coh+15 res+5 inv-5;2 pui+10 bel+15 pre+5 com-10;3 tra+10 inv+5 pui-10;4 sta+10 art+5 res+5 inv-5;5 exp+10 bel+5 inv+5 sta-5;6 res+15 sta+5 exp-5;7 acc+15 all+10 rst-5;8 rst+15 ass-10 com-10 acc-10;9 coh+10 sta+5 aut-15;10 aut+15 sta+5 coh-5 inv-5;11 art+15 nou+5 pre-5;12 coh+10 pre+5 res-10;13 fer+15 coh+5 inv-5;14 com+15 emp+5 pui-5 coh-5;15 exp+15 emp+5 vil-15;16 tra+15 coh+5 inv-10;17 pui+10 rst+5 all-10;18 mil+15 coh+5 nou-5;19 res+10 sta+5 com-5 pre-5;20 emp+15 nav+5 acc+5 tra-5;21 art+15 pre+10 mil-10;22 nou+15 nat+5 exp-5 inv-5;23 vil+15 com+5 nou-5 san-5;24 bel+15 pui+10 exp+10 all-15;25 sta+15 aut+5 inv-5;26 pre+15 art+5 pui-10;27 inv+15 tra+5 pui-5;28 com+10 exp+10 sta-10;29 inv+15 art+5 tra-10;30 aut+15 sta+5 inv-5;31 sta+10 coh+5 pre-5;32 pre+10 inv+5 art+5 coh-10;33 coh+10 res+10 com-5;34 all+15 coh+5 com-5;35 rst+15 aut-20 inv+5;36 inv+5 coh+5 aut-10;37 rst+10 exp+10 vil-10 art-5;38 inv+10 emp+10 tra-15;39 bel+10 nou+5 all-10
-admire|1 pui+5 pre+5 san-5;2 all+10 coh+5 inv-5;3 art+10 pre-5;4 tra+10 inv-5;5 coh+5 all+5 res-5;6 sta+10 pui-5;7 pui+5 inv+5 all-5;8 all+5 sta+5 art-5;9 exp+5 rst+5 art-5;10 tra+5 sta+5 inv-5;11 com+10 res+5 coh-5;12 pre+10 art+5 res-5;13 sta+5 rst+5 com-5;14 nat+10 san-5;15 inv+5 emp+5 exp+5 tra-5;16 coh+10 rst+5 com-5;17 aut+10 pui+5 inv-5;18 tra+10 inv+5 pui-5;19 nou+10 exp-5;20 nou+5 res+5 mil-5;21 com+5 inv+5 sta-5;22 aut+5 sta+5 com-5;23 inv+10 pre+5 coh-5;24 nou+5 mil+5 com-5;25 coh+10 pre-5;26 sta+10 all+5 pui-5;27 san+5 tra+5 bel-5;28 pui+5 san+5 com-5;29 tra+5 coh+5 art-5;30 pui+5 exp+5 vil-5;31 pre+5 fer+5 com-5;32 art+10 pui+5 mil-5;33 inv+10 art+5 pui-5
-groupe|1 coh+10 rst+5 inv-10;2 coh+5 res+5 inv-5;3 ;4 inv+5 com+5 coh-5;5 inv+5 exp+5 coh-10 aut-5
+const EFFETS=`ethos1|1 coh+15 res+5 inv-5;2 pui+10 bel+15 pre+5 com-10;3 tra+10 inv+5 pui-10;4 sta+10 art+5 res+5 inv-5;5 exp+10 bel+5 inv+5 sta-5;6 res+15 sta+5 exp-5;7 acc+15 all+10 rst-5;8 rst+15 ass-10 com-10 acc-10;9 coh+10 sta+5 aut-15;10 aut+15 sta+5 coh-5 inv-5;11 art+15 nou+5 pre-5;12 coh+10 pre+5 res-10;13 fer+15 coh+5 inv-5;14 com+15 emp+5 pui-5 coh-5;15 exp+15 emp+5 vil-15;16 tra+15 coh+5 inv-10;17 pui+10 rst+5 all-10;18 mil+15 coh+5 nou-5;19 res+10 sta+5 com-5 pre-5;20 emp+15 nav+5 acc+5 tra-5;21 art+15 pre+10 mil-10;22 nou+15 nat+5 exp-5 inv-5;23 vil+15 com+5 inv+5 nou-5 san-5;24 bel+15 pui+10 exp+10 all-15;25 sta+15 aut+5 exp-5;26 pre+15 art+5 pui-10;27 inv+15 tra+5 pui-5;28 com+10 exp+10 sta-10;29 inv+15 art+5 tra-10;30 aut+15 sta+5 exp-5;31 sta+10 coh+5 pre-5;32 pre+10 inv+5 art+5 coh-10;33 coh+10 res+10 com-5;34 all+15 coh+5 com-5;35 rst+15 aut-20 inv+5;36 inv+5 coh+5 aut-10;37 rst+10 exp+10 vil-10 art-5;38 inv+10 emp+10 tra-15;39 bel+10 nou+5 all-10
+admire|1 pui+5 pre+5 san-5;2 all+10 coh+5 inv-5;3 art+10 pre-5;4 tra+10 inv-5;5 coh+5 all+5 res-5;6 sta+10 san+5 pui-5;7 pui+5 inv+5 all-5;8 all+5 sta+5 art-5;9 exp+5 rst+5 art-5;10 tra+5 sta+5 inv-5;11 com+10 res+5 coh-5;12 pre+10 art+5 res-5;13 sta+5 rst+5 com-5;14 nat+10 san-5;15 inv+5 emp+5 exp+5 tra-5;16 coh+10 rst+5 com-5;17 aut+10 pui+5 inv-5;18 tra+10 inv+5 pui-5;19 nou+10 exp-5;20 nou+5 res+5 mil-5;21 com+5 inv+5 sta-5;22 aut+5 sta+5 com-5;23 inv+10 pre+5 coh-5;24 nou+5 mil+5 com-5;25 coh+10 pre-5;26 sta+10 all+5 pui-5;27 san+5 tra+5 bel-5;28 pui+5 san+5 com-5;29 tra+5 coh+5 art-5;30 pui+5 exp+5 vil-5;31 pre+5 fer+5 com-5;32 art+10 pui+5 mil-5;33 inv+10 art+5 pui-5
+groupe|1 coh+10 rst+5 inv-5;2 coh+5 res+5 com-5;3 ;4 com+5 exp+5 coh-5;5 exp+10 coh-10 aut-5
 risque|1 res+10 sta+5 inv-10 exp-5;2 res+5 exp-5;3 ;4 exp+5 inv+5 res-5;5 bel+5 exp+10 nav+5 san-5 res-5
-regles|1 coh+10 aut+5 tra+5 inv-15;2 coh+5 tra+5 inv-5;3 sta+5;4 inv+5 acc+5 aut-5;5 inv+10 emp+5 coh-5 aut-10
-so_a1|1 coh+10 sta+5 aut-15;2 coh+5 aut-5;3 pui+5 inv+5 sta-5;4 aut+10 sta+5 inv-5;5 sta+10 art+5 inv-10 ass-10;6 aut+10 art+5 coh-5
-so_a2|1 tra+5 com-5;2 sta+5 com-5;3 com+10 coh-5;4 pui+5 pre+5 sta-5;5 inv+5 tra+5 pui-5;6 pui+10 bel+5 com-5;7 fer+10 com-5;8 aut+10 coh-5;9 coh+5 all+5 res-5;10 art+10 pui-5;11 coh+5 fer+5 ass-10;12 rst+10 acc-5
-so_b1|1 coh+5 inv+5 nou-5;2 art+5 coh-5;3 nou+10 art+5 coh-10 inv-5
-po_b1|1 aut+10 sta-5;2 sta+5 aut-5;3 sta+5 aut+5 inv-5;4 coh+5 aut-5;5 coh+10 aut-10;6 aut+5 sta+5 inv-5
-po_b2|1 aut-10 inv+5;2 coh+5 all+5 aut-5;3 coh+5 rst+5 aut-5;4 tra+5 com-5;5 aut+5 com-5;6 aut+10 pre+5 coh-5;7 aut+10 pui+5 sta-10;8 pui+10 bel+5 sta-5;9 fer+10 aut+5 com-5;10 sta+10 pui-5;11 aut+5 pre-5;12 nou+5 aut+5 com-5;13 aut+10 coh-10
+regles|1 coh+10 aut+5 tra+5 inv-10;2 coh+5 tra+5 acc-5;3 sta+5;4 acc+5 all+5 aut-5;5 inv+5 emp+5 coh-5 aut-10
+so_a1|1 coh+10 sta+5 aut-15;2 coh+5 aut-5;3 pui+5 com+5 sta-5;4 aut+10 sta+5 ass-5;5 sta+10 art+5 inv-5 ass-10;6 aut+10 art+5 coh-5
+so_a2|1 tra+5 com-5;2 sta+5 com-5;3 com+10 coh-5;4 pui+5 pre+5 sta-5;5 inv+10 tra+5 pui-5;6 pui+10 bel+5 com-5;7 fer+10 com-5;8 aut+10 coh-5;9 coh+5 all+5 res-5;10 art+10 inv+5 pui-5;11 coh+5 fer+5 ass-10;12 rst+10 acc-5
+so_b1|1 coh+5 acc+5 nou-5;2 art+5 coh-5;3 nou+10 art+5 coh-10 sta-5
+po_b1|1 aut+10 sta-5;2 sta+5 aut-5;3 sta+5 aut+5 pui-5;4 coh+5 aut-5;5 coh+10 aut-10;6 aut+5 sta+5 exp-5
+po_b2|1 aut-10 coh+5;2 coh+5 all+5 aut-5;3 coh+5 rst+5 aut-5;4 tra+5 com-5;5 aut+5 com-5;6 aut+10 pre+5 coh-5;7 aut+10 pui+5 sta-10;8 pui+10 bel+5 sta-5;9 fer+10 aut+5 com-5;10 sta+10 pui-5;11 aut+5 pre-5;12 nou+5 aut+5 com-5;13 aut+10 coh-10
 po_b3|1 tra+5 sta+5 emp-5;2 coh+5 rst+5 aut-5;3 pui+5 all+5 sta-5;4 aut+5 sta+5 pre-5;5 san+5 sta+5 bel-5;6 fer+10 aut+5 emp-5;7 pui+10 bel+5 com-5;8 com+10 coh-5;9 art+10 pui-5;10 aut+10 tra+5 pui-5;11 pui+5 coh+5 sta-5;12 aut+5 fer+5 acc-5;13 com+10 nav+5 coh-5;14 coh+5 cnv+5 tol-10;15 coh+10 aut-5
-po_d1|1 sta+5 tra+5 com-5;2 sta+5 com-5;3 pui+5 pre+5 sta-5;4 aut+10 coh-10;5 pre+10 sta-10;6 coh+5 all+5 res-5;7 com+5 pre+5 coh-5;8 inv+5 aut+5 pui-5;9 aut+10 fer+5 com-5;10 fer+5 sta+5 tol-5;11 aut+15 fer+5 tol-10 com-5;12 coh+10 aut-5;13 sta+5 aut+5 com-5;14 sta+5 tra+5 com-5;15 pui+5 aut+5 sta-10;16 rst+10 ass-5;17 rst+5 coh+5 exp-5;18 aut+10 coh-5;19 inv+5 cnv+5 sta-10
-po_e1|1 coh+5 aut-10;2 sta+10 emp-5;3 sta+5 tra+5 pui-5;4 coh+5 sta+5 aut-5;5 aut+5 sta-5;6 coh+10 aut-5;7 sta+5 all+5 aut-5;8 san+5 sta+5 bel-5;9 fer+5 sta+5 emp-5;10 pui+10 sta-10;11 fer+5 sta-5;12 pui+5 pre+5 sta-5;13 aut+5 inv+5 pui-5;14 fer+10 aut-5;15 com+5 aut-5;16 aut+10 coh-5;17 pui+5 bel+5 sta-15
-ju_b1|1 coh+10 aut-5;2 exp+5 coh-5;3 sta+5 all+5 aut-5;4 coh+5 inv-5;5 com+5 sta+5 coh-5;6 pui+5 san-5;7 bel+5 rst+5 coh-10 sta-5;8 fer+10 sta-5;9 aut+5 sta+10 coh-5
+po_d1|1 sta+5 tra+5 com-5;2 sta+10 com-5;3 pui+5 pre+5 sta-5;4 aut+10 pui+5 coh-10;5 pre+10 sta-10;6 coh+5 all+5 res-5;7 com+5 pre+5 coh-5;8 inv+5 aut+5 pui-5;9 aut+10 fer+5 com-5;10 fer+5 sta+5 tol-5;11 aut+15 fer+5 tol-10 com-5;12 coh+10 aut-5;13 sta+5 aut+5 com-5;14 sta+5 tra+5 com-5;15 pui+5 aut+5 sta-10;16 rst+10 ass-5;17 rst+5 coh+5 exp-5;18 aut+10 coh-5;19 inv+5 cnv+5 sta-10
+po_e1|1 coh+5 exp+5 aut-10;2 sta+10 emp-5;3 sta+5 tra+5 pui-5;4 coh+5 sta+5 aut-5;5 aut+5 sta-5;6 coh+10 aut-5;7 sta+5 all+5 aut-5;8 san+5 sta+5 bel-5;9 fer+5 sta+5 emp-5;10 pui+10 sta-10;11 fer+5 sta-5;12 pui+5 pre+5 sta-5;13 aut+5 inv+5 pui-5;14 fer+10 aut-5;15 com+5 aut-5;16 aut+10 coh-5;17 pui+5 bel+5 sta-15
+ju_b1|1 coh+10 aut-5;2 exp+5 coh-5;3 sta+5 all+5 aut-5;4 coh+5 inv-5;5 com+5 sta+5 coh-5;6 pui+5 san-5;7 bel+5 rst+5 coh-10 sta-5;8 fer+10 sta-5;9 aut+5 sta+5 coh-5
 fa_a1|1 san+5 aut-5;2 rst+5 sta+5 acc-5;3 all+5 aut-5;4 ;5 all+5 sta-5;6 acc+5 ass+5 rst-5;7 coh+10 sta-5;8 aut+5 ass+5 coh-5;9 ass+5 inv+5 sta-5;10 
-fa_b1|1 sta+5 san+5 nat-5;2 nat+10 all+5 sta-10;3 res+5 nat-10;4 all+5 sta-5;5 nat+5 all+5 sta-5;6 inv+5 sta-5
-fa_c1|1 san+5 coh+5 pui-5;2 rst+5 coh+5 san-5;3 all+5 sta-5;4 exp+10 inv+5 coh-5;5 exp+5 coh-5;6 all+10 sta-5;7 coh-5 inv+5;8 all+5 exp+5 coh-5
-fa_e1|1 coh+5 exp+5 aut-10;2 exp+5 rst+5 sta-5;3 san+5 pui-5;4 sta+10 aut+5 exp+5 coh-5;5 coh+5 exp+5 aut-5;6 sta-5 all+5;7 san+5 aut-5;8 coh+10 com-5;9 fer+5 pre+5 res-10;10 com+5 inv+5 sta-5
+fa_b1|1 sta+5 san+5 all-5;2 all+10 pre+5 sta-10;3 res+5 nat-10;4 all+10 sta-5;5 all+5 pre+5 sta-5;6 acc+5 sta-5
+fa_c1|1 san+5 coh+5 pui-5;2 rst+5 coh+5 san-5;3 all+5 tra+5 sta-5;4 exp+10 inv+5 coh-5;5 exp+5 acc+5 coh-5;6 all+10 sta-5;7 acc+5 coh-5 nat-5;8 all+5 exp+5 coh-5
+fa_e1|1 coh+10 exp+5 aut-10;2 exp+5 rst+5 sta-5;3 san+5 pui-5;4 sta+10 aut+5 exp+5 coh-5;5 coh+5 exp+5 aut-5;6 sta-5 all+5;7 san+5 aut-5;8 coh+10 com-5;9 fer+5 pre+5 res-10;10 com+5 inv+5 sta-5
 ec_a1|1 mil+5 exp+5 nou-10;2 mil+5 coh+5 nou-5;3 rst+5 coh+5 com-5;4 nou+10 com+5 mil-10 coh-5;5 aut+10 nou+5 emp-5;6 fer+5 res+5 com-5;7 aut+5 pui+5 vil-5;8 coh+10 vil+5 emp-5;9 mil+10 rst+5 nou-10
-ec_c1|1 rst+5 com-10;2 all+10 coh+5 com-5;3 aut+10 res+5 com-5;4 com+5 aut-5;5 com+15 vil+5 coh-5;6 aut+10 pui+5 com-5;7 pre+10 res-10
-gu_a1|1 bel-15 all+10 pui-10;2 rst+10 bel-10 pui-5;3 bel+5 pui+5 com-5;4 bel+10 pui+10 nou-5 san-5;5 bel+15 pui+15 all-15 san-5
-gu_a2|1 bel+5 rst+5 all-5;2 exp+10 bel+5 all-5;3 nou+5 bel+5 com-5;4 ass+5 bel+5 acc-5;5 pre+5 bel+5 com-5;6 fer+10 bel+5 tol-10;7 aut+5 pui+5 coh-5;8 com+10 bel+5 all-5;9 aut+5 pui+5 all-10;10 nat+5 bel+5 all-5;11 pui+5 bel+5 nou-5
-gu_b1|1 rst+10 pui+5 nou-10;2 pui+5 nou-5;3 pui+5 rst+5 nat-5;4 pui+5 san-5;5 pui+10 aut+5 nou-5;6 pui+15 aut+5 res-10;7 pui+10 com-5 sta-10;8 pui+5 coh-5 sta-5;9 all+10 pui+5 rst-5
+ec_c1|1 rst+5 com-10;2 all+10 coh+5 com-5;3 aut+10 res+5 com-5;4 com+5 aut-5;5 com+15 emp+5 coh-5;6 aut+10 pui+5 com-5;7 pre+10 res-10
+gu_a1|1 bel-15 all+10 pui-10;2 rst+10 bel-10 pui-5;3 bel+5 nou+5 com-5;4 bel+10 pui+10 nou-5 san-5;5 bel+15 pui+20 all-15 san-5
+gu_a2|1 bel+5 rst+5 all-5;2 exp+10 bel+5 all-5;3 nou+5 bel+5 com-5;4 ass+5 bel+5 acc-5;5 pre+5 bel+5 com-5;6 fer+10 bel+5 tol-10;7 aut+5 pui+5 coh-5;8 com+10 bel+5 all-5;9 aut+5 pui+10 all-10;10 nat+5 bel+5 all-5;11 pui+5 bel+5 nou-5
+gu_b1|1 rst+10 pui+5 nou-10;2 pui+5 nat+5 nou-5;3 pui+5 rst+5 nat-5;4 pui+5 san-5;5 pui+10 aut+5 nou-5;6 pui+15 aut+5 res-10;7 pui+10 com-5 sta-10;8 pui+5 coh-5 sta-5;9 all+10 pui+5 rst-5
 gu_c2|1 ass+10 nat+5 pui-5;2 com+5 all+5 pui-5;3 nou+5 art+5 coh-5 all-5;4 fer+10 all-10;5 pui+5 all-10 ass-5;6 all+10 pui-5;7 pui+10 ass+5 sta-5
-au_a1|1 acc+10 com+5 san-5;2 acc+5 com+5 rst-5;3 com-5 rst+5;4 rst+5 san+5 acc-5 com-5;5 rst+10 acc-15 com-10;6 rst+5 com-10 acc-5;7 acc+5 pui+5 com-5;8 ass+15 acc+5 coh-5;9 com+5 ass-10
-au_b2|1 coh+10 acc-10 emp-5;2 emp+5 acc+5 coh-5;3 pre+10 emp-10;4 acc+10 emp+10 coh-5;5 fer+10 coh+5 acc-10;6 coh+10 rst+5 exp-5 pre-5
+au_a1|1 acc+10 com+5 san-5;2 acc+5 com+5 rst-5;3 com-5 rst+5;4 rst+5 san+5 acc-5 com-5;5 rst+15 acc-15 com-10;6 rst+10 com-10 acc-5;7 acc+5 pui+5 com-5;8 ass+15 acc+5 coh-5;9 com+5 ass-10
+au_b2|1 coh+10 acc-10 emp-5;2 acc+5 all+5 coh-5;3 pre+10 emp-10;4 acc+10 emp+10 coh-5;5 fer+10 coh+5 acc-10;6 coh+10 rst+5 exp-5 pre-5
 au_c2|1 acc+10 all+5 rst-5;2 acc+5 all+5 bel-5;3 emp+10 pre-5;4 com+5 emp+5 rst-5;5 rst+5 acc-5 com-5;6 pui+5 acc-10 emp-5;7 inv+5 bel+5 all-10;8 bel+10 rst+5 acc-15
-na_a2|1 mil+5 nou-5;2 mil+10 nou-5;3 nou+5 mil+5 exp-5;4 nou+15 vil+5 mil-10;5 nou+5 exp+10 mil-15
+na_a2|1 mil+5 exp+5 nou-5;2 mil+10 nou-5;3 nou+5 mil+5 exp-5;4 nou+15 vil+5 mil-10;5 nou+5 exp+10 mil-15
 ex_a4|1 tra+10 rst+5 inv-15 emp-10;2 tra+5 inv-5 emp-5;3 inv+5 emp+5 tra-5;4 inv+10 emp+10 tra-10
-fa_b4|1 acc+5 ass+5 coh-5;2 all+5 san+5 coh-5;3 coh+10 all-10;4 coh+5 res+5 san-10;5 aut+5 sta+5 ass-5;6 all+10 san+5 coh-5;7 san+5 all+5 coh-5;8 fer+10 ass-5 tol-5;9 acc+10 ass+5 coh-5
-fa_d1|1 san+5 nat-5;2 san+5 nat-5;3 san+10 coh+5 emp-5;4 tra+10 emp-5;5 nat+5 tra-5;6 all+5 tra+5 sta-5;7 all+10 coh-5;8 nat+5 san-5;9 art+10 san-5;10 tra+10 inv+5 res-5;11 pui+10 aut+5 nat-5 emp-5;12 fer+10 tra+5 emp-5
-ec_e1|1 coh+5 all+5 res-5;2 res+5 sta+5 com-5;3 pre+10 art+5 coh-5;4 com+10 res+5 coh-10;5 coh+5 pre+5 res-10;6 fer+5 pre+5 res-10
-au_c4|1 rst+5 acc-10 ass-10;2 rst+5 acc-5 ass-5;3 acc+5 coh-5;4 acc+5 ass+5 coh-5;5 acc+10 ass+10 coh-10
+fa_b4|1 ass+10 acc+5 coh-5;2 all+5 san+10 coh-5;3 coh+10 all-10;4 coh+5 res+5 san-10;5 aut+5 sta+5 ass-5;6 all+10 san+5 coh-5;7 san+10 tra+5 coh-5;8 fer+10 ass-5 tol-5;9 acc+10 ass+5 coh-5
+fa_d1|1 san+5 exp+5 tra-5;2 tra+5 san-5;3 san+10 nat+5 tra-5;4 tra+5 san+5 inv-5;5 nat+10 tra-5;6 all+5 tra+5 sta-5;7 all+10 coh-5;8 nat+5 san-5;9 art+10 san-5;10 tra+10 inv+5 res-5;11 pui+10 aut+5 nat-5 emp-5;12 fer+10 tra+5 emp-5
+ec_e1|1 coh+5 all+5 res-10;2 res+5 sta+5 com-5;3 pre+10 art+5 coh-5;4 com+10 res+5 coh-10;5 coh+5 pre+5 res-10;6 fer+5 pre+5 res-10
+au_c4|1 rst+10 acc-10 ass-10;2 rst+5 acc-5 ass-5;3 acc+5 com+5 coh-5;4 acc+5 ass+5 coh-5;5 acc+10 ass+10 coh-10
 na_a1|1 exp+15 rst-10;2 mil+5 all+5 rst-5;3 rst+15 exp-10;4 com+5 nou+5 mil-10;5 exp+10 pui+5 all-5;6 coh+10 bel+5 sta-5
 ex_a3|1 inv+10 tra+5 art-5;2 tra+5 inv-5;3 art+10 inv-5;4 com+5 art+5 tra-5;5 aut+10 inv-10
 ec_f1|1 exp+5 res-10;2 res+5 inv+5 coh-5;3 res+10 coh+5 com-5;4 res+10 aut+5 coh-5;5 res+5 exp+5 mil-5;6 all+10 res+5 rst-5
-na_h1|1 rst+5 nav-10;2 san+5 nav-10;3 nou+5 nav+5 exp-5;4 nav+10 com+5 coh-5;5 nav+15 exp+5 sta-5;6 mil+5 fer+5 nav-5;7 nav-5
-so_f1|1 san+5 rst+5 vil-15 aut-5;2 mil+5 san+5 vil-5;3 coh+5 nou+5 exp-5;4 vil+15 com+5 san-10;5 exp+5 coh+5 vil-10
+na_h1|1 rst+5 nav-10;2 san+5 nav-10;3 nou+5 nav+5 exp-5;4 nav+15 com+5 emp+5 coh-5;5 nav+15 exp+10 sta-10;6 mil+5 fer+5 nav-5;7 nou+5 nav-5
+so_f1|1 san+5 rst+5 vil-15 aut-5;2 mil+5 san+5 vil-5;3 coh+5 nou+5 exp-5;4 vil+15 com+5 inv+5 san-10;5 exp+5 coh+5 vil-10
 so_f2|1 exp+15 coh-5;2 nou+5 exp+5 mil-10;3 bel+10 exp+10 all-10;4 mil+10 san+5 nat-10;5 vil+5 nou+5 san-10;6 com+10 all+5 res-5
 fa_f1|1 nat+15 exp+5 san-10;2 nat+5 san+5 res-5;3 san+10 tra+5 nat-10;4 res+10 nat-15;5 
 qu_f1|1 coh+5 san-5;2 san+10 coh-5;3 san+5 tra+5;4 san+15 res-5 fer-5;5 san+10 nou-5;6 fer+5 san-10
@@ -7375,6 +7375,34 @@ specialistes|1 tol+2;2 san+2;3 san+3;4 fer+2;5 tra+3;6 rst+2;7 tra+2;8 nav+2;9 n
 const REGLES=['fa_a1','fa_b1','fa_b4','fa_c1','fa_e1','ec_a1','so_a1','so_b1','po_b1','po_e1','gu_a2','gu_b1','au_c4','re_n1'];
 /* questions facultatives : jamais réclamées, petit effet ou aucun */
 const FACUL={culture:'na_e1 na_c7 na_e2 na_c6 na_c5 na_c4 na_e3 na_e4 na_e5 na_f1 na_f2 na_f3 na_f4 na_f5 na_f6 na_f7 na_f8 na_f9 ex_c6 meprise qu_a7 qu_b6 qu_c5 ex_d5 pa_d6 pt_e1'.split(' '),religion:'puissances specialistes origine mo_b2 mo_b3 mo_c1 pr_e1'.split(' ')};
+/* réponses ajoutées aux cultures réelles les plus connues (29/12), pour les questions remises ou nouvelles. Écrites de mémoire. */
+const COMPLETS=Object.fromEntries(`Égypte ancienne|so_f1=3 so_f2=2,5 fa_f1=1 ec_f1=4 qu_f1=4 na_h1=6,3 ec_a1=5,6 ec_e1=6,3 ex_a3=5 ex_a4=2 gu_a2=7,9 gu_b1=6,7 gu_c2=3 na_a1=3 na_a2=4 au_b2=1
+Mésopotamie|so_f1=4 so_f2=5,6 fa_f1=1 ec_f1=4 qu_f1=4 na_h1=4,3 ec_a1=6,4 ec_e1=4,3 ec_c1=5 ex_a3=5 ex_a4=3 gu_a2=2,8 gu_b1=6 gu_c2=3 na_a1=4 na_a2=4 au_b2=3
+Grecs|so_f1=4 so_f2=1,6 fa_f1=3 ec_f1=2 qu_f1=4 na_h1=4,3 ec_a1=4 ec_e1=3,1 ex_a3=1,4 ex_a4=4 gu_a2=2,5 gu_b1=2 gu_c2=3,2 na_a1=3 na_a2=4 au_b2=3
+Spartiates|so_f1=3 so_f2=3 fa_f1=2 ec_f1=2 qu_f1=2 na_h1=1 ec_a1=5 ec_e1=2 ex_a3=2 ex_a4=1 gu_a2=5,2 gu_b1=5,8 gu_c2=3 na_a1=5 na_a2=3 au_a1=5 au_b2=3
+Romains|so_f1=4 so_f2=3 fa_f1=2 ec_f1=4 qu_f1=5 na_h1=4 ec_a1=4 ec_e1=3,4 ex_a3=1 ex_a4=3 gu_a2=2,9 gu_b1=6,9 gu_c2=3,7 na_a1=5 na_a2=4 au_a1=8 au_b2=3
+Vikings|so_f1=2 so_f2=1,3 fa_f1=1 ec_f1=2 qu_f1=5 na_h1=4,5 ec_a1=3 ec_e1=1,3 ex_a3=1 ex_a4=3 gu_a2=3,5 gu_b1=2 gu_c2=3,2 na_a1=1,4 na_a2=1 au_b2=2
+Mongols|so_f1=5 so_f2=3 fa_f1=1 ec_f1=5 qu_f1=2 na_h1=1 ec_a1=2 ec_e1=1,5 ex_a3=1 ex_a4=4 gu_a2=9,3 gu_b1=1 gu_c2=7,5 na_a1=1 na_a2=1 au_b2=5
+Perses achéménides|so_f1=3 so_f2=2 fa_f1=1 ec_f1=4 qu_f1=5 na_h1=1 ec_a1=5,7 ec_e1=3 ex_a3=5 ex_a4=3 gu_a2=9,7 gu_b1=6,9 gu_c2=6,7 na_a1=5 na_a2=4 au_b2=3
+Mali et Songhaï|so_f1=3 so_f2=2,6 fa_f1=1 ec_f1=4 qu_f1=3 na_h1=4,3 ec_a1=3,5 ec_e1=1,3 ex_a3=4 ex_a4=3 gu_a2=8,9 gu_b1=5 gu_c2=3 na_a1=3 na_a2=3 au_b2=4
+San|so_f1=5 so_f2=1 fa_f1=3 ec_f1=1,6 qu_f1=1 na_h1=7 ec_a1=2 ec_e1=1 ex_a3=1 ex_a4=3 na_a1=2 na_a2=1 au_b2=1
+Chine impériale|so_f1=3 so_f2=5,2 fa_f1=1 ec_f1=4 qu_f1=4 na_h1=1,3 ec_a1=4,5 ec_e1=4 ex_a3=5,1 ex_a4=2,3 gu_a2=7,2 gu_b1=6 gu_c2=7 na_a1=3 na_a2=4 au_b2=3
+Japon féodal|so_f1=3 so_f2=5 fa_f1=2 ec_f1=2 qu_f1=5 na_h1=3,1 ec_a1=7 ec_e1=2 ex_a3=3 ex_a4=3 gu_a2=7,5 gu_b1=5 gu_c2=5 na_a1=3 na_a2=4,3 au_b2=1
+Inuits|so_f1=5 so_f2=1 fa_f1=3 ec_f1=3,6 qu_f1=1 na_h1=3,4 ec_a1=1 ec_e1=1 ex_a3=1 ex_a4=3 na_a1=2 na_a2=1 au_b2=1
+Iroquois|so_f1=3 so_f2=1,3 fa_f1=3 ec_f1=3 qu_f1=3 na_h1=4 ec_a1=2 ec_e1=1 ex_a3=1 ex_a4=3 gu_a2=4,1 gu_b1=2 na_a1=2 na_a2=3 au_a1=8 au_b2=1
+Aztèques|so_f1=4 so_f2=5,3 fa_f1=1 ec_f1=4 qu_f1=5 na_h1=3 ec_a1=3,7 ec_e1=3 ex_a3=2,5 ex_a4=3 gu_a2=9,6 gu_b1=5,2 gu_c2=4 na_a1=5 na_a2=4 au_b2=5
+Incas|so_f1=3 so_f2=5,1 fa_f1=1 ec_f1=4,3 qu_f1=3 na_h1=6 ec_a1=5,8 ec_e1=5 ex_a3=5 ex_a4=2 gu_a2=2,7 gu_b1=2 gu_c2=6,7 na_a1=5 na_a2=4 au_b2=3
+Polynésiens|so_f1=2 so_f2=1 fa_f1=4 ec_f1=3 qu_f1=5 na_h1=4,5 ec_a1=3 ec_e1=1 ex_a3=3 ex_a4=3 gu_a2=2,5 gu_b1=5 gu_c2=4 na_a1=3 na_a2=3 au_b2=2
+Venise|so_f1=4 so_f2=6 fa_f1=4 ec_f1=4 qu_f1=2 na_h1=4 ec_a1=4 ec_e1=4,3 ex_a3=3,4 ex_a4=4 gu_a2=8 gu_b1=7 gu_c2=2 na_a1=4 na_a2=4 au_b2=3
+Phéniciens et Carthage|so_f1=4 so_f2=1,6 fa_f1=4 ec_f1=2 qu_f1=6 na_h1=4,5 ec_a1=4 ec_e1=4 ex_a3=3 ex_a4=4 gu_a2=8 gu_b1=7 gu_c2=2 na_a1=4 na_a2=5 au_b2=2
+Arabes abbassides|so_f1=4 so_f2=6,5 fa_f1=1 ec_f1=4 qu_f1=4 na_h1=4 ec_a1=4,5 ec_e1=1,3 ex_a3=1 ex_a4=4 gu_a2=6,9 gu_b1=6,8 gu_c2=2,3 na_a1=5 na_a2=4 au_b2=4
+Ottomans|so_f1=3 so_f2=3 fa_f1=1 ec_f1=4 qu_f1=5 na_h1=4 ec_a1=5 ec_e1=1,3 ex_a3=5 ex_a4=3 gu_a2=9,6 gu_b1=6,8 gu_c2=7,3 na_a1=5 na_a2=3 au_b2=4
+Zoulous|so_f1=2 so_f2=3 fa_f1=1 ec_f1=5 qu_f1=3 na_h1=2 ec_a1=5 ec_e1=3 ex_a3=2 ex_a4=3 gu_a2=3,2 gu_b1=4,2 gu_c2=1,7 na_a1=5 na_a2=1 au_b2=3
+Comanches|so_f1=5 so_f2=3 fa_f1=2 ec_f1=5 qu_f1=1 na_h1=7 ec_a1=1 ec_e1=1 ex_a3=1 ex_a4=4 gu_a2=3,4 gu_b1=2 gu_c2=1,3 na_a1=5 na_a2=1 au_b2=2
+Aborigènes d'Australie|so_f1=5 so_f2=4 fa_f1=3 ec_f1=6 qu_f1=3 na_h1=3 ec_a1=9 ec_e1=1 ex_a3=2 ex_a4=2 na_a1=3 na_a2=3 au_b2=1
+Assyriens|so_f1=4 so_f2=3 fa_f1=1 ec_f1=4 qu_f1=6 na_h1=1 ec_a1=5 ec_e1=3 ex_a3=5 ex_a4=3 gu_a2=9,6 gu_b1=6 gu_c2=3,5 na_a1=5 na_a2=4 au_b2=5
+Hopi et Pueblos|so_f1=3 so_f2=5 fa_f1=3 ec_f1=3 qu_f1=3 na_h1=7 ec_a1=3 ec_e1=5 ex_a3=2 ex_a4=2 na_a1=3 na_a2=3 au_b2=2
+Hébreux|so_f1=3 so_f2=2 fa_f1=1 ec_f1=2 qu_f1=5 na_h1=2 ec_a1=3 ec_e1=1 ex_a3=1 ex_a4=2 gu_a2=2,6 gu_b1=2 gu_c2=3 na_a1=3 na_a2=3 au_b2=5`.split('\n').map(l=>l.split('|')));
 
 </script><script>
 /* version téléphone : la réserve vit dans la base du téléphone (IndexedDB), sans réseau ni compte.
@@ -7882,7 +7910,7 @@ const deModele=(m,brutM)=>{const f={type:m.type,nom:m.nom,resume:m.resume,etat:'
  for(const k in m.c)f.choix[k]=m.c[k].split(';').map(x=>{const[n,note]=x.split('>>'),o=brut(k,slug(n));return{id:slug(n),n:o?.n||n,t:o?.d||'',dom:domaine(k,o),...(note?{note}:{})}});
  const q=TOUT[m.id];if(q){const n=f.choix.decide?.[0]?.note;delete f.choix.po_b1;for(const k in f.choix)if(PO(k)&&k!='po_sp')delete f.choix[k];const g=f.choix.decide?.[0];if(g&&SPE.has(g.id))(f.choix.po_sp??=[]).push(g);if(g?.id=='un-roi-de-guerre-elu-sur-le-pavois')(f.choix.po_sp??=[]).push({id:'eleve-sur-un-bouclier',n:'Élevé sur un bouclier',t:'On le soulève, on pourra le lâcher.',dom:'Organisation'});delete f.choix.decide;repond(f.choix,q,'po_',n)}
  versArbre(f.choix);if(f.type=='culture'){if(TOUT2[m.id])repond(f.choix,TOUT2[m.id],'');if(MODE_NA[f.cadre.mode])0}const r=f.type=='culture'&&m.avec&&MODELES.find(x=>x.id==m.avec)?.c.pouvoir;if(r){const v=OLDR[slug(r.split('>>')[0])];if(v)repond(f.choix,v)}
- retire(f.choix);if(f.type!='piece'){portes(f.choix);if(!brutM){for(const k of RETQ)delete f.choix[k];
+ if(COMPLETS[m.nom])repond(f.choix,COMPLETS[m.nom],'');retire(f.choix);if(f.type!='piece'){portes(f.choix);if(!brutM){for(const k of RETQ)delete f.choix[k];
   for(const g in PORTES)if(f.choix[g]){const T=PORTES[g].filter(k=>f.choix[k]?.length),G=[...T].sort((a,b)=>f.choix[b].length-f.choix[a].length).slice(0,3);for(const k of T)if(!G.includes(k)){range(f,k,f.choix[k]);delete f.choix[k]}delete f.choix[g];portes(f.choix)}
   for(const k in f.choix)f.choix[k]=f.choix[k].slice(0,mx(f,k))}}return f};
 const TOUT2=Object.fromEntries(PRETS2.split(';').map(l=>{const[n,v]=l.split(' ');return[MODELES.some(m=>m.id=='reel-'+n)?'reel-'+n:n,v.split('/').map((x,i)=>x!='-'&&['gu_a1','so_b1','so_e1'][i]+'='+x).map(x=>x&&tri(x)).filter(Boolean).join(' ')]}));
@@ -8055,23 +8083,25 @@ const teteP=f=>`<div class="bar"><div class="wrap"><button data-a="home">Réserv
 /* ---- statistiques (29/12) : chaque réponse apporte ses points (effets.js) ; espèce + culture + religion = total */
 const STAT=Object.fromEntries(FAMST.flatMap(([g,o])=>Object.entries(o).map(([k,[n,d]])=>[k,{n,d,g}]))),EFF={};
 for(const l of EFFETS.split('\n')){const[k,r]=l.split('|');EFF[k]=r.split(';').map(x=>x.trim().split(' ').slice(1).filter(Boolean).map(e=>{const m=/^(\w{3})([+-]\d+)(?:@(.*))?$/.exec(e);return{s:m[1],v:+m[2],m:m[3]?m[3].split(','):null}}))}
-const PLAF=30,PLAFR=20,moitie=v=>Math.sign(v)*Math.round(Math.abs(v)/2),pc=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+' %';
+/* rendement décroissant : plein jusqu'à un seuil, moitié ensuite, puis plafond (culture 20 et 40, religion 15 et 25) */
+const PLAF=[20,40],PLAFR=[15,25],moitie=v=>Math.sign(v)*Math.round(Math.abs(v)/2),pc=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+' %';
 const effO=(k,id)=>{const e=EFF[k=='ethos2'?'ethos1':k],i=e?CH[CH[k].src].ops.findIndex(o=>o.id==id):-1,l=e?.[i]||[];return k=='ethos2'?l.map(x=>({...x,v:moitie(x.v)})):l};
 const effH=(k,id)=>{if(!EFF[k]&&k!='ethos2')return'';const l=effO(k,id);return`<span class="eff">${l.length?l.map(x=>`<i class="${x.v>0?'p':'m'}">${STAT[x.s].n} ${pc(x.v)}${x.m?' en '+x.m.map(y=>MIL[y].toLowerCase()).join(', '):''}</i>`).join(''):'<i>Sans effet chiffré</i>'}</span>`};
 const espS=(c,s)=>{const t=ESPST[s];if(!c.espece||t=='=')return 0;return+t.replace('* ','').split(' ')[ESPST.ordre.indexOf(c.espece)]};
 /* la première réponse compte en entier, les suivantes pour moitié ; les petits effets, toujours en entier */
 const apports=f=>ord(f).filter(k=>f.choix[k]?.length&&(EFF[k]||k=='ethos2')&&pose(f,k)).flatMap(k=>f.choix[k].slice(0,mx(f,k)).flatMap((s,j)=>effO(k,s.id).map(x=>({...x,v:j&&!FAC.has(k)?moitie(x.v):x.v,k,n:s.n}))));
-const borne=(v,m)=>Math.max(-m,Math.min(m,v));
+const borne=(v,[p,m])=>{const a=Math.abs(v);return Math.sign(v)*(a<=p?a:Math.min(m,p+Math.round((a-p)/2)))};
 function profil(f){const rel=f.type=='religion',A=apports(f),R=rel?[]:(f.liens||[]).map(i=>F[i]).filter(Boolean).flatMap(g=>apports(g).map(x=>({...x,rel:g.id}))),o={};
  for(const s in STAT){const l=A.filter(x=>x.s==s&&!x.m),r=R.filter(x=>x.s==s&&!x.m),b=l.reduce((t,x)=>t+x.v,0),q=r.reduce((t,x)=>t+x.v,0),e=rel?0:espS(f.cadre,s),c=borne(b,rel?PLAFR:PLAF),d=borne(q,PLAFR);o[s]={e,l,r,b,q,c,d,t:e+c+d}}
- return{o,mil:[...A,...R].filter(x=>x.m)}}
-const jauge=t=>`<span class="jg" aria-hidden="true"><i class="${t<0?'m':'p'}" style="width:${Math.min(50,Math.abs(t)*.9)}%"></i></span>`;
+ /* un peuple tient mieux et exploite mieux le milieu qu'il connaît */
+ const h=rel?[]:f.cadre.milieux;return{o,mil:[...h.length?[['rst',10],['nou',5]].map(([s,v])=>({s,v,m:h,n:'Chez eux, dans les milieux qu\'ils connaissent'})):[],...[...A,...R].filter(x=>x.m)]}}
+const jauge=t=>`<span class="jg" aria-hidden="true"><i class="${t<0?'m':'p'}" style="width:${Math.min(50,Math.abs(t)*.8)}%"></i></span>`;
 function statR(){const f=F[cur],P=profil(f),n=compteQ(f),rel=f.type=='religion',S=Object.keys(STAT).map(s=>[s,P.o[s].t]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),fort=S.filter(x=>x[1]>0).slice(0,4),bas=S.filter(x=>x[1]<0).reverse().slice(0,4),nf=etapes(f).filter(k=>FAC.has(k)),li=l=>l.map(([s,t])=>`<span class="nw"><b>${STAT[s].n}</b> ${pc(t)}</span>`).join(', ')||'aucun pour l\'instant',
   /* chaque réponse, dans l'ordre où elle s'ajoute, avec le cumul */
   det=s=>{const x=P.o[s];let c=0;const L=[],lg=(a,v,k)=>{c+=v;L.push(`<${k?`button data-a="pq" data-v="${k}"`:'div'} class="ap"><span>${a}</span><span class="${v<0?'m':'p'}">${pc(v)}</span><span class="cu">${c?pc(c):'0 %'}</span></${k?'button':'div'}>`)};
    if(x.e)lg(`<b>${ESP[f.cadre.espece]}</b><br><span class="soft">Part de l'espèce${ESPST[s][0]=='*'?'':', proposée'}</span>`,x.e);
-   for(const y of x.l)lg(`<b>${E(y.n)}</b><br><span class="soft">${E(labQ(f,y.k))}</span>`,y.v,y.k);if(x.b!=x.c)lg('<span class="soft">Plafond : '+(rel?PLAFR:PLAF)+' % au plus pour '+(rel?'une religion':'la culture')+'</span>',x.c-x.b);
-   for(const y of x.r)lg(`<b>${E(y.n)}</b><br><span class="soft">Religion : ${E(F[y.rel].nom||'Sans nom')}</span>`,y.v);if(x.q!=x.d)lg('<span class="soft">Plafond : '+PLAFR+' % au plus pour la religion</span>',x.d-x.q);
+   for(const y of x.l)lg(`<b>${E(y.n)}</b><br><span class="soft">${E(labQ(f,y.k))}</span>`,y.v,y.k);if(x.b!=x.c)lg('<span class="soft">Au-delà de '+(rel?PLAFR:PLAF)[0]+' %, moitié seulement ; '+(rel?PLAFR:PLAF)[1]+' % au plus pour '+(rel?'une religion':'la culture')+'</span>',x.c-x.b);
+   for(const y of x.r)lg(`<b>${E(y.n)}</b><br><span class="soft">Religion : ${E(F[y.rel].nom||'Sans nom')}</span>`,y.v);if(x.q!=x.d)lg('<span class="soft">Au-delà de '+PLAFR[0]+' %, moitié seulement ; '+PLAFR[1]+' % au plus pour la religion</span>',x.d-x.q);
    return`<p class="soft">${STAT[s].d}.${!rel&&ESPST[s]=='='?' L\'espèce compte déjà dans la simulation, par son corps et son rythme de vie.':''}</p>${L.length?`<div class="ap te"><span></span><span>Apport</span><span class="cu">Cumul</span></div>${L.join('')}`:'<p>Aucune réponse n\'y change rien.</p>'}`},
   rg=REGLES.filter(k=>f.choix[k]?.length&&pose(f,k));
  $('ed').innerHTML=`${teteP(f)}<div class="wrap pg bs"><h2 id="qb" tabindex="-1">Bilan des statistiques</h2><p><b>${E(f.nom||'Sans nom')}</b><br><span class="soft">${rel?'Ce que cette religion apporte aux peuples qui la suivent.':'Écart avec un peuple moyen : espèce + culture + religion.'}</span></p>
