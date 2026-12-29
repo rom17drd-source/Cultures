@@ -4144,7 +4144,7 @@ const MODE_NA={chasse:'na_b1=1,3 qu_b1=1',peche:'na_b1=2,3',semi:'na_b1=3,1 qu_b
    Les questions absentes d'ici ne s'affichent plus ; pouvoir.js et arbres.js les gardent pour relire les anciennes fiches. */
 const GARDEES='so_f1 so_f2 fa_f1 ec_f1 qu_f1 na_h1 co_d1 co_d2 co_d3 po_a1 po_b1 po_b2 po_b3 po_c8 po_d1 po_e1 po_e3 po_f1 po_g1 po_h4 po_m6 po_n1 es_a1 es_a2 es_a3 so_a1 so_a2 so_a3 so_b1 so_c1 so_c2 so_d1 so_e4 ju_a1 ju_a2 ju_a3 ju_b1 ju_b3 ju_d1 ju_d4 fa_a1 fa_b1 fa_b2 fa_b3 fa_b4 fa_c1 fa_d1 fa_e1 ec_a1 ec_a3 ec_b2 ec_c1 ec_d3 ec_e1 gu_a1 gu_a2 gu_b1 gu_c1 gu_c2 gu_c4 gu_d1 au_a1 au_a5 au_b2 au_b3 au_c2 au_c4 pt_e1 qu_a7 qu_a8 qu_a1 qu_a3 qu_a5 qu_a6 qu_b6 qu_b3 qu_b7 qu_c1 qu_c5 qu_c3 qu_d1 qu_d4 qu_d5 qu_e1 na_a1 na_a2 na_a3 na_c1 na_c4 na_c5 na_c6 na_c7 na_c3 na_d1 na_d2 na_e1 na_e2 na_e3 na_e4 na_e5 na_f1 na_f2 na_f3 na_f4 na_f5 na_f6 na_f7 na_f8 na_f9 na_g1 ex_a1 ex_a3 ex_a4 ex_b1 ex_b3 ex_c3 ex_c5 ex_c6 ex_c7 ex_d1 ex_d4 ex_d5 ex_e1 pa_e1 pa_a3 pa_a4 pa_a5 pa_b1 pa_b3 pa_d2 pa_d3 pa_d5 pa_d6 di_a1 di_a2 di_a3 di_a4 di_a5 di_b1 di_b3 di_c1 mo_a1 mo_a2 mo_b1 mo_b2 mo_b3 mo_b4 mo_b5 mo_c1 co_a1 co_a2 co_a3 co_b1 co_b3 co_b4 or_a1 or_a2 or_a3 or_b1 or_b3 or_b5 or_d1 or_d2 re_n1 pr_a3 pr_a4 pr_a5 pr_b2 pr_c2 pr_e1'.split(' ');
 /* une seule réponse ; partout ailleurs, plusieurs */
-const UNE='so_f1 fa_f1 qu_f1 co_d1 co_d2 co_d3 po_a1 po_b1 po_f1 po_m6 so_a1 so_b1 so_c1 so_c2 gu_a1 fa_b1 mo_a1 or_a1 di_a4'.split(' ');
+const UNE='so_f1 fa_f1 qu_f1 co_d2 co_d3 po_a1 po_b1 po_f1 po_m6 so_a1 so_b1 so_c1 so_c2 gu_a1 fa_b1 mo_a1 or_a1 di_a4'.split(' ');
 const NEUVES=[
 ['po_c8','Qui peut y prétendre ?',99,'Sans réponse : pas de règle particulière.',`Tout le monde {+bande,B} ; Les anciens {+N,E,G,tribu} ; Une lignée précise {+chef,etat} ; Quelques familles {+cite,etat ~4} ; Les gens d'un certain rang {+etat,cite ~5} ; Les hommes ; Les femmes {+G} ; Ceux qui ont l'âge fixé {+past} ; Ceux qui se sont battus {+O,past,chef} ; Ceux qui savent : Les lignées, la coutume, l'écrit {+E,cite} ; Ceux qui parlent bien {+tribu,cite} ; Ceux qui peuvent donner {+tribu,trop} ; Ceux qui servent le sacré {+chef,etat} ; Ceux que rien n'attache : Ni biens, ni conjoint, ni enfant {~6} ; Ceux dont le corps est sans défaut {+chef,etat ~3} ; Un étranger : Il ne favorise personne {+cite ~6} ; Un enfant, guidé par d'autres {+etat ~5}`],
 ['po_h4','Qu\'attend-on de lui ?',99,'Ce que les gens espèrent. S\'il y manque, sa légitimité s\'use.',`Qu'il protège ; Qu'il donne et partage {+tribu,chef} ; Qu'il juge et apaise {+tribu,N} ; Qu'il mène à la guerre {+past,O} ; Qu'il mène les rites {+chef,etat} ; Qu'il fasse venir la pluie, le gibier ou les récoltes {+cult,chef,chasse} ; Qu'il parle au nom de tous {+bande,B} ; Qu'il guide les travaux ou les départs {+chasse,past,cult} ; Qu'il garde la coutume {+N,E} ; Qu'il agrandisse le pays {+etat ~4} ; Qu'il bâtisse {+etat,cite ~4} ; Rien de particulier`],
@@ -7323,10 +7323,10 @@ po_e1|1 coh+5 exp+5 aut-10;2 sta+10 emp-5;3 sta+5 tra+5 pui-5;4 coh+5 sta+5 aut-
 ju_b1|1 coh+10 aut-5;2 exp+5 coh-5;3 sta+5 all+5 aut-5;4 coh+5 inv-5;5 com+5 sta+5 coh-5;6 pui+5 san-5;7 bel+5 rst+5 coh-10 sta-5;8 fer+10 sta-5;9 aut+5 sta+5 coh-5
 fa_a1|1 san+5 aut-5;2 rst+5 sta+5 acc-5;3 all+5 aut-5;4 ;5 all+5 sta-5;6 acc+5 ass+5 rst-5;7 coh+10 sta-5;8 aut+5 ass+5 coh-5;9 ass+5 inv+5 sta-5;10 
 fa_b1|1 sta+5 san+5 all-5;2 all+10 pre+5 sta-10;3 res+5 nat-10;4 all+10 sta-5;5 all+5 pre+5 sta-5;6 acc+5 sta-5
-fa_c1|1 san+5 coh+5 pui-5;2 rst+5 coh+5 san-5;3 all+5 tra+5 sta-5;4 exp+10 inv+5 coh-5;5 exp+5 acc+5 coh-5;6 all+10 sta-5;7 acc+5 coh-5 nat-5;8 all+5 exp+5 coh-5
+fa_c1|1 san+5 coh+5 pui-5;2 rst+5 coh+5 san-5;3 all+5 tra+5 sta-5;4 exp+10 inv+5 coh-5;5 exp+5 acc+5 coh-5;6 all+10 sta-5;7 inv+5 coh-5 nat-5;8 all+5 exp+5 coh-5
 fa_e1|1 coh+10 exp+5 aut-10;2 exp+5 rst+5 sta-5;3 san+5 pui-5;4 sta+10 aut+5 exp+5 coh-5;5 coh+5 exp+5 aut-5;6 sta-5 all+5;7 san+5 aut-5;8 coh+10 com-5;9 fer+5 pre+5 res-10;10 com+5 inv+5 sta-5
 ec_a1|1 mil+5 exp+5 nou-10;2 mil+5 coh+5 nou-5;3 rst+5 coh+5 com-5;4 nou+10 com+5 mil-10 coh-5;5 aut+10 nou+5 emp-5;6 fer+5 res+5 com-5;7 aut+5 pui+5 vil-5;8 coh+10 vil+5 emp-5;9 mil+10 rst+5 nou-10
-ec_c1|1 rst+5 com-10;2 all+10 coh+5 com-5;3 aut+10 res+5 com-5;4 com+5 aut-5;5 com+15 emp+5 coh-5;6 aut+10 pui+5 com-5;7 pre+10 res-10
+ec_c1|1 rst+5 com-10;2 all+10 coh+5 com-5;3 aut+10 res+5 com-5;4 com+5 aut-5;5 com+15 emp+5 coh-5;6 aut+10 pui+5 com-5;7 pre+10 res-5
 gu_a1|1 bel-15 all+10 pui-10;2 rst+10 bel-10 pui-5;3 bel+5 nou+5 com-5;4 bel+10 pui+10 nou-5 san-5;5 bel+15 pui+20 all-15 san-5
 gu_a2|1 bel+5 rst+5 all-5;2 exp+10 bel+5 all-5;3 nou+5 bel+5 com-5;4 ass+5 bel+5 acc-5;5 pre+5 bel+5 com-5;6 fer+10 bel+5 tol-10;7 aut+5 pui+5 coh-5;8 com+10 bel+5 all-5;9 aut+5 pui+10 all-10;10 nat+5 bel+5 all-5;11 pui+5 bel+5 nou-5
 gu_b1|1 rst+10 pui+5 nou-10;2 pui+5 nat+5 nou-5;3 pui+5 rst+5 nat-5;4 pui+5 san-5;5 pui+10 aut+5 nou-5;6 pui+15 aut+5 res-10;7 pui+10 com-5 sta-10;8 pui+5 coh-5 sta-5;9 all+10 pui+5 rst-5
@@ -7338,30 +7338,30 @@ na_a2|1 mil+5 exp+5 nou-5;2 mil+10 nou-5;3 nou+5 mil+5 exp-5;4 nou+15 vil+5 mil-
 ex_a4|1 tra+10 rst+5 inv-15 emp-10;2 tra+5 inv-5 emp-5;3 inv+5 emp+5 tra-5;4 inv+10 emp+10 tra-10
 fa_b4|1 ass+10 acc+5 coh-5;2 all+5 san+10 coh-5;3 coh+10 all-10;4 coh+5 res+5 san-10;5 aut+5 sta+5 ass-5;6 all+10 san+5 coh-5;7 san+10 tra+5 coh-5;8 fer+10 ass-5 tol-5;9 acc+10 ass+5 coh-5
 fa_d1|1 san+5 exp+5 tra-5;2 tra+5 san-5;3 san+10 nat+5 tra-5;4 tra+5 san+5 inv-5;5 nat+10 tra-5;6 all+5 tra+5 sta-5;7 all+10 coh-5;8 nat+5 san-5;9 art+10 san-5;10 tra+10 inv+5 res-5;11 pui+10 aut+5 nat-5 emp-5;12 fer+10 tra+5 emp-5
-ec_e1|1 coh+5 all+5 res-10;2 res+5 sta+5 com-5;3 pre+10 art+5 coh-5;4 com+10 res+5 coh-10;5 coh+5 pre+5 res-10;6 fer+5 pre+5 res-10
+ec_e1|1 coh+5 all+5 res-5;2 res+5 sta+5 com-5;3 pre+10 art+5 coh-5;4 com+10 res+5 coh-10;5 coh+5 pre+5 res-10;6 fer+5 pre+5 res-10
 au_c4|1 rst+10 acc-10 ass-10;2 rst+5 acc-5 ass-5;3 acc+5 com+5 coh-5;4 acc+5 ass+5 coh-5;5 acc+10 ass+10 coh-10
 na_a1|1 exp+15 rst-10;2 mil+5 all+5 rst-5;3 rst+15 exp-10;4 com+5 nou+5 mil-10;5 exp+10 pui+5 all-5;6 coh+10 bel+5 sta-5
-ex_a3|1 inv+10 tra+5 art-5;2 tra+5 inv-5;3 art+10 inv-5;4 com+5 art+5 tra-5;5 aut+10 inv-10
+ex_a3|1 inv+10 tra+5 art-5;2 tra+5 inv-5;3 art+10 inv-5;4 com+5 art+5 tra-5;5 aut+10 inv-5
 ec_f1|1 exp+5 res-10;2 res+5 inv+5 coh-5;3 res+10 coh+5 com-5;4 res+10 aut+5 coh-5;5 res+5 exp+5 mil-5;6 all+10 res+5 rst-5
 na_h1|1 rst+5 nav-10;2 san+5 nav-10;3 nou+5 nav+5 exp-5;4 nav+15 com+5 emp+5 coh-5;5 nav+15 exp+10 sta-10;6 mil+5 fer+5 nav-5;7 nou+5 nav-5
 so_f1|1 san+5 rst+5 vil-15 aut-5;2 mil+5 san+5 vil-5;3 coh+5 nou+5 exp-5;4 vil+15 com+5 inv+5 san-10;5 exp+5 coh+5 vil-10
 so_f2|1 exp+15 coh-5;2 nou+5 exp+5 mil-10;3 bel+10 exp+10 all-10;4 mil+10 san+5 nat-10;5 vil+5 nou+5 san-10;6 com+10 all+5 res-5
 fa_f1|1 nat+15 exp+5 san-10;2 nat+5 san+5 res-5;3 san+10 tra+5 nat-10;4 res+10 nat-15;5 
 qu_f1|1 coh+5 san-5;2 san+10 coh-5;3 san+5 tra+5;4 san+15 res-5 fer-5;5 san+10 nou-5;6 fer+5 san-10
-di_a1|1 mil+10 tol+5 cnv-10;2 tra+5 coh+5 cnv-10;3 mil+10 cnv-5;4 tol+5 fer-5;5 tol+10 cnv-5;6 aut+5 tol+5 cnv-5;7 cnv+10 fer+5 tol-10;8 fer+10 coh+5 tol-10;9 nav+5 inv+5 cnv-5;10 mil+10 nou-5;11 cnv+5 coh+5 inv-5;12 inv+5 tol+10 fer-10;13 inv+5 tol+5 fer-15
+di_a1|1 mil+10 tol+5 cnv-10;2 tra+5 coh+5 cnv-10;3 mil+10 cnv-5;4 tol+5 fer-5;5 tol+10 cnv-5;6 aut+5 tol+5 cnv-5;7 cnv+10 fer+5 tol-10;8 fer+10 coh+5 tol-10;9 nav+5 inv+5 cnv-5;10 mil+10 nou-5;11 cnv+5 coh+5 inv-5;12 inv+5 tol+10 fer-10;13 inv+10 tol+5 fer-15
 especes_o|1 ;2 acc+10 all+5 coh-5;3 tol+5 ass-5;4 pre+5 acc-5;5 pre+5 rst+5 acc-10;6 coh+5 acc-5;7 mil+5 acc+5 pre-5;8 rst+5 coh+5 acc-15;9 all+10 com+5 ass-5;10 tol+5 acc-5;11 acc+15 ass+5 rst-5
-mo_b1|1 fer-10 inv+5;2 fer+5 pui+5 san-5;3 mil+5 sta+5 inv-5;4 tra+5 rst+5 exp-10;5 tra+10 aut+5 inv-5;6 tol+5 fer-5;7 fer+10 res-5
-mo_b4|1 tol+5 coh-5;2 coh+10 pui-5;3 pui+10 bel+5 san-5;4 fer+5 coh+5 res-5;5 aut+10 coh-5;6 fer+10 cnv+5 tol-10;7 tra+5 res-5
-co_b1|1 inv+5 coh-5;2 coh+5 san-5;3 mil+5 coh+5 inv-5;4 coh+10 tol-5 inv-5;5 coh+5 pre-5;6 coh+5 tra+5 acc-5;7 sta+5 coh+5 inv-5;8 coh+5 fer+5 inv-5;9 sta+10 coh-5;10 aut+10 fer+5 tol-10;11 coh+10 tol-5 cnv-5;12 fer+5 coh+5 inv-5
-or_a1|1 tol+5 cnv-5;2 san+5 tra+5 aut-5;3 tra+5 fer+5 res-5;4 aut+10 cnv+5 tra+5 res-10 inv-5
-re_n1|1 ;2 inv+5 tol+5 aut-5;3 sta+5 inv-5;4 aut+5 sta+5 inv-5;5 aut+15 tol-5 inv-5;6 aut+10 fer-5;7 aut+10 fer+5 inv-10 tol-5;8 all+10 cnv+5 aut-10;9 inv+5 fer+5 sta-10
+mo_b1|1 fer-10 inv+5;2 fer+5 pui+5 san-5;3 mil+5 sta+5 pui-5;4 tra+5 rst+5 exp-10;5 tra+10 aut+5 exp-5;6 tol+5 fer-5;7 fer+10 res-5
+mo_b4|1 tol+5 coh-5;2 coh+5 sta+5 pui-5;3 pui+10 bel+5 san-5;4 fer+5 coh+5 com-5;5 aut+10 coh-5;6 fer+10 cnv+5 tol-10;7 tra+5 res-5
+co_b1|1 inv+5 coh-5;2 coh+5 san-5;3 mil+5 coh+5 inv-5;4 coh+5 tra+5 tol-5;5 coh+5 pre-5;6 coh+5 tra+5 acc-5;7 sta+5 coh+5 inv-5;8 coh+5 fer+5 inv-5;9 sta+10 coh-5;10 aut+10 fer+5 tol-10;11 coh+10 tol-5 cnv-5;12 fer+5 coh+5 inv-5
+or_a1|1 tol+5 cnv-5;2 san+5 tra+5 aut-5;3 tra+5 fer+5 res-5;4 aut+10 cnv+5 tra+5 res-5 inv-5
+re_n1|1 ;2 inv+5 tol+5 aut-5;3 sta+5 tra+5 inv-5;4 aut+5 sta+5 inv-5;5 aut+15 sta-5 tol-5;6 aut+10 fer-5;7 aut+10 fer+5 inv-10 tol-5;8 all+10 cnv+5 aut-10;9 inv+5 fer+5 sta-10
 or_d2|1 tol+10 cnv-5;2 tol+10 emp+5 fer-5;3 cnv+15 tol-5;4 cnv+10 aut+5 tol-15 coh-5;5 aut+5 res+5 cnv+5 tol-5;6 inv+5 tol+5 fer-5;7 fer+10 coh+5 tol-15 inv-5;8 bel+15 cnv+5 all-10 tol-10;9 rst+10 cnv-10;10 coh+5 cnv-10 rst+5;11 fer+10 coh-5 inv-5;12 ;13 tol+15 ass+5 fer-5
-pr_a4|1 res+5 fer-5;2 fer+5 res-5;3 art+5 fer+5 res-5;4 fer+5 coh+5 nou-5;5 aut+10 fer+10 nat-5 all-10;6 fer+10 san-5;7 tra+5 coh+5;8 aut+5 art+5 com-5
-or_b5|1 coh+10 cnv-15;2 fer+5 coh+5 cnv-5;3 cnv+5 inv+5 coh-5;4 cnv+10 tol-5;5 cnv+10 ass+5 all-10;6 cnv+5 all+5
-or_b1|1 tra+5 coh+5 cnv-10;2 tra+10 cnv-5;3 tra+5 cnv+5;4 fer+5 coh+5 inv-5;5 cnv+5 art+5 res-5;6 tra+10 cnv+5 inv-5;7 fer+10 tra-5;8 coh+5 art+5 res-5;9 cnv+15 sta-5;10 tra+10 aut+5 res-5;11 coh+5 inv-5
-di_a4|1 inv+5 fer-5;2 fer+5 res-5;3 coh+10 fer+5 inv-5;4 fer+5 sta-5;5 coh+5 fer+5 pui-5
+pr_a4|1 res+5 fer-5;2 fer+5 nou-5;3 art+5 fer+5 res-5;4 fer+5 pre+5 nou-5;5 aut+10 fer+10 nat-5 all-10;6 fer+10 san-5;7 tra+5 coh+5;8 aut+5 art+5 com-5
+or_b5|1 coh+5 tra+5 cnv-10;2 fer+5 coh+5 cnv-5;3 cnv+5 inv+5 coh-5;4 cnv+10 tol-5;5 cnv+10 ass+5 all-10;6 cnv+5 all+5
+or_b1|1 tra+5 coh+5 cnv-10;2 tra+10 cnv-5;3 tra+5 cnv+5;4 fer+5 coh+5 inv-5;5 cnv+5 art+5 res-5;6 tra+10 cnv+5 inv-5;7 fer+10 tra-5;8 coh+5 art+5 res-5;9 cnv+15 sta-5;10 tra+10 aut+5 res-5;11 coh+5 tra+5 inv-5
+di_a4|1 inv+5 fer-5;2 fer+5 com-5;3 coh+10 fer+5 inv-5;4 fer+5 sta-5;5 coh+5 fer+5 pui-5
 co_d1|1 nat+15 exp+5 san-10;2 san+10 coh+5 res-5;3 coh+5 mil+5 nat-10;4 tra+5 coh+5 inv-5;5 aut+5 fer+5 nat-5;6 
-co_d2|1 com+10 pre+5 coh-5;2 coh+5 fer+5 com-10;3 coh+10 san+5 res-5;4 aut+10 fer+5 com-5;5 
+co_d2|1 com+10 pre+5 coh-5;2 coh+5 fer+5 com-10;3 coh+5 san+5 com-5;4 aut+10 fer+5 com-5;5 
 co_d3|1 inv+15 tra+5 fer-5;2 tra+5 inv+5 cnv-5;3 tra+10 aut+5 inv-10;4 fer+10 coh+5 inv-15;5 
 principes|1 mil+10 nou-5;2 mil+15 nou-5;3 rst+10 com-5;4 tol+5 com-10 sta+5;5 mil+10 inv-10;6 fer+10 aut+5 res-10;7 tra+10 inv-10;8 rst+10 exp-10;9 mil+10 art-5;10 inv+5 fer+5 nou-5;11 rst+10 ass+5 exp-10;12 mil+10 acc+5 nou-5;13 mil+5 nou+5 vil-5;14 mil+15 san+5 pui-10 nou-5;15 pui+10 bel+5 coh-10;16 san+10 coh+5 pui-10;17 acc+15 all+5 rst-5;18 coh+15 fer+5 acc-10;19 acc+10 ass+10 rst-5;20 san+5 sta+5 nat-5;21 san+10 nat+5 bel-5;22 san+10 inv+5 tra-5;23 tra+15 sta+5 inv-10;24 tra+10 sta+10 inv-10;25 pui+5 fer+5 san-5;26 san+10 fer+5 pui-5;27 tol+5 sta+5;28 inv+10 san+5 fer-5;29 fer+10 tra+5 res-5;30 exp+5 inv+5 tra-5;31 pui+10 coh+5 san-5;32 bel+10 coh-10 fer+5;33 san+5 pui-5 inv-5;34 pui+10 tol+5 san-5;35 inv+10 tol+10 fer-10;36 fer+10 tra+5 cnv-10;37 cnv+10 coh+5 inv-5;38 tra+15 sta+5 inv-10;39 tol+15 acc+5 cnv-10;40 fer+5 inv+5 art-5;41 sta+10 cnv-5;42 tra+10 com-5;43 fer+5 inv+5 sta-5;44 cnv+10 fer+5 tol-10;45 cnv+10 inv+5 sta-10;46 sta+10 res+5 pui-5;47 coh+15 res-5 com-5;48 nou+5 art+10 tol-5;49 res+10 tol+5 com-10;50 coh+10 fer+5 res-5;51 all+10 coh+5 com-5;52 bel+10 rst+10 sta-10;53 all+10 coh+10 pui-10;54 aut+15 sta+5 inv-10;55 inv+10 aut-10;56 pui+10 rst+5 san-5;57 tol+5 cnv-10 fer+5;58 acc+15 com+5 res-5;59 fer+10 rst+5 cnv-15;60 aut+10 sta+10 inv-10 coh-5;61 coh+15 aut-10;62 coh+5 sta-10 res+5;63 fer+15 cnv+5 res-10;64 tra+10 pre+5 inv-10;65 inv+10 cnv+5 tra-5;66 fer+10 bel+5 pui+5 tol-15;67 exp+5 inv+5 sta-5;68 sta+10 pui+5 inv-10;69 com+10 fer+5 coh-5;70 tra+15 fer+5 inv-15;71 inv+10 tol+10 tra-10;72 inv+5 exp+5 coh-5;73 coh+15 inv-5;74 exp+10 com+5 vil-5;75 tra+10 fer+5 res-5;76 all+10 coh+5 san-5;77 art+5 fer+5 tol-5;78 san+10 nav+5 rst-5;79 nou+5 fer+5 com-5;80 san+15 pui+5 com-5;81 pui+10 fer+5 san-10;82 coh+10 pre+5 res-10;83 coh+5 fer+5 san-10;84 art+15 pre+5 res-5;85 inv+5 tra+5 com-5;86 nou+10 fer+5 exp-5;87 nou+5 fer+5 com-5;88 nou+10 sta+5 inv-5;89 art+10 nou+10 fer-5;90 all+5 mil+10 com-5;91 fer+10 coh+5 res-10;92 rst+10 fer+5 vil-10;93 aut+10 pre+5 sta-10;94 aut+15 fer+5 inv-5 tol-5;95 coh+10 sta+5 pre-5;96 tol+5 inv+5 aut-5;97 rst+10 coh+5 aut-20;98 sta+15 inv+5 aut-5;99 aut+15 exp+5 pui+5 all-10;100 cnv+10 fer+5 coh-5;101 coh+10 san+5 fer-5;102 inv+10 tra+5 cnv-5;103 cnv+15 fer+5 tol-5;104 coh+15 acc-5;105 tol+5 sta+10 com-10;106 art+5 com+5 fer+5 tol-10;107 tol+15 cnv+5 fer-10;108 coh+10 fer+10 cnv-15;109 cnv+20 emp+5 tol-10;110 coh+15 rst+5 cnv-20;111 tol+15 cnv-5;112 tol+10 aut+5 cnv-5;113 tol+20 acc+5 fer-10;114 ass+15 coh+5 rst-5;115 fer+15 coh+5 tol-20 inv-10;116 coh+10 fer+5 com-10;117 com+15 pre+5 coh-10;118 aut+10 fer+5 com-5;119 coh+10 com-10;120 san+20 res-5;121 coh+15 san+5 com-10;122 inv+15 tra+5 fer-5;123 fer+5 tra+5 inv-5;124 inv+15 tol+5 fer-5;125 inv+10 tra+5 aut-10;126 tra+10 aut+5 inv-10;127 fer+15 tol-5 sta-10;128 inv+10 nav+5 com-5;129 art+10 cnv+5 res-5;130 fer+10 art-10;131 inv+10 tol+5 fer-15;132 mil+15 all+5 com-10;133 tra+10 mil+5 inv-5;134 sta+10 mil+10 com-5;135 tol+10 sta+5 pui-5;136 mil+5 acc+10 rst-5;137 coh+20 inv-5;138 mil+10 inv-5;139 san+10 nat+5 aut-5;140 fer+5 coh+5 res-5;141 tra+15 pre+5 inv-5;142 mil+5 tra+5 fer+5 com-5;143 inv+10 tra+5 san-5;144 san+10 mil+5 sta-5;145 tra+10 tol+5 pui-5;146 coh+10 pre-5;147 san+5 coh+5 nou-5;148 sta+10 all+5 inv-5;149 fer+10 tra+5 sta-5;150 fer+15 bel+10 pui+5 all-15;151 fer+10 coh+5 inv-10;152 pui+10 bel+5 sta-5;153 coh+10 tol+5 inv-5;154 coh+10 acc+5 res-5;155 fer+10 san+5 inv-5;156 mil+10 nou-5 coh+5;157 mil+5 nou+5 com-5;158 nou+5 coh+5 sta-15;159 aut+15 pre+5 coh-10;160 san+5 cnv+10 com-5;161 fer+15 tol+5 pui-5;162 inv+15 tra+5 aut-5;163 cnv+10 coh+5 tra-5;164 coh+5 fer+5 nou-5;165 fer+10 pre+5 res-15;166 art+5 fer+5 com-5;167 pui+15 bel+5 san-10;168 tra-5 coh+5 inv+5;169 inv+15 art+5 fer-15;170 pui+10 coh+5 bel+5 com-5;171 mil+15 nou-5;172 art+15 pre+5 pui-5;173 mil+15 coh+5 com-5
 na_e1|1 coh+3;2 mil+3 fer+2;3 rst+3;4 pre+3;5 san+2 coh+2;6 pui+8 exp+5@prairie,froid,savane,aride;7 nou+3 res+3;8 ;9 
@@ -7375,8 +7375,211 @@ specialistes|1 tol+2;2 san+2;3 san+3;4 fer+2;5 tra+3;6 rst+2;7 tra+2;8 nav+2;9 n
 const REGLES=['fa_a1','fa_b1','fa_b4','fa_c1','fa_e1','ec_a1','so_a1','so_b1','po_b1','po_e1','gu_a2','gu_b1','au_c4','re_n1'];
 /* questions facultatives : jamais réclamées, petit effet ou aucun */
 const FACUL={culture:'na_e1 na_c7 na_e2 na_c6 na_c5 na_c4 na_e3 na_e4 na_e5 na_f1 na_f2 na_f3 na_f4 na_f5 na_f6 na_f7 na_f8 na_f9 ex_c6 meprise qu_a7 qu_b6 qu_c5 ex_d5 pa_d6 pt_e1'.split(' '),religion:'puissances specialistes origine mo_b2 mo_b3 mo_c1 pr_e1'.split(' ')};
+
+</script><script>
+/* Réponses qui manquaient aux cultures et religions prêtes (29/12), pour les questions remises ou nouvelles.
+   Écrites de mémoire par Claude, à corriger. « - » : mal connu, laissé vide. Les peuples connus par les fouilles seulement n'ont que ce que les traces laissent penser.
+   Cultures, dans l'ordre : */
+const RANGC='risque so_f1 so_f2 fa_f1 ec_f1 qu_f1 na_h1 ec_a1 ec_e1 ex_a3 ex_a4 gu_a2 gu_b1 gu_c2 na_a1 na_a2 au_b2 fa_b4 fa_e1 au_c2 au_c4'.split(' ');
+const CPLC=`Hauts elfes|2 4 4 3 4 4 4 7 3 4 2 5 6 6 3 3 3 5 4 4,6 3
+Elfes sylvains|3 2 4 3 3 3 6 2 1 1 2 2 3 6 3 2 2 1 1 2 3
+Elfes des mers|4 4 6,1 3 2 5 4,5 4 4 1 4 8 1 2 1 1 4 6 10 1 5
+Gnomes|4 4 6 3 2 4 1 4 4 3 4 2 1 6 4 4 2 1 1 4 4
+Nains des montagnes|2 4 5 3 4 3 1 3 4,2 3 2 2,1 6,3 2 3 4 1 3 4 7 2
+Petit peuple des collines (hobbits)|1 2 2 2 2 3 2 3 5 1 2 2 1 6 3 3 6 4 1 5 3
+Nains des collines|3 3 6 3 2 3 1 3,4 4 3 3 2 1 2 4 4 2 1 1 1 4
+Royaume des chevaliers|3 3 3 1 4 6 1 7 3 5 2 5,6 5 2 4 4 3 5 4 5 2
+Cavaliers des plaines|5 5 3 1 5 1 7 2 1 1 3 5,3 1 6 1 1 2 2 2 7 2
+Gens du nord|5 2 3,1 1 2 5 4,5 3 1,3 1 3 3,5 2 3 1 1 2 6 1 7 3
+Nomades du désert|4 5 1 2 6 2 7 3 1 2 2 1,3 2 6,2 2 2 2 4 2 1 3
+Clans orcs|5 5 3 1 5 1 7 2 1 1 3 5,3 1 1 1 1 2 2 8 7 4
+Orcs des terres sauvages|4 5 1 2 1 1 7 1 1 1 4 1 3 1 1 1 2 6 8 1 5
+Gobelins bricoleurs|5 4 5 2 3 3 4 2 4 3 4 8 1 2 2 4 2 1 1 4 4
+Gobelins des grottes et des bois|2 5 1 2 3 3 2 2 1 1 3 2 1 6 2 1 6 1 8 5 2
+Géants des glaces|3 1 4 3 5 1 1 1 2 1 3 2 1 6 2 1 2 6 1 4 3
+Géants des collines|1 2 4 3 5 3 2 9 1 2 2 1 1 6 3 2 1 2 3 5 2
+Vallée de l'Indus|- 4 - - 4 5 4,3 - - - 3 - - - - 4 - - -
+Minoens|- 3 6 - 4 5 4,6 - 3 - 4 - - - - - - - -
+Cucuteni-Trypillia|- 3 5 - 3 - 7 - - - - - - - - 4 - - -
+Çatal Höyük|- 3 5 - 2 1 7 3 - - 2 - - - 3 3 - - -
+Natoufiens|- 3 5 2 3 - 3 2 - - 3 - - - 3 1 - - -
+Magdaléniens|- 5 1 3 3,6 1 3 - 1 1 3 - - - 2 1 - 6 -
+Étrusques|3 4 6 2 4 6 4 7 3,6 5 3 2,8 2 4,3 4 4 2 5 1
+Celtes|4 2 1,3 1 2 3 1 3 3,5 2 3 5,3 5 5,3 3 4 2 5 1
+Scythes|5 5 3 1 5 6 1 2 6 - 1 3,5 1,3 5,3 3 1 1 - 2
+Nabatéens|3 5 6 - 4 5 1 3 2 3 4 8 2 2 4 4 2 3 1
+Garamantes|- 3 - - 4 - 7 - 6 - - 3,4 - 3 - 4 - - -
+Aksoum et Éthiopie|3 2 2 1 4 6 4 5,6 3 5 3 6,8 2,6 3 4 4 5 8 1
+Bénin et Yoruba|3 4 5 1 2 3,6 1 3,5 3 3 3 9,4 2 3 3 3 3 2 1
+Grand Zimbabwe|- 3 1 1 5 - 7 5 4 - 3 - - - 3 1 - - -
+Dogon|2 3 5 1 2 3 7 9,3 5 2 1 2 2 - 3 3 6 2 2
+Maasaï|5 5 3 1 5 3 7 2 4 2 1 3 4 6 5 1 5 2 2
+Himba|3 5 1 1 5 3 7 2 4 1 1 3 2 - 3 1 2 2 6
+Jōmon|- 3 1 2 3 - 3 - - - 3 - - - 3 3 - - -
+Aïnous|3 2 6 2 3 3 3,4 2 1 1 3 2,1 2 2 2 2 2 6 7
+Inde classique|2 3 2 1 2 4 1 5,3 3 5 3 7,2 5,6 7 3 4 3 5,3 2
+Khmers|3 3 5 1 4 4 3 5 3 5 3 9,7 6 3 3 4 3 5 3
+Na du Yunnan|2 3 4 2 2 3 6 3 4 1 3 2 2 6 3 3 2 2 8
+Toraja|2 2 5 1 4 6 1 3 5,6 3 1 1 2 3 3 4 2 5 1
+Kalash|2 3 4 2 2 6 7 3 5 1 1 2 2 6 3 3 6 2 2
+Sâmes|3 5 1 2 5 3 3 2 2 1 3 - - - 2 2 6 6 5
+Tchouktches et peuples de Sibérie|4 5 1 2 5 6 3 1 1 1 3 3,2 2,3 5 2 1 1 6 5
+Haïdas et voisins|4 3 6 2 3 6 4,3 3 1,3 3 3 4,5 2,8 3 3 2 3 2 6
+Lakotas|5 5 3 2 3 3 7 1 1 1 4 5,3 2 1 2 1 1 2 9
+Cahokia|- 4 5 1 4 - 3 - 3 - 3 - - - - 4 - - -
+Mayas|3 3 2 1 2 3 3,4 3,5 3 5 3 9,5 5 4 3 4,3 3 5 2
+Caral|- 4 6 - 4 - 3 6 - - 3 - - - - 4 - - -
+Moche|- 3 5 1 4 3 3 5 6,3 5 3 6 5 4 - 4 - - -
+Chachapoyas|- 2 2 - 2 3 1 - - - - 2 - - 3 4 - - -
+Tupi-Guaranis|4 3 1 2 1 6 3,4 2 1 2 3 1 2 4,1 1 2 1 4 8
+Maoris|5 3 3 1 3 6 4,3 3 1 2,3 4 2,1 2,3 3,5 3 2 3 3 4
+Rapa Nui|4 2 5 - 2 - 5 3 3 3 3 2 5 5 3 5 1 - 4
+Trobriandais|4 3 6 2 3 6 4 3 1,5 3 3 5 2 6 3 3 2 2 6
+Guanches|- 2 5 - 5 3 2 5 - - 1 2 2 6 3 1 1 3 -
+Byzantins|2 4 5 2 4 4 4 4,5 3 5 2 7,2 6,7 2 3 4 5 8 1
+Islande médiévale|4 1 1 2 2 5 4,5 4 1 1 3 1,5 2 6 5 5 2 6 1
+Cosaques|5 5 1 2 1 1 4 2 5 1 3 3,6 1 2 5 1 4 8 1
+Hittites|2 3 2 1 4 6 2 5,3 4 5 3 7,2 6 7,3 4 4 2 3 2
+Koush et Méroé|- 3 - 1 4 6 1 5 6,3 5 3 7,9 2 3 3 4 3 5 -
+Touaregs|4 5 1 2 6 3 7 3 1 2 2 3 5 3 2 1 3 5 7
+Akan|3 3 2 1 2 3,6 1 3,9 3 3 3 9,2 2 3 3 3 3 2 6
+Kongo|3 3 2 1 2 6 3 3,5 3 2 4 4,9 2 3 3 2 3 2 6
+Swahili|3 4 6 2 4 5 4 3,4 3 4 4 8 7 2 4 1 4 5 1
+Pygmées Aka et Mbuti|3 5 1 3 1 3 7 2 1 1 3 - - - 2 2 2 2 8
+Germains|4 2 1,3 1 2 6 1 2 1 1 3 3,5 2 3,4 1 1 1 3 2
+Slaves et Rus|3 3 1,2 1 2 5,3 4 8 2 1 3 3 2 3 2 2 2 2 2
+France médiévale|2 3 2 1 2 6 1 7 1,3 5 2 5,6 5 2 4 4 2 5,8 4
+Tibétains|2 5 4 2 5 4 7 6,7 1 5 2 2,6 2 6 3 2 5 2 2
+Corée de Joseon|2 3 5 1 4 4 3 4,5 2 5 2 7 6 2 3 4 3 7 4
+Vietnamiens|3 3 2,5 1 2 3 3 8 2 5 3 2 1 6 3 4 6 7 1
+Javanais|2 3 5 1 2 3 4 8,5 3 5 3 9,7 6 3 3 4 2 3 1
+Ifugao|2 2 5 2 2 6 7 3 5 1 2 1 2 5 3 4 1 2 4
+Papous|3 3 3 2 2 6 7 3 1 3 3 1,2 2 5 3 3 2 2 2
+Fidjiens|4 3 3 2 3 6 4,3 3 1 3 2 5,2 2 4,5 3 3 1 4 1
+Micronésiens|4 2 1 4 3 6 4,5 3 5 3,4 3 5 2 6 3 3 2 2 7
+Olmèques|- 3 - 1 - 6 3 - - 5 3 - - - - 4 - - -
+Teotihuacan|- 4 5 1 4 - 7 - - 3 3 9 6 4 - 4 4 - -
+Muiscas|2 2 2 1 4 6 6 3 1 5 3 2,5 5 4 3 4 2 2 6
+Mapuches|4 1 3 1 2 6 1 3 5 1 3 1,2 2 2,1 3 2 1 2 1
+Yanomami|4 3 1 2 1 6 2 2 1 1 3 1,10 2 1 1 1 1 4 9
+Navajos|3 1 1 2 5 3 1 3 1 4 4 3 2 1 3 2 1 2 7
+Gravettiens|- 5 1 3 3,6 1 7 - 6 1 3 - - - 2 1 - 6 9
+Bâtisseurs de mégalithes|- 2 2 2 - - 3 9 - - 3 - - - 3 3 - - -`;
+const COMPLETS=Object.fromEntries(CPLC.split('\n').map(l=>{const[n,r]=l.split('|');return[n,r.split(' ').map((x,i)=>x!='-'&&RANGC[i]+'='+x).filter(Boolean).join(' ')]}));
+for(const x of 'Égypte ancienne 1;Mésopotamie 3;Grecs 4;Spartiates 1;Romains 3;Vikings 5;Mongols 4;Perses achéménides 3;Mali et Songhaï 3;San 3;Chine impériale 2;Japon féodal 3;Inuits 2;Iroquois 3;Aztèques 3;Incas 2;Polynésiens 5;Venise 3;Phéniciens et Carthage 4;Arabes abbassides 3;Ottomans 3;Zoulous 4;Comanches 5;Aborigènes d\'Australie 2;Assyriens 4;Hopi et Pueblos 1;Hébreux 2'.split(';')){const i=x.lastIndexOf(' ');COMPLETS[x.slice(0,i)]='risque='+x.slice(i+1)}
+/* Religions, dans l'ordre. Pour les religions réelles, « pourquoi plusieurs espèces » est « on n'en parle pas ». Ce que l'islam et les christianismes font face aux autres croyances reste vide : trop variable. */
+const RANGR='di_a4 mo_b4 co_d1 co_d2 co_d3 or_b1 or_b5 pr_a4 or_d2 re_n1 co_b1 di_a1 mo_b1 or_a1'.split(' ');
+const CPLR=`Le culte des étoiles|1 2 3 5 1 - 2 7
+Le culte de la forêt|2 1 2 3 2 - 1 3
+Le culte de la forge et des aïeux|2 2 4 4 3 - 1 3
+Les fêtes des saisons|5 1 1 3 5 - 1 2
+Le panthéon des royaumes|3 - 1 4 2 10 1 8 3
+Les dieux du nord|4 - 1 3 5 - 1 4
+Les esprits et les aïeux|2 3 1 3 5 - 1 4 - - 3
+Le culte de la Lune|5 1 2 3 5 - 1 7
+Les esprits de la montagne|2 4 4 3 5 - 1 2
+Religion égyptienne|2 4,2 1 1 3 6 1 2,3
+Religion mésopotamienne|4 4 1 1 3 6 1 2,4
+Croyances de l'Indus|- - - - - - - -
+Religion minoenne|2 - - - - - 1 3,4
+Croyances de Trypillia|2 - 1 - - - 1 3
+Croyances de Çatal Höyük|2 4 1 - 5 - 1 4
+Croyances natoufiennes|- 4 - - 5 - 1 2
+Croyances des grottes ornées|- - 6 5 5 5 1 -
+Religion grecque|4 4 6 1 2 3,5 1 4 13
+Religion romaine|2 4 1 1 2 1 1 4,3 - 6
+Religion étrusque|2 - 1 1 3 - 1 4
+Religion celtique|4 1 1 4 3 2 1 3,4 13
+Religion nordique|4 - 1 3 5 - 1 4 - 6
+Religion scythe|2 4 1 5 5 3 1 4
+Religion du ciel et des chamans|2 4 1 5 5 - 1 4
+Mazdéisme|5 - 1 1 2 - 1 7 - 3
+Religion nabatéenne|2 - - 1 - - 1 4 13
+Christianisme éthiopien|3 - 1 2 2 - 2,1 7,6 - 5
+Islam|3 - 1 3 1 - 3,1 7,8 - -
+Religion yoruba|2 4 1 1 3 - 1 4,2
+Croyances du Grand Zimbabwe|2 4 1 1 5 - 1 2
+Religion dogon|2 4 1 3 3 2,8 2 4,2
+Croyances san|4 1 6 3 5 - 1 1
+Religion maasaï|3 - 1 1 5 - 1 4
+Religion himba|2 4 1 3 5 - 1 4 - 1
+Religion chinoise|2 - 1,4 1 3 1,6 1 2,8
+Shinto et bouddhisme|2 - 4 4 2 2,11 1 2,3 - - 9
+Croyances jōmon|2 - 1 5 5 - 1 3
+Religion aïnoue|2 4 2 3 5 - 1 2,4
+Hindouisme|2 - 1 3 1 - 1 2,3
+Religion khmère|2 - 1 4 3 - 1 8,3
+Religion na|2 4 4 3 5 - 1 2 - - 3
+Religion toraja|2 - 1 3 5 4 1 4 - 1
+Religion kalash|2 1 1 3 5 4 1 4
+Religion sâme|2 4 2 3 5 - 1 4
+Chamanisme sibérien|2 - 1 3 5 - 1 4
+Religion inuite|4 - 2 3 5 - 1 7
+Religion de la côte nord-ouest|2 4 4 3 5 8 2 2 - 3
+Religion iroquoise|5 1 2 3 5 - 1 7
+Religion lakota|2 2 4 3 5 - 1 6
+Religion pueblo|2 4 4 3 3 8 2 2
+Croyances de Cahokia|2 4 1 - - - 1 5
+Religion maya|2 - 1 4 3 - 1 6
+Religion aztèque|2 - 1 4 3 10 1 5,6 - 6
+Religion inca|2 5 1 4 3 11 1,5 4,2 - 6
+Croyances de Caral|- - - - - - - -
+Religion moche|2 5 1 4 - - 1 5
+Croyances des Chachapoyas|2 4 - - - 1 1 2
+Religion tupi-guarani|2 3 1 3 5 - 1 7
+Religion polynésienne|2 5 1 3 3 - 1 2,5
+Religion maorie|2 - 1 3 3 - 1 2
+Religion de Rapa Nui|2 4 1 4 3 - 1 2
+Croyances trobriandaises|1 1 1 3 5 - 1 2 - 3
+Religion du Rêve|2 4 4 3 3 - 2 7
+Religion guanche|2 4 1 5 5 - 1 2
+Christianisme orthodoxe|3 - 1,2 2 2 5,6 2,1 7 - 6
+Christianisme catholique|3 - 1,2 2 2 5,9,10 2,1 7,8 - -
+Judaïsme|3 2 1 3 1 - 1 7 - - 4
+Bouddhisme|1 - 3 2 2 - 3 7,3
+Jaïnisme|1 - 3 2 1 - 1,3 7
+Taoïsme|1 1 3 2 1 - 3 7
+Manichéisme|1 2 3 2 1 - 4 7 9 1
+Sikhisme|5 - 2 3 2 - 3 7,2
+Protestantisme|3 - 1 1 1 - 3,1 7
+Religion phénicienne et punique|2 4 1 1 5 1 1 4,8 13 3
+Religion hittite|4 4 1 4 3 6 1 2,4
+Religion assyrienne|3 4 1 4 3 6 1 4,3 - 6
+Religion de Koush|2 4 1 4 3 6 1 2 - - 4
+Religion akan|- 4 1 1 5 - 1 2,4
+Religion kongo|2 4 1 3 5 - 2 3,2 2
+Religion zouloue|2 4 1 3 5 - 1 4
+Croyances des Pygmées|5 1 1 3 5 - 1 7
+Religion germanique ancienne|4 3 1 3 5 - 1 4,3 13 - 6
+Religion slave|2 4 1 3 5 - 1 2 - 1
+Bouddhisme tibétain|5 - 5 4 3 - 1,2 7,2
+Confucianisme|1 2 1,4 2 1 10 4 2 6 6
+Religion vietnamienne|2 4 1,4 1 5 - 1 2
+Hindouisme et bouddhisme javanais|2 - 1 3 2 - 1 2,3
+Religion ifugao|2 4 1 3 5 - 1 4
+Croyances papoues|2 4 1 3 3 2 2 4 - 3
+Religion fidjienne ancienne|2 - 1 4 3 - 1 2,5
+Religion micronésienne|2 4 1 3 3 - 1 2
+Religion olmèque|2 - 1 4 - 5 1 3 - - - 6
+Religion de Teotihuacan|2 - 1 4 3 5 1 5,3
+Religion muisca|2 - 1 4 3 - 1 3,5
+Religion mapuche|2 - 1 3 5 - 1 4
+Chamanisme yanomami|2 1 6 3 5 - 1 7
+Religion navajo|2 4 4 3 3 - 1 7 - - - - 4
+Croyances comanches|2 3 6 3 5 - 1 7
+Croyances gravettiennes|- 4 - 5 5 - 1 3
+Croyances des mégalithes|2 4 4 - - 11 1 3 - 3
+Bön|2 - 4 3 3 - 1 7,3 - 3
+Religion balte|2 4 1 3 5 - 1 2
+Religion finnoise|2 4 1 3 5 - 1 2
+Cultes à mystères|5 6 6 5 2 2 2 2
+Vaudou|2 4 4 3 5 - 2,1 2,4 - 2
+Chiisme|3 - 1 3 1 - 1,3 7,8 - -
+Soufisme|5 6 3 2 1 - 3 7
+Catharisme|1 2 3 2 2 - 2,4 7 - 2`;
+for(const l of CPLR.split('\n')){const[n,r]=l.split('|');COMPLETS[n]=(/^(Le|Les) /.test(n)?'':'especes_o=1 ')+r.split(' ').map((x,i)=>x!='-'&&RANGR[i]+'='+x).filter(Boolean).join(' ')}
 /* réponses ajoutées aux cultures réelles les plus connues (29/12), pour les questions remises ou nouvelles. Écrites de mémoire. */
-const COMPLETS=Object.fromEntries(`Égypte ancienne|so_f1=3 so_f2=2,5 fa_f1=1 ec_f1=4 qu_f1=4 na_h1=6,3 ec_a1=5,6 ec_e1=6,3 ex_a3=5 ex_a4=2 gu_a2=7,9 gu_b1=6,7 gu_c2=3 na_a1=3 na_a2=4 au_b2=1
+for(const[n,r]of `Égypte ancienne|so_f1=3 so_f2=2,5 fa_f1=1 ec_f1=4 qu_f1=4 na_h1=6,3 ec_a1=5,6 ec_e1=6,3 ex_a3=5 ex_a4=2 gu_a2=7,9 gu_b1=6,7 gu_c2=3 na_a1=3 na_a2=4 au_b2=1
 Mésopotamie|so_f1=4 so_f2=5,6 fa_f1=1 ec_f1=4 qu_f1=4 na_h1=4,3 ec_a1=6,4 ec_e1=4,3 ec_c1=5 ex_a3=5 ex_a4=3 gu_a2=2,8 gu_b1=6 gu_c2=3 na_a1=4 na_a2=4 au_b2=3
 Grecs|so_f1=4 so_f2=1,6 fa_f1=3 ec_f1=2 qu_f1=4 na_h1=4,3 ec_a1=4 ec_e1=3,1 ex_a3=1,4 ex_a4=4 gu_a2=2,5 gu_b1=2 gu_c2=3,2 na_a1=3 na_a2=4 au_b2=3
 Spartiates|so_f1=3 so_f2=3 fa_f1=2 ec_f1=2 qu_f1=2 na_h1=1 ec_a1=5 ec_e1=2 ex_a3=2 ex_a4=1 gu_a2=5,2 gu_b1=5,8 gu_c2=3 na_a1=5 na_a2=3 au_a1=5 au_b2=3
@@ -7402,7 +7605,71 @@ Comanches|so_f1=5 so_f2=3 fa_f1=2 ec_f1=5 qu_f1=1 na_h1=7 ec_a1=1 ec_e1=1 ex_a3=
 Aborigènes d'Australie|so_f1=5 so_f2=4 fa_f1=3 ec_f1=6 qu_f1=3 na_h1=3 ec_a1=9 ec_e1=1 ex_a3=2 ex_a4=2 na_a1=3 na_a2=3 au_b2=1
 Assyriens|so_f1=4 so_f2=3 fa_f1=1 ec_f1=4 qu_f1=6 na_h1=1 ec_a1=5 ec_e1=3 ex_a3=5 ex_a4=3 gu_a2=9,6 gu_b1=6 gu_c2=3,5 na_a1=5 na_a2=4 au_b2=5
 Hopi et Pueblos|so_f1=3 so_f2=5 fa_f1=3 ec_f1=3 qu_f1=3 na_h1=7 ec_a1=3 ec_e1=5 ex_a3=2 ex_a4=2 na_a1=3 na_a2=3 au_b2=2
-Hébreux|so_f1=3 so_f2=2 fa_f1=1 ec_f1=2 qu_f1=5 na_h1=2 ec_a1=3 ec_e1=1 ex_a3=1 ex_a4=2 gu_a2=2,6 gu_b1=2 gu_c2=3 na_a1=3 na_a2=3 au_b2=5`.split('\n').map(l=>l.split('|')));
+Hébreux|so_f1=3 so_f2=2 fa_f1=1 ec_f1=2 qu_f1=5 na_h1=2 ec_a1=3 ec_e1=1 ex_a3=1 ex_a4=2 gu_a2=2,6 gu_b1=2 gu_c2=3 na_a1=3 na_a2=3 au_b2=5`.split('\n').map(l=>l.split('|')))COMPLETS[n]+=' '+r;
+/* derniers trous des peuples assez connus */
+for(const x of `Elfes sylvains|so_a2=5,1
+Gnomes|so_a2=5,10
+Petit peuple des collines (hobbits)|so_a2=1,2
+Nains des collines|po_e1=7
+Royaume des chevaliers|so_a2=2,6
+Nomades du désert|so_a2=2,9
+Orcs des terres sauvages|so_a2=4
+Gobelins bricoleurs|so_a2=10
+Égypte ancienne|ec_c1=3
+Mésopotamie|so_a2=2,3
+Grecs|so_a2=2,3
+Spartiates|so_a2=2,6 fa_c1=7 ec_c1=1
+Romains|so_a2=2,3
+Étrusques|regles=3 ju_b1=9
+Celtes|so_a2=6,7 po_e1=7 ec_c1=4,2
+Vikings|ju_b1=9,5
+Scythes|regles=3 fa_d1=1
+Perses achéménides|ju_b1=9
+Nabatéens|so_a2=3,2 ju_b1=9
+Dogon|so_b1=1 ec_c1=4
+San|ec_c1=2
+Himba|so_b1=1 ju_b1=3 ec_c1=4
+Japon féodal|so_a2=2,6
+Aïnous|so_a2=8,9
+Na du Yunnan|so_a2=2
+Kalash|so_a2=9 so_b1=1 ec_c1=4
+Sâmes|so_a2=3 po_e1=6
+Tchouktches et peuples de Sibérie|so_a2=3,4
+Inuits|so_a2=4 fa_d1=1,7
+Iroquois|so_a2=4,9
+Hopi et Pueblos|so_a2=7,12
+Tupi-Guaranis|so_a2=4 ju_b1=7
+Aborigènes d'Australie|fa_a1=5
+Islande médiévale|po_e1=5
+Cosaques|so_a2=4 so_b1=1
+Phéniciens et Carthage|fa_d1=1
+Hittites|so_a2=2
+Assyriens|so_a2=8 fa_d1=1
+Hébreux|so_a2=1,7 fa_b1=2
+Touaregs|so_a2=2 fa_c1=8
+Kongo|so_a2=2
+Arabes abbassides|so_a2=2,5 fa_a1=2
+Germains|ju_b1=7,5
+Slaves et Rus|au_a1=1
+France médiévale|so_a2=2,6
+Corée de Joseon|so_a2=2,5
+Ifugao|fa_c1=4
+Papous|so_a2=9 fa_c1=2
+Muiscas|ec_c1=5
+Mapuches|so_a2=4,3
+Yanomami|so_a2=4
+Navajos|so_a2=3
+Religion étrusque|co_b1=4
+Religion celtique|co_b1=11
+Religion scythe|co_b1=2
+Religion phénicienne et punique|mo_b1=2
+Religion hittite|mo_b1=2
+Religion guanche|mo_b1=5
+Religion kalash|mo_b1=2
+Cultes à mystères|co_b1=10
+Soufisme|co_b1=8
+Religion nabatéenne|or_a1=3
+Bouddhisme|or_d2=3`.split('\n')){const[n,r]=x.split('|');COMPLETS[n]+=' '+r}
 
 </script><script>
 /* version téléphone : la réserve vit dans la base du téléphone (IndexedDB), sans réseau ni compte.
