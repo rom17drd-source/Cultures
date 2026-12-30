@@ -65,7 +65,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 </style></head><body>
 <main id="home"><svg class="weave" id="tissu" height="190" aria-hidden="true"></svg><div class="wrap">
 <h1>Cultures et religions</h1><button class="pri grand" data-a="new" data-v="culture">Créer une culture</button><button class="grand rel2" data-a="new" data-v="religion">Créer une religion</button><div class="two hzh"><button data-a="hznew" data-v="culture">Culture au hasard</button><button data-a="hznew" data-v="religion">Religion au hasard</button></div><button class="grand exi" data-a="exist">Partir d'une culture ou d'une religion existante</button>
-<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p><details class="part autres"><summary><b>Autres outils</b></summary><div class="two"><button data-a="cher0">Chercher</button><button data-a="creer0">Hasard et pièces</button></div><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Prête</option></select></div><button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button></details><p class="soft" id="ver">Version du 30 décembre, 16 h 00</p></div></main>
+<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p><details class="part autres"><summary><b>Autres outils</b></summary><div class="two"><button data-a="cher0">Chercher</button><button data-a="creer0">Hasard et pièces</button></div><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Prête</option></select></div><button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button></details><p class="soft" id="ver">Version du 30 décembre, 16 h 30</p></div></main>
 <main id="ed" hidden></main><dialog id="dlg"></dialog><div id="msg" role="status" popover="manual"></div>
 <script>
 /* Listes de base (Claude, 25/12/2026). Une ligne = Nom|phrase|conditions.
@@ -2673,6 +2673,7 @@ Un petit groupe||+tribu,cite,N,E ~1|
 Un grand groupe, mais pas tout le monde||+cite,urb,past ~4|
 Tous ceux qui ont le droit de siéger||+bande,B ~1|San, Athènes classique
 Une personne et un groupe ensemble||+etat,chef,cite ~1|
+Une fédération de groupes égaux||+tribu,cite ~1|
 @po_b2|Quel dirigeant ?|Pouvoir|2|Organisation|
 Meneur du moment||+bande,chasse,O ~1|
 Homme ou femme de prestige, suivi parce qu'il donne et aide||+tribu,trop ~1|Mélanésie, « big man »
@@ -3594,7 +3595,7 @@ Pour les siens ; Pour ses voisins, qui rendront {+cult,tribu} ; Pour son chef, q
 C'est une fierté {+N,urb} ; C'est nécessaire, sans plus {+chasse} ; C'est le lot des autres {+etat ~5}
 %Échanger
 @c1|Comment les biens passent-ils de main en main ?|99||La première réponse est la principale.
-Très peu {+fam,bande !marc/urb/cite/etat(presque aucun échange dans une société si grande)} ; Par des dons qu'il faudra rendre {+bande,tribu} ; Par le chef ou le temple, qui reçoit et redistribue {+chef,etat ~3} ; Par le troc {+tribu,marc} ; Au marché {+cite,urb,marc =surplus} ; Par le tribut {+etat,chef ~4} ; Par des défis : on gagne en donnant plus {+peche,chef,cote}
+Très peu {+fam,bande !marc/urb/cite/etat(presque aucun échange dans une société si grande)} ; Par des dons qu'il faudra rendre {+bande,tribu} ; Par le chef ou le temple, qui reçoit et redistribue {+chef,etat ~3} ; Par le troc {+tribu,marc} ; Au marché {+cite,urb,marc =surplus} ; Par le tribut {+etat,chef ~4} ; Par des défis : on gagne en donnant plus {+peche,chef,cote} ; Impôt en monnaie {+etat,cite,urb !fam/bande/tribu(pas d'État pour lever l'impôt) =surplus ~6}
 @c2|Et avec les gens lointains ?|99|||c1:!1
 Rien ; De proche en proche ; Par un partenaire attitré, dans chaque groupe {+tribu} ; Par des expéditions ; Par des caravanes {+past,aride,marc =animal ~4} ; Par bateau {+cote,ile,marc =navigation} ; Des marchands étrangers viennent ; Par des comptoirs au loin {+marc,cite ~5}
 @c3|Quand se tient le marché ?|1|||c1:4,5
@@ -3629,7 +3630,7 @@ Pour venger un mort {+tribu,past} ; Pour la terre ou l'eau {+cult} ; Pour les b�
 Celui qui trouve des gens pour le suivre {+bande,tribu} ; Une assemblée {+B,cite} ; Un chef de guerre {+tribu,O} ; Le souverain {+etat,chef} ; Les femmes peuvent dire non {+G} ; Les présages ; Les anciens {+N}
 %Combattre
 @b1|Qui se bat ?|99|||a1:!1
-Tous les adultes {+bande,B} ; Les hommes ; Les femmes aussi ; Les jeunes {+past,tribu} ; Des guerriers de naissance {+chef,etat ~4} ; Des soldats de métier {+etat =surplus,etat !bande/fam/tribu(trop peu de monde)} ; Des hommes payés, venus d'ailleurs {+cite,etat =surplus ~5} ; Des non-libres {~6} ; Des alliés
+Tous les adultes {+bande,B} ; Les hommes ; Les femmes aussi ; Les jeunes {+past,tribu} ; Des guerriers de naissance {+chef,etat ~4} ; Des soldats de métier {+etat =surplus,etat !bande/fam/tribu(trop peu de monde)} ; Des hommes payés, venus d'ailleurs {+cite,etat =surplus ~5} ; Des non-libres {~6} ; Des alliés ; Des conscrits {+etat !fam/bande/tribu(pas d'État pour l'imposer) ~5}
 @b2|Comment ?|99|||a1:!1
 Par surprise {+chasse,trop,bande,B} ; La nuit {+B} ; En ligne, face à face {+cite,etat ~4} ; Par champions {+chef} ; De loin, à l'arc ou à la fronde ; À cheval ou sur une monture {+past =monture} ; En char {=roue,monture} ; Sur l'eau {+cote,ile =navigation} ; Par le siège {+etat =ville} ; Avec des machines ou de la poudre {+etat =poudre} ; Selon un ordre convenu : On s'arrête aux premiers blessés
 @b3|Comment apprend-on à se battre ?|1|||a1:!1
@@ -3762,7 +3763,7 @@ Leur table : Des plats ou des manières de manger à eux. ; Leurs maisons : On s
 >parure
 >corps
 @f1|Comment traite-t-on les malades ?|1|Corps et parure
-Ils restent au milieu des leurs {+bande,fam} ; On les éloigne ; Quelqu'un connaît les plantes et les soigne {+tribu,trop,E} ; Des gens formés soignent tout le monde {+cite,etat =ecriture} ; On évite surtout de le devenir : On se lave, on brûle, on aère {+urb,temp} ; On s'en remet au sacré {+chef}
+Ils restent au milieu des leurs {+bande,fam} ; On les éloigne ; Quelqu'un connaît les plantes et les soigne {+tribu,trop,E} ; Des gens formés soignent tout le monde {+cite,etat =ecriture} ; On évite surtout de le devenir : On se lave, on brûle, on aère {+urb,temp} ; On s'en remet au sacré {+chef} ; Abandon des malades {+bande,chasse}
 %Les spécificités
 
 !Nature|na|Milieu marquant|culture
@@ -3976,14 +3977,14 @@ Non ; Dans le sommeil ; Par la peur ; Dans la maladie ; Dans la transe ; Si quel
 Nous ; Les autres espèces ; Les bêtes {+chasse} ; Les plantes ; Les pierres et les objets ; Pas encore les nouveau-nés
 %Après la mort
 @b1|Que devient-on ?|1
-Rien ; On va ailleurs ; On revient vivre ; On reste près des vivants ; On devient un ancêtre ou une puissance {+tribu,cult,N} ; On se fond dans le tout ; On attend un réveil {~5}
+Rien ; On va ailleurs ; On revient vivre ; On reste près des vivants ; On devient un ancêtre ou une puissance {+tribu,cult,N} ; On se fond dans le tout ; On attend un réveil {~5} ; Aucune croyance précise {+bande}
 @b2|Où va-t-on ?|1|||b1:2
 Sous la terre ; Au ciel ; De l'autre côté de l'eau {+cote,ile} ; Dans un pays semblable au nôtre ; Dans un pays à l'envers ; Tout près, derrière un voile ; Dans un lieu qui dépend de chacun
 @b3|En qui revient-on ?|1|||b1:3
 Dans sa famille ; En n'importe qui ; En bête ou en plante aussi ; Selon ce qu'on a fait {~5}
-@b4|De quoi cela dépend-il ?|99|||b1:!1
+@b4|De quoi cela dépend-il ?|99|||b1:!1,8
 De rien ; De ce qu'on a fait {~4} ; De la façon de mourir ; Des rites des vivants ; Du rang {+chef,etat ~4} ; De la foi {~5} ; Des épreuves du voyage
-@b5|Que font les morts aux vivants ?|99|||b1:!1
+@b5|Que font les morts aux vivants ?|99|||b1:!1,8
 Rien ; Ils les aident ; Ils peuvent leur nuire ; Ils demandent à être nourris ; Ils les conseillent ; Ils leur rendent visite
 %Le corps du mort
 @c1|Que fait-on du corps ?|1
@@ -7315,7 +7316,7 @@ regles|1 coh+10 aut+10 tra+5 inv-10 acc-10;2 coh+5 aut+5 tra+2 inv-5 acc-5;3 ;4 
 so_a1|1 coh+10 ass+5 aut-15;2 coh+5 ass+2 aut-5;3 pui+5 com+5 sta-5;4 aut+5 sta+5 coh-2 ass-5;5 sta+10 aut+10 art+5 coh-10 ass-10;6 aut+10 sta+5 art+5 coh-5 ass-5
 so_a2|1 tra+5 inv-5;2 sta+5 ass-5;3 com+10 coh-5;4 pui+5 pre+5 sta-5;5 inv+10 tra+5 pui-5;6 pui+10 bel+5 com-5;7 fer+10 inv-5;8 aut+10 coh-5;9 coh+5 all+5 res-5;10 art+10 inv+5 pui-5;11 coh+5 fer+5 ass-10;12 rst+10 acc-5
 so_b1|1 coh+5 acc+5 nou-5;2 nou+5 art+2 coh-5 acc-2 sta-2;3 nou+10 art+5 coh-10 acc-5 sta-5
-po_b1|1 aut+10 coh-5 sta-5;2 aut+5 sta+2 coh-2 exp-2;3 sta+5 aut+2 coh+2 pui-5;4 coh+5 aut-5;5 coh+10 aut-10;6 aut+7 sta+5 coh-2 exp-5
+po_b1|1 aut+10 coh-5 sta-5;2 aut+5 sta+2 coh-2 exp-2;3 sta+5 aut+2 coh+2 pui-5;4 coh+5 aut-5;5 coh+10 aut-10;6 aut+7 sta+5 coh-2 exp-5;7 all+10 rst+5 aut-10 pui-5
 po_b2|1 aut-10 coh+5;2 coh+5 all+5 aut-5;3 coh+5 rst+5 aut-5;4 tra+5 inv-5;5 aut+5 coh-2;6 aut+10 pre+5 coh-5;7 aut+10 pui+5 sta-10;8 pui+10 bel+5 sta-5;9 fer+10 aut+5 inv-5;10 sta+10 pui-5;11 aut+5 pre-5;12 nou+5 aut+5 exp-5;13 aut+10 coh-10
 po_b3|1 tra+5 sta+5 emp-5;2 coh+5 rst+5 aut-5;3 pui+5 all+5 sta-5;4 aut+5 sta+5 pre-5;5 san+5 sta+5 bel-5;6 fer+10 aut+5 emp-5;7 pui+10 bel+5 com-5;8 com+10 coh-5;9 art+10 pui-5;10 aut+10 tra+5 pui-5;11 pui+5 coh+5 sta-5;12 aut+5 fer+5 acc-5;13 com+10 nav+5 coh-5;14 coh+5 cnv+5 tol-10;15 coh+10 aut-5
 po_d1|1 sta+5 tra+5 inv-5;2 sta+10 pui-5;3 pui+5 pre+5 sta-5;4 aut+10 pui+5 coh-10;5 pre+10 sta-10;6 coh+5 all+5 res-5;7 com+5 pre+5 coh-5;8 inv+5 aut+5 sta-5;9 aut+10 fer+5 pre+5 tol-5;10 fer+5 sta+5 tol-5;11 aut+15 pre+5 fer+5 tol-10 inv-5 coh-5;12 coh+10 aut-5;13 sta+10 com+5 aut-5;14 sta+5 tra+5 inv-5;15 pui+5 aut+5 sta-10;16 rst+10 ass-5;17 rst+5 coh+5 exp-5;18 aut+10 coh-5;19 inv+5 cnv+5 sta-10
@@ -7326,10 +7327,10 @@ fa_b1|1 sta+5 san+5 all-5;2 all+10 pre+5 sta-10;3 res+5 nat-10;4 all+10 sta-5;5 
 fa_c1|1 san+5 coh+5 pui-5;2 rst+5 coh+5 san-5;3 all+5 tra+5 sta-5;4 exp+10 inv+5 coh-5;5 exp+5 acc+5 coh-5;6 all+10 sta-5;7 inv+5 coh-5 nat-5;8 all+5 exp+5 coh-5
 fa_e1|1 coh+10 exp+5 aut-10;2 exp+5 rst+5 sta-5;3 san+5 pui-5;4 sta+10 aut+5 exp+5 coh-5;5 coh+5 exp+5 aut-5;6 sta-5 all+5;7 san+5 aut-5;8 coh+10 com-5;9 fer+5 pre+5 res-10;10 com+5 inv+5 sta-5
 ec_a1|1 mil+5 exp+5 nou-10;2 mil+5 coh+5 nou-5;3 rst+5 coh+5 com-5;4 nou+10 com+5 mil-10 coh-5;5 aut+10 nou+5 com-5;6 fer+5 res+5 com-5;7 aut+5 pui+5 vil-5;8 coh+10 vil+5 inv-5;9 mil+10 rst+5 nou-10
-ec_c1|1 rst+5 com-10;2 all+10 coh+5 com-5;3 aut+10 res+5 com-5;4 com+5 aut-5;5 com+15 emp+5 art+5 coh-5;6 aut+10 pui+5 com-5;7 pre+10 res-5
+ec_c1|1 rst+5 com-10;2 all+10 coh+5 com-5;3 aut+10 res+5 com-5;4 com+5 aut-5;5 com+15 emp+5 art+5 coh-5;6 aut+10 pui+5 com-5;7 pre+10 res-5;8 aut+10 com+5 coh-5 sta-5
 gu_a1|1 all+10 com+5 bel-15 pui-10;2 rst+10 all+5 com+2 bel-10 pui-5;3 bel+5 pui+5 all-5 com-2 san-2;4 bel+10 pui+10 all-10 com-5 san-5;5 bel+15 pui+20 all-15 com-5 san-10
 gu_a2|1 bel+5 rst+5 all-5;2 exp+10 bel+5 all-5;3 nou+5 bel+5 com-5;4 ass+5 bel+5 acc-5;5 pre+5 bel+5 san-5;6 fer+10 bel+5 tol-10;7 aut+5 pui+5 coh-5;8 com+10 bel+5 all-5;9 aut+5 pui+10 all-10;10 nat+5 bel+5 all-5;11 pui+5 bel+5 nou-5
-gu_b1|1 rst+10 pui+5 nou-10;2 pui+5 nat+5 nou-5;3 pui+5 rst+5 nat-5;4 pui+5 san-5;5 pui+10 aut+5 nou-5;6 pui+15 aut+5 res-10;7 pui+10 res-5 sta-10;8 pui+5 coh-5 sta-5;9 all+10 pui+5 rst-5
+gu_b1|1 rst+10 pui+5 nou-10;2 pui+5 nat+5 nou-5;3 pui+5 rst+5 nat-5;4 pui+5 san-5;5 pui+10 aut+5 nou-5;6 pui+15 aut+5 res-10;7 pui+10 res-5 sta-10;8 pui+5 coh-5 sta-5;9 all+10 pui+5 rst-5;10 pui+10 aut+5 nou-5 sta-5
 gu_c2|1 ass+10 nat+5 pui-5;2 com+5 all+5 pui-5;3 nou+5 art+5 coh-5 all-5;4 fer+10 all-10;5 pui+5 all-10 ass-5;6 all+10 pui-5;7 pui+10 ass+5 sta-5
 au_a1|1 acc+10 com+5 rst-5 san-5;2 acc+5 com+2 rst-2 san-2;3 rst+2 san+2 com-2 acc-2;4 rst+5 san+5 acc-5 com-5;5 rst+15 san+5 acc-15 com-10;6 rst+10 com-10 acc-5;7 acc+5 pui+5 com-5;8 ass+15 acc+15 com+5 rst-10 san-5 coh-5;9 com+5 ass-10
 au_b2|1 coh+10 acc-10 emp-5;2 acc+5 all+5 coh-5;3 pre+10 emp-10;4 acc+10 emp+10 coh-5;5 fer+10 coh+5 acc-10;6 coh+10 rst+5 exp-5 pre-5
@@ -7347,10 +7348,10 @@ na_h1|1 rst+5 nav-10;2 san+5 nav-10;3 nou+5 nav+5 mil-5;4 nav+15 com+5 emp+5 san
 so_f1|1 san+10 rst+5 vil-15 aut-5 com-5;2 san+5 rst+2 vil-5 aut-2 com-2;3 vil+5 coh+5 nou+5 com+2 aut+2 art+2 san-5 exp-5;4 vil+15 com+5 inv+5 aut+5 art+5 san-10 coh-5;5 exp+5 coh+5 vil-10
 so_f2|1 exp+15 coh-5;2 nou+5 exp+5 mil-10;3 bel+10 exp+10 all-10;4 mil+10 san+5 nat-10;5 vil+5 nou+5 san-10;6 com+10 all+5 res-5
 fa_f1|1 nat+15 exp+10 san-10 res-5;2 nat+5 exp+2 san-2 res-2;3 san+10 res+5 nat-10 exp-5;4 san+10 res+10 nat-15 exp-10;5 
-qu_f1|1 coh+5 san-5;2 san+10 coh-5;3 san+5 tra+5;4 san+15 res-5 fer-5;5 san+10 com-5;6 fer+5 san-10
+qu_f1|1 coh+5 san-5;2 san+10 coh-5;3 san+5 tra+5;4 san+15 res-5 fer-5;5 san+10 com-5;6 fer+5 san-10;7 res+5 coh-10 san-5
 di_a1|1 mil+10 tol+5 cnv-10;2 tra+5 coh+5 cnv-10;3 mil+10 cnv-5;4 tol+5 fer-5;5 tol+10 cnv-5;6 aut+5 tol+5 cnv-5;7 cnv+10 fer+5 tol-10;8 fer+10 coh+5 tol-10;9 nav+5 inv+5 cnv-5;10 mil+10 nou-5;11 cnv+5 coh+5;12 inv+5 tol+10 fer-10;13 inv+10 tol+5 fer-15
 especes_o|1 ;2 acc+10 all+5 coh-5;3 tol+5 ass-5;4 pre+5 acc-5;5 pre+5 rst+5 acc-10;6 coh+5 acc-5;7 mil+5 acc+5 pre-5;8 rst+5 coh+5 acc-15;9 all+10 com+5 ass-5;10 tol+5 acc-5;11 acc+15 ass+5 rst-5
-mo_b1|1 fer-10 inv+5;2 fer+5 pui+5 san-5;3 mil+5 sta+5 pui-5;4 tra+5 rst+5 exp-10;5 tra+10 aut+5 exp-5;6 tol+5 fer-5;7 fer+10 res-5
+mo_b1|1 fer-10 inv+5;2 fer+5 pui+5 san-5;3 mil+5 sta+5 pui-5;4 tra+5 rst+5 exp-10;5 tra+10 aut+5 exp-5;6 tol+5 fer-5;7 fer+10 res-5;8 tol+5 fer-5
 mo_b4|1 tol+5 coh-5;2 coh+5 sta+5 pui-5;3 pui+10 bel+5 san-5;4 fer+5 coh+5 res-5;5 aut+10 coh-5;6 fer+10 cnv+5 tol-10;7 tra+5 res-5
 co_b1|1 inv+5 coh-5;2 coh+5 san-5;3 mil+5 coh+5 inv-5;4 coh+5 tra+5 tol-5;5 coh+5 pre-5;6 coh+5 tra+5 acc-5;7 sta+5 coh+5 inv-5;8 coh+5 fer+5;9 sta+10 coh-5;10 aut+10 fer+5 tol-10;11 coh+10 tol-5 cnv-5;12 fer+5 coh+5 res-5
 or_a1|1 tol+5 res+5 aut-5 cnv-5;2 san+2 tra+2 fer+2 tol+2 res+2 aut-2 cnv-2;3 tra+5 fer+5 aut+2 cnv+2 res-5 tol-2;4 aut+10 tra+10 cnv+5 fer+5 res-10 inv-5 tol-5
@@ -7825,7 +7826,8 @@ const TEXTES={
 ["Un petit groupe","Quelques personnes ou familles décident ensemble (oligarchie)."],
 ["Une assemblée restreinte","Un conseil nombreux, réservé à une partie de la population."],
 ["Une assemblée ouverte","Tous les membres reconnus de la communauté participent (démocratie directe)."],
-["Une personne et un conseil","Le dirigeant partage la décision avec un conseil qui peut le limiter."]
+["Une personne et un conseil","Le dirigeant partage la décision avec un conseil qui peut le limiter."],
+["Une fédération de groupes égaux","Chaque groupe se dirige lui-même ; les décisions communes demandent l'accord de tous."]
 ],
 "po_b2": [
 ["Meneur temporaire","Dirige une activité précise (chasse, voyage), puis perd son autorité."],
@@ -8002,7 +8004,8 @@ const TEXTES={
 ["Troc","Des biens sont échangés directement, sans monnaie, après négociation."],
 ["Marché","Les biens s'achètent et se vendent à un prix variable, souvent avec une monnaie."],
 ["Tribut","Un groupe dominé livre des biens à un groupe dominant."],
-["Dons compétitifs","Des rivaux gagnent du prestige en donnant ou en détruisant plus que l'autre (potlatch)."]
+["Dons compétitifs","Des rivaux gagnent du prestige en donnant ou en détruisant plus que l'autre (potlatch)."],
+["Impôt en monnaie","L'État prélève une part des revenus en monnaie, puis la dépense (armée, travaux, fonctionnaires)."]
 ],
 "ec_e1": [
 ["La donner","Le surplus est distribué ; le prestige vient du don."],
@@ -8049,7 +8052,8 @@ const TEXTES={
 ["Des soldats de métier","Des combattants permanents, payés et entraînés."],
 ["Des mercenaires","Des combattants étrangers engagés contre paiement."],
 ["Des soldats non libres","Des esclaves ou des dépendants contraints de combattre."],
-["Des alliés","Des groupes voisins combattent en vertu d'un accord."]
+["Des alliés","Des groupes voisins combattent en vertu d'un accord."],
+["Des conscrits","L'État impose un service militaire à une partie de la population, pour une durée fixée."]
 ],
 "gu_c2": [
 ["Adoption","Les captifs deviennent membres du groupe."],
@@ -8102,7 +8106,8 @@ const TEXTES={
 ["Guérisseur","Un spécialiste local soigne par les plantes, les massages ou la petite chirurgie."],
 ["Médecine organisée","Des médecins formés et des lieux de soin sont accessibles à la population."],
 ["Prévention","Hygiène, eau propre, aération, règles alimentaires."],
-["Soins religieux","Prières, offrandes ou exorcismes remplacent le traitement."]
+["Soins religieux","Prières, offrandes ou exorcismes remplacent le traitement."],
+["Abandon des malades","Le malade jugé incurable est laissé sur place ou écarté du groupe, sans soins."]
 ],
 "na_a1": [
 ["Territoire de passage","Le groupe se déplace et ne revendique pas de territoire fixe."],
@@ -8328,7 +8333,8 @@ const TEXTES={
 ["Présence parmi les vivants","L'esprit du mort reste près de sa famille ou de son lieu de vie."],
 ["Ancêtre ou divinité","Le mort acquiert un pouvoir et reçoit un culte."],
 ["Fusion dans le tout","L'individu disparaît et rejoint une réalité unique."],
-["Résurrection","Le mort attend de revivre à la fin des temps."]
+["Résurrection","Le mort attend de revivre à la fin des temps."],
+["Aucune croyance précise","Le sort des morts n'est pas défini : les avis varient, ou la question n'est pas posée."]
 ],
 "mo_b4": [
 ["Aucun critère","Tous les morts connaissent le même sort."],
@@ -8660,7 +8666,14 @@ const TEXTES={
 ]
 };
 /* Contradictions logiques (Romain, 30/12, 14 h 37 : « Je veux que tu bloques les incohérences ») : les deux réponses ne peuvent pas être choisies ensemble. Numéros de réponses ; « raison ». S'ajoutent à CONTRE (arbres.js), bloqué aussi. */
-const BLOCS=`so_a1=1 x so_b1=2,3|l'égalité stricte exclut toute servitude
+const BLOCS=`so_a1=1 x gu_b1=10|l'égalité stricte exclut un service imposé
+so_a1=1 x ec_c1=8|l'égalité stricte exclut un État qui lève l'impôt
+gu_a1=1 x gu_b1=10|on refuse la guerre, mais on impose un service militaire
+qu_f1=7 x qu_f1=1,4|le malade est abandonné, ou soigné
+qu_f1=7 x ethos1=1,33|l'entraide est obligatoire, mais le malade est abandonné
+po_b1=7 x ec_c1=8|sans pouvoir central, personne ne lève l'impôt
+po_b1=7 x gu_b1=10|sans pouvoir central, personne n'impose de service militaire
+so_a1=1 x so_b1=2,3|l'égalité stricte exclut toute servitude
 so_a1=1 x po_b2=6,7,13|l'égalité stricte exclut un monarque, un empereur ou un gouverneur
 so_a1=2 x po_b2=7|sans rangs, pas d'empereur
 so_a1=1,2 x fa_b4=5|sans rangs, pas de mariage selon le rang
@@ -8884,7 +8897,7 @@ const NUM=(f,k)=>(f.choix[k]||[]).map(s=>CH[CH[k].src].ops.findIndex(o=>o.id==s.
 function pose(f,k){if(fermee(f,k))return false;if(PORTE_DE[k]&&(CLASS||P_(f)))return true;if(CH[k].si)return ouvre(f,k);if(!PO(k)||k=='po_sp')return true;const loc=k.startsWith('lo_'),q=k.slice(3),v=x=>NUM(f,(loc?'lo_':'po_')+x),a=(x,...n)=>v(x).some(y=>n.includes(y));
  if(loc&&!(NUM(f,'po_k5')[0]==2&&pose(f,'po_k5')))return false;const jam=!loc&&a('a1',1),tous=a('b1',5),l=q[0];
  if(jam&&!/^(a[134]|g\d|j3|n1|o\d)$/.test(q))return false;if(tous&&(l=='e'||l=='f'||q=='h4'||q=='m6'||q=='b5'||q=='j1'||q=='j2'))return false;
- switch(q){case'b2':return a('b1',1,2,6);case'b3':return a('b1',3,4,5,6);case'b4':return a('b1',2,3,4,5,6);case'e2':case'e3':return a('e1',2);case'e4':case'e5':return a('e1',6,7,8,9,10);case'e6':return a('e1',12,13);case'e7':return a('e1',2,5,14);case'f2':return a('f1',1,2,3);case'i2':return v('i1').some(x=>x!=1);case'j2':return !a('f1',7)||v('j1').some(x=>x!=1);case'n2':return a('a1',4)}
+ switch(q){case'b2':return a('b1',1,2,6);case'b3':return a('b1',3,4,5,6,7);case'b4':return a('b1',2,3,4,5,6,7);case'e2':case'e3':return a('e1',2);case'e4':case'e5':return a('e1',6,7,8,9,10);case'e6':return a('e1',12,13);case'e7':return a('e1',2,5,14);case'f2':return a('f1',1,2,3);case'i2':return v('i1').some(x=>x!=1);case'j2':return !a('f1',7)||v('j1').some(x=>x!=1);case'n2':return a('a1',4)}
  return l=='k'?a('a2',2,3,4):l=='l'?a('a1',4):true}
 /* textes littéraux (textes.js) : même réponse, même identifiant, autres mots */
 for(const k in TEXTES)TEXTES[k].forEach(([n,d],i)=>{const o=CH[CH[k].src].ops[i];if(n)o.n=n;o.d=d});
@@ -8892,7 +8905,7 @@ for(const k in TEXTES)TEXTES[k].forEach(([n,d],i)=>{const o=CH[CH[k].src].ops[i]
 /* règle (Romain, 30/12, 14 h 22) : une seule réponse quand elles s'excluent (degrés, une seule façon à la fois), trois au plus sinon */
 for(const k of ['ex_a4','au_c4','au_a1','re_n1','fa_a1','fa_c1','na_a2'])CH[k].max=1;for(const k of ['qu_f1','co_d2'])CH[k].max=3;
 /* réponses qui veulent dire « rien de tout cela » : elles vont seules Par numéro de réponse */
-const VASEUL={fa_b4:[1],ec_c1:[1],ec_f1:[1],ec_a1:[1],na_h1:[7],po_e1:[1],co_b1:[1],mo_b1:[1],mo_b4:[1],pr_a4:[1],or_d2:[1,12],co_d1:[6],co_d2:[5],di_a1:[12],na_e1:[9],na_f1:[9],specialistes:[1]};
+const VASEUL={fa_b4:[1],ec_c1:[1],ec_f1:[1],ec_a1:[1],na_h1:[7],po_e1:[1],co_b1:[1],mo_b1:[1,8],mo_b4:[1],pr_a4:[1],or_d2:[1,12],co_d1:[6],co_d2:[5],di_a1:[12],na_e1:[9],na_f1:[9],specialistes:[1]};
 const numO=(k,id)=>CH[CH[k].src].ops.findIndex(o=>o.id==id)+1,vaSeul=(k,id)=>!!VASEUL[k]?.includes(numO(k,id));
 const mx=(f,k)=>P_(f)?CH[k].max:Math.min(CH[k].max,BQ.includes(k)?2:3);
 /* ---- les bêtes (28/12) : d'abord la place qu'on leur donne (na_e1, na_f1), puis une question par rôle choisi, remplie par le bestiaire et la flore (betes.js) selon la zone */
