@@ -65,7 +65,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 </style></head><body>
 <main id="home"><svg class="weave" id="tissu" height="190" aria-hidden="true"></svg><div class="wrap">
 <h1>Cultures et religions</h1><button class="pri grand" data-a="new" data-v="culture">Créer une culture</button><button class="grand rel2" data-a="new" data-v="religion">Créer une religion</button><div class="two hzh"><button data-a="hznew" data-v="culture">Culture au hasard</button><button data-a="hznew" data-v="religion">Religion au hasard</button></div><button class="grand exi" data-a="exist">Partir d'une culture ou d'une religion existante</button>
-<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p><details class="part autres"><summary><b>Autres outils</b></summary><div class="two"><button data-a="cher0">Chercher</button><button data-a="creer0">Hasard et pièces</button></div><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Validée</option></select></div><button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button></details><p class="soft" id="ver">Version du 31 décembre, 21 h 00</p></div></main>
+<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p><details class="part autres"><summary><b>Autres outils</b></summary><div class="two"><button data-a="cher0">Chercher</button><button data-a="creer0">Hasard et pièces</button></div><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Validée</option></select></div><button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button></details><p class="soft" id="ver">Version du 31 décembre, 21 h 30</p></div></main>
 <main id="ed" hidden></main><dialog id="dlg"></dialog><div id="msg" role="status" popover="manual"></div>
 <script>
 /* Listes de base (Claude, 25/12/2026). Une ligne = Nom|phrase|conditions.
@@ -3878,8 +3878,8 @@ Tout ; Surtout des bêtes {+chasse} ; Surtout des gens {+etat ~3} ; Des motifs s
 Partout : Le moindre objet est orné. {+tribu,cult} ; Au service du sacré : On crée pour ce qui nous dépasse. {+chef} ; Pour montrer sa puissance : L'œuvre parle pour celui qui la paie. {+etat,chef} ; Un plaisir : On crée quand on a le temps. {+bande} ; L'affaire de maîtres : On admire ceux qui savent. {+cite,urb ~5} ; Très peu : Ce qui ne sert à rien étonne. {+froid}
 @c6|Dans quels arts excellent-ils ?|99
 La parole et le conte {+bande,past} ; Le chant et la danse {+savane,trop} ; La peinture ; La sculpture {+trop,etat} ; Le tissage et la broderie {+past,cult =tissage} ; La poterie {=poterie} ; Le métal et les bijoux {+N =metal} ; Le bois et la vannerie {+taiga,temp,trop} ; L'art de bâtir {+etat,cite ~5} ; Le théâtre et les masques {+tribu,cite} ; Les armes et les outils {+chasse,O} ; L'écriture et les livres {+cite,etat =ecriture} ; La musique et les instruments {+cult,cite}
-@c7|Quelle musique aime-t-on ?|99|Musique, fêtes et jeux
-Des voix seules {+bande,froid} ; Des tambours et du rythme {+savane,trop} ; Douce et lente {+E} ; Joyeuse et rapide {+B} ; Grave et solennelle {+N,etat} ; Guerrière {+O} ; Savante, avec ses règles {+cite,etat ~5} ; Presque pas de musique
+@c7|Quelle ambiance a leur musique ?|99|Musique, fêtes et jeux
+Des voix seules {+bande,froid} ; Des tambours et du rythme {+savane,trop} ; Douce et lente {+E} ; Joyeuse et rapide {+B} ; Grave et solennelle {+N,etat} ; Guerrière {+O} ; Savante, avec ses règles {+cite,etat ~5} ; Presque pas de musique ; À plusieurs voix {+N,trop,mont} ; Mélancolique {+E,past,ile} ; Enivrante {+B,O,chasse} ; Portée au loin {+N,G,mont,past} ; Portée par les cordes {+E,H,past} ; Portée par les vents {+E,mont,past} ; Portée par le métal {+N,urb =metal}
 @c4|Qui fait la musique ?|1|Musique, fêtes et jeux
 Tout le monde {+bande,B} ; Les femmes et les hommes ont chacun la leur ; Des spécialistes ; Des musiciens de métier {+cite,etat =surplus}
 %Jouer et fêter
@@ -7246,16 +7246,16 @@ un temps qui tourne|temps:Solstices+Cycle long;principes:Le monde se répète;ri
 une fin attendue|temps:Temps annoncé;principes:La fin approche;specialistes:Prophète|di_c1=3 ex_b3=2 mo_b1=7 di_b3=4
 l'équilibre du monde|puissances:Les jumeaux;monde:Deux mondes en miroir;origine:Né d'un œuf;principes:Une lutte éternelle+La mesure;rites:Renouvellement du monde|di_a1=4,8,10 di_b3=3 di_c1=4 co_a1=3 co_a2=5 co_b1=4 pr_a3=9 pr_b2=4
 on répond de ses actes|puissances:La justice;principes:Sauvé par les actes|mo_b2=7 mo_b4=2 co_a2=1,7 co_b1=8,9 co_b3=2,4 co_b4=2,6 di_a5=4 ju_d4=1
-une société d'égaux||qu_a7=2 qu_b6=3
+une société d'égaux||qu_a7=2 qu_b6=3 ex_c7=9,4
 la naissance décide||qu_a7=6 qu_b6=2
 un État qui organise||qu_a7=4,6 qu_b6=2,8 qu_b7=4
 un souverain au-dessus des hommes||qu_b6=2 qu_b7=4
 la vie de chasse et de marche||qu_a7=1 qu_a8=1,3 qu_b6=3,7 qu_b7=1
 la vie aux champs||qu_a7=2 qu_a8=1 qu_b7=3
-la vie des troupeaux||qu_a8=4,8 qu_b6=3,5 qu_b7=1
+la vie des troupeaux||qu_a8=4,8 qu_b6=3,5 qu_b7=1 ex_c7=13,12
 le commerce||qu_a7=3,4 qu_a8=2 qu_b6=4,9
-le sacré au centre||qu_a7=5 qu_b6=2 qu_b7=4
-l'honneur des armes||qu_a7=1 qu_b6=6
+le sacré au centre||qu_a7=5 qu_b6=2 qu_b7=4 ex_c7=5,9
+l'honneur des armes||qu_a7=1 qu_b6=6 ex_c7=6,2
 le respect des anciens||qu_a7=3 qu_b7=5
 les ancêtres présents||qu_a7=3 qu_b7=5
 la pureté||qu_a7=5 qu_a8=1 qu_b6=1
@@ -7263,15 +7263,15 @@ la retenue||qu_a7=4 qu_a8=1 qu_b6=1,8
 la chaleur et la fête||qu_a7=2,3 qu_a8=2,6 qu_b6=3,4
 l'accueil des autres||qu_a7=2,3
 le goût du nouveau||qu_a7=4 qu_b6=9
-les gens de métier||qu_a7=4 qu_b6=4 qu_b7=4
+les gens de métier||qu_a7=4 qu_b6=4 qu_b7=4 ex_c7=15
 un monde plein d'esprits||qu_b6=7
 ménager la nature||qu_b6=7 qu_b7=2
 la vie austère||qu_a7=1 qu_a8=1 qu_b6=1
 la vie au bord de l'eau||qu_a8=5 qu_b6=5
 un pays froid||qu_a8=3,8 qu_b6=3,6
 un pays sec||qu_a8=2 qu_b6=6
-un pays de montagne||qu_b6=6
-un pays de forêt||qu_b6=7 qu_b7=2
+un pays de montagne||qu_b6=6 ex_c7=12,14
+un pays de forêt||qu_b6=7 qu_b7=2 ex_c7=14
 une cité de citoyens||qu_b6=8 qu_b7=4
 un État qui organise||qu_b3=6,7
 un souverain au-dessus des hommes||qu_b3=7
@@ -7418,7 +7418,7 @@ const ESPN={nou:'Part de l\'espèce : combien de gens la même terre nourrit, se
 /* réponses qui changent la façon dont la simulation se déroule, en plus des pourcentages */
 const REGLES=['fa_a1','fa_b1','fa_b4','fa_c1','fa_e1','ec_a1','so_a1','so_b1','so_b5','po_b1','po_e1','gu_a2','gu_b1','au_c4','re_n1'];
 /* questions facultatives : jamais réclamées, petit effet ou aucun */
-const FACUL={culture:'ec_m1 ec_m2 gu_e1 gu_e2 na_e1 na_c7 na_e2 na_c6 na_c5 na_c4 na_e3 na_e4 na_e5 na_f1 na_f2 na_f3 na_f4 na_f5 na_f6 na_f7 na_f8 na_f9 ex_c6 meprise qu_a7 qu_b6 qu_c5 ex_d5 pa_d6 pt_e1'.split(' '),religion:'puissances specialistes origine mo_b2 mo_b3 mo_c1 pr_e1'.split(' ')};
+const FACUL={culture:'ec_m1 ec_m2 gu_e1 gu_e2 na_e1 na_c7 na_e2 na_c6 na_c5 na_c4 na_e3 na_e4 na_e5 na_f1 na_f2 na_f3 na_f4 na_f5 na_f6 na_f7 na_f8 na_f9 ex_c6 meprise qu_a7 qu_b6 qu_c5 ex_c7 ex_d5 pa_d6 pt_e1'.split(' '),religion:'puissances specialistes origine mo_b2 mo_b3 mo_c1 pr_e1'.split(' ')};
 
 </script><script>
 /* Réponses qui manquaient aux cultures et religions prêtes (29/12), pour les questions remises ou nouvelles.
@@ -7715,7 +7715,7 @@ Soufisme|co_b1=8
 Religion nabatéenne|or_a1=3
 Bouddhisme|or_d2=3`.split('\n')){const[n,r]=x.split('|');COMPLETS[n]+=' '+r}
 /* façons d'attaquer et de se défendre (30/12, 18 h 56), écrites de mémoire */
-for(const[k,l]of[['gu_b7',`Royaume des chevaliers 4,8,11;Cavaliers des plaines 4,1,11;Gens du nord 7,6,3;Nomades du désert 4,2;Clans orcs 4,7;Orcs des terres sauvages 7,2;Gobelins des grottes et des bois 2,1;Géants des collines 7;Égypte ancienne 4,1,3;Mésopotamie 3,8;Grecs 3,6;Spartiates 3,11;Romains 3,8;Étrusques 3;Celtes 7,4;Vikings 3,6,2;Scythes 4,1;Mongols 4,1,8;Perses achéménides 1,4,8;Garamantes 4;Aksoum et Éthiopie 3;Mali et Songhaï 4,3;Bénin et Yoruba 3,8;Maasaï 7,2;Chine impériale 8,3,1;Japon féodal 1,4,8;Aïnous 2,1;Inde classique 4,3,8;Khmers 3,4,6;Toraja 2;Tchouktches et peuples de Sibérie 2,1;Haïdas et voisins 6,2;Iroquois 2;Lakotas 4,1;Mayas 2,7;Aztèques 7,3;Incas 1,3,8;Moche 10,7;Chachapoyas 2;Tupi-Guaranis 2,1;Polynésiens 7,6;Maoris 7,2;Rapa Nui 7;Trobriandais 10;Aborigènes d'Australie 10,1;Guanches 2;Byzantins 4,8;Ottomans 9,8,4;Venise 6,8;Islande médiévale 7,2;Cosaques 4,9;Phéniciens et Carthage 6,4,3;Hittites 4,8;Assyriens 8,1,11;Hébreux 2,1;Koush et Méroé 1,3;Touaregs 4,2;Akan 9,2;Kongo 1,3;Zoulous 3;Arabes abbassides 4,8;Germains 2,7;Slaves et Rus 2,6;France médiévale 4,8,11;Tibétains 4;Vietnamiens 2,6;Javanais 7,6;Ifugao 2;Papous 10,2;Fidjiens 7,6;Micronésiens 6,10;Muiscas 7;Mapuches 3,2;Yanomami 2,1;Navajos 2,4;Comanches 4,2`],['ec_m1',`Nains des montagnes 1,5,6;Nains des collines 1,6;Hauts elfes 6,14;Elfes sylvains 11;Elfes des mers 17;Gnomes 9;Petit peuple des collines (hobbits) 12;Royaume des chevaliers 1;Cavaliers des plaines 13,12;Gens du nord 13,1;Nomades du désert 19,12;Clans orcs 13,16;Orcs des terres sauvages 16;Gobelins bricoleurs 1;Gobelins des grottes et des bois 7;Géants des glaces 16,13;Géants des collines 6;Égypte ancienne 3,6,15;Mésopotamie 10,12;Grecs 6,10,4;Spartiates 1;Romains 6,9;Étrusques 2,3;Celtes 1,2,8;Vikings 13,16;Scythes 3;Mongols 12,13;Perses achéménides 12,3;Nabatéens 19,6;Garamantes 8,5;Aksoum et Éthiopie 16,3;Mali et Songhaï 3,8;Bénin et Yoruba 2,16;Dogon 11,1;Maasaï 13;Himba 13,18;Chine impériale 14,10,5;Japon féodal 1,14;Aïnous 13,11;Inde classique 15,18,1;Khmers 6;Toraja 11;Kalash 12;Sâmes 13,16;Tchouktches et peuples de Sibérie 16,13;Inuits 16,13;Haïdas et voisins 11;Iroquois 17;Lakotas 13,20;Hopi et Pueblos 10,5;Mayas 5,7,20;Aztèques 7,20,5;Incas 12,3,6;Moche 3,10;Tupi-Guaranis 20;Polynésiens 11,20;Maoris 5,11;Rapa Nui 6,7;Trobriandais 17;Aborigènes d'Australie 7,18;Byzantins 14,3;Ottomans 14,10;Venise 9,8,14;Islande médiévale 12;Cosaques 13;Phéniciens et Carthage 18,9,11;Hittites 2,1;Assyriens 6,1;Koush et Méroé 3,1;Touaregs 8,13;Akan 3,15;Kongo 15,16;Zoulous 13;Swahili 16,3;Arabes abbassides 9,10,14;Germains 19;Slaves et Rus 13,19;France médiévale 6,9,12;Tibétains 12;Corée de Joseon 10;Vietnamiens 10,14;Javanais 15,1;Ifugao 11;Papous 20,7;Micronésiens 17,6;Muiscas 3,5,8;Mapuches 12,4;Yanomami 20;Navajos 12,4,5`],['gu_b8',`Hauts elfes 1,4;Elfes sylvains 3,5;Elfes des mers 8,5;Gnomes 2,1;Nains des montagnes 1,2;Petit peuple des collines (hobbits) 2,10;Nains des collines 1,10;Royaume des chevaliers 1,4;Cavaliers des plaines 6,7;Gens du nord 4,1;Nomades du désert 7,6;Clans orcs 6,4;Orcs des terres sauvages 3,7;Gobelins bricoleurs 1,11;Gobelins des grottes et des bois 3,2;Géants des glaces 7,2;Géants des collines 2;Égypte ancienne 9,4;Mésopotamie 1,4;Grecs 4,1,10;Spartiates 4;Romains 9,4;Étrusques 1,10;Celtes 2,4;Vikings 4,1;Scythes 7,6;Mongols 6;Perses achéménides 4,1;Nabatéens 2,11;Garamantes 1,6;Aksoum et Éthiopie 2,4;Mali et Songhaï 6,4;Bénin et Yoruba 1,4;Dogon 2;San 7;Maasaï 4;Himba 7;Chine impériale 9,1,11;Japon féodal 1,4;Aïnous 1,3;Inde classique 1,4;Khmers 4,1;Na du Yunnan 2,10;Toraja 2;Kalash 2;Sâmes 7,11;Tchouktches et peuples de Sibérie 3,7;Inuits 7,5;Haïdas et voisins 1,8;Iroquois 1,3,10;Lakotas 6,7;Hopi et Pueblos 2;Mayas 1,3;Aztèques 4,10;Incas 1,4;Moche 4;Chachapoyas 1,2;Tupi-Guaranis 1,5;Polynésiens 2,8;Maoris 1;Rapa Nui 2;Trobriandais 10;Aborigènes d'Australie 7;Guanches 2,3;Byzantins 1,9,11;Ottomans 1,4;Venise 8,1;Islande médiévale 10,1;Cosaques 1,6;Phéniciens et Carthage 1,8,11;Hittites 1,4;Assyriens 4,1;Hébreux 1,2;Koush et Méroé 5,4;Touaregs 7,6;Akan 3,4;Kongo 4,3;Zoulous 4;Swahili 1,8;Pygmées Aka et Mbuti 7;Arabes abbassides 9,6;Germains 3,2;Slaves et Rus 1,4;France médiévale 1,4;Tibétains 2,1;Corée de Joseon 1,8;Vietnamiens 3,7;Javanais 4,1;Ifugao 2,3;Papous 5,10;Fidjiens 1;Micronésiens 10,8;Muiscas 4,1;Mapuches 3,1;Yanomami 1,10;Navajos 2,7;Comanches 6,7`]])for(const x of l.split(';')){const i=x.lastIndexOf(' '),n=x.slice(0,i);COMPLETS[n]=(COMPLETS[n]||'')+' '+k+'='+x.slice(i+1)}
+for(const[k,l]of[['ex_c7',`Hauts elfes 7,3,13;Elfes sylvains 3,14;Elfes des mers 10,13;Gnomes 4,15;Nains des montagnes 5,15,9;Petit peuple des collines (hobbits) 4,13;Nains des collines 4,14;Royaume des chevaliers 6,13;Cavaliers des plaines 13,4;Gens du nord 5,12;Nomades du désert 10,13;Clans orcs 6,2;Orcs des terres sauvages 2,11;Gobelins bricoleurs 4,15;Gobelins des grottes et des bois 2,11;Géants des glaces 5,12;Géants des collines 5,1;Égypte ancienne 13,14;Mésopotamie 13,7;Grecs 7,13,14;Spartiates 6,14;Romains 14,6;Étrusques 14;Celtes 6,13,14;Mongols 13,12,10;San 9,2,11;Dogon 2;Maasaï 1,9;Mali et Songhaï 13,2;Bénin et Yoruba 2;Chine impériale 7,13,15;Japon féodal 7,3,14;Aïnous 13,3;Inde classique 7,13;Khmers 15,14;Kalash 2,14;Sâmes 1;Tchouktches et peuples de Sibérie 2;Inuits 2;Haïdas et voisins 2;Iroquois 2;Lakotas 2;Hopi et Pueblos 2,5;Mayas 14,2;Aztèques 2,14;Incas 14,2;Moche 14;Polynésiens 2,9;Maoris 6,5;Trobriandais 2;Aborigènes d'Australie 14,2;Byzantins 5,1,7;Ottomans 7,6,14;Venise 9,7,13;Islande médiévale 1,5;Cosaques 9,4,10;Hébreux 13,14;Touaregs 2,13;Akan 2;Kongo 2;Zoulous 9,6;Swahili 2;Pygmées Aka et Mbuti 9,1;Arabes abbassides 7,13;Slaves et Rus 9;France médiévale 7,13,9;Tibétains 5,14;Corée de Joseon 7,14;Vietnamiens 13,15;Javanais 15,7;Ifugao 15;Papous 2,14;Fidjiens 2;Mapuches 2,14;Yanomami 1;Navajos 1,5;Comanches 2`],['gu_b7',`Royaume des chevaliers 4,8,11;Cavaliers des plaines 4,1,11;Gens du nord 7,6,3;Nomades du désert 4,2;Clans orcs 4,7;Orcs des terres sauvages 7,2;Gobelins des grottes et des bois 2,1;Géants des collines 7;Égypte ancienne 4,1,3;Mésopotamie 3,8;Grecs 3,6;Spartiates 3,11;Romains 3,8;Étrusques 3;Celtes 7,4;Vikings 3,6,2;Scythes 4,1;Mongols 4,1,8;Perses achéménides 1,4,8;Garamantes 4;Aksoum et Éthiopie 3;Mali et Songhaï 4,3;Bénin et Yoruba 3,8;Maasaï 7,2;Chine impériale 8,3,1;Japon féodal 1,4,8;Aïnous 2,1;Inde classique 4,3,8;Khmers 3,4,6;Toraja 2;Tchouktches et peuples de Sibérie 2,1;Haïdas et voisins 6,2;Iroquois 2;Lakotas 4,1;Mayas 2,7;Aztèques 7,3;Incas 1,3,8;Moche 10,7;Chachapoyas 2;Tupi-Guaranis 2,1;Polynésiens 7,6;Maoris 7,2;Rapa Nui 7;Trobriandais 10;Aborigènes d'Australie 10,1;Guanches 2;Byzantins 4,8;Ottomans 9,8,4;Venise 6,8;Islande médiévale 7,2;Cosaques 4,9;Phéniciens et Carthage 6,4,3;Hittites 4,8;Assyriens 8,1,11;Hébreux 2,1;Koush et Méroé 1,3;Touaregs 4,2;Akan 9,2;Kongo 1,3;Zoulous 3;Arabes abbassides 4,8;Germains 2,7;Slaves et Rus 2,6;France médiévale 4,8,11;Tibétains 4;Vietnamiens 2,6;Javanais 7,6;Ifugao 2;Papous 10,2;Fidjiens 7,6;Micronésiens 6,10;Muiscas 7;Mapuches 3,2;Yanomami 2,1;Navajos 2,4;Comanches 4,2`],['ec_m1',`Nains des montagnes 1,5,6;Nains des collines 1,6;Hauts elfes 6,14;Elfes sylvains 11;Elfes des mers 17;Gnomes 9;Petit peuple des collines (hobbits) 12;Royaume des chevaliers 1;Cavaliers des plaines 13,12;Gens du nord 13,1;Nomades du désert 19,12;Clans orcs 13,16;Orcs des terres sauvages 16;Gobelins bricoleurs 1;Gobelins des grottes et des bois 7;Géants des glaces 16,13;Géants des collines 6;Égypte ancienne 3,6,15;Mésopotamie 10,12;Grecs 6,10,4;Spartiates 1;Romains 6,9;Étrusques 2,3;Celtes 1,2,8;Vikings 13,16;Scythes 3;Mongols 12,13;Perses achéménides 12,3;Nabatéens 19,6;Garamantes 8,5;Aksoum et Éthiopie 16,3;Mali et Songhaï 3,8;Bénin et Yoruba 2,16;Dogon 11,1;Maasaï 13;Himba 13,18;Chine impériale 14,10,5;Japon féodal 1,14;Aïnous 13,11;Inde classique 15,18,1;Khmers 6;Toraja 11;Kalash 12;Sâmes 13,16;Tchouktches et peuples de Sibérie 16,13;Inuits 16,13;Haïdas et voisins 11;Iroquois 17;Lakotas 13,20;Hopi et Pueblos 10,5;Mayas 5,7,20;Aztèques 7,20,5;Incas 12,3,6;Moche 3,10;Tupi-Guaranis 20;Polynésiens 11,20;Maoris 5,11;Rapa Nui 6,7;Trobriandais 17;Aborigènes d'Australie 7,18;Byzantins 14,3;Ottomans 14,10;Venise 9,8,14;Islande médiévale 12;Cosaques 13;Phéniciens et Carthage 18,9,11;Hittites 2,1;Assyriens 6,1;Koush et Méroé 3,1;Touaregs 8,13;Akan 3,15;Kongo 15,16;Zoulous 13;Swahili 16,3;Arabes abbassides 9,10,14;Germains 19;Slaves et Rus 13,19;France médiévale 6,9,12;Tibétains 12;Corée de Joseon 10;Vietnamiens 10,14;Javanais 15,1;Ifugao 11;Papous 20,7;Micronésiens 17,6;Muiscas 3,5,8;Mapuches 12,4;Yanomami 20;Navajos 12,4,5`],['gu_b8',`Hauts elfes 1,4;Elfes sylvains 3,5;Elfes des mers 8,5;Gnomes 2,1;Nains des montagnes 1,2;Petit peuple des collines (hobbits) 2,10;Nains des collines 1,10;Royaume des chevaliers 1,4;Cavaliers des plaines 6,7;Gens du nord 4,1;Nomades du désert 7,6;Clans orcs 6,4;Orcs des terres sauvages 3,7;Gobelins bricoleurs 1,11;Gobelins des grottes et des bois 3,2;Géants des glaces 7,2;Géants des collines 2;Égypte ancienne 9,4;Mésopotamie 1,4;Grecs 4,1,10;Spartiates 4;Romains 9,4;Étrusques 1,10;Celtes 2,4;Vikings 4,1;Scythes 7,6;Mongols 6;Perses achéménides 4,1;Nabatéens 2,11;Garamantes 1,6;Aksoum et Éthiopie 2,4;Mali et Songhaï 6,4;Bénin et Yoruba 1,4;Dogon 2;San 7;Maasaï 4;Himba 7;Chine impériale 9,1,11;Japon féodal 1,4;Aïnous 1,3;Inde classique 1,4;Khmers 4,1;Na du Yunnan 2,10;Toraja 2;Kalash 2;Sâmes 7,11;Tchouktches et peuples de Sibérie 3,7;Inuits 7,5;Haïdas et voisins 1,8;Iroquois 1,3,10;Lakotas 6,7;Hopi et Pueblos 2;Mayas 1,3;Aztèques 4,10;Incas 1,4;Moche 4;Chachapoyas 1,2;Tupi-Guaranis 1,5;Polynésiens 2,8;Maoris 1;Rapa Nui 2;Trobriandais 10;Aborigènes d'Australie 7;Guanches 2,3;Byzantins 1,9,11;Ottomans 1,4;Venise 8,1;Islande médiévale 10,1;Cosaques 1,6;Phéniciens et Carthage 1,8,11;Hittites 1,4;Assyriens 4,1;Hébreux 1,2;Koush et Méroé 5,4;Touaregs 7,6;Akan 3,4;Kongo 4,3;Zoulous 4;Swahili 1,8;Pygmées Aka et Mbuti 7;Arabes abbassides 9,6;Germains 3,2;Slaves et Rus 1,4;France médiévale 1,4;Tibétains 2,1;Corée de Joseon 1,8;Vietnamiens 3,7;Javanais 4,1;Ifugao 2,3;Papous 5,10;Fidjiens 1;Micronésiens 10,8;Muiscas 4,1;Mapuches 3,1;Yanomami 1,10;Navajos 2,7;Comanches 6,7`]])for(const x of l.split(';')){const i=x.lastIndexOf(' '),n=x.slice(0,i);COMPLETS[n]=(COMPLETS[n]||'')+' '+k+'='+x.slice(i+1)}
 
 </script><script>
 /* fait par repere_gen.js, ne pas modifier à la main. REPERE : effet moyen des réponses, question par question. PLACES : valeurs des fiches prêtes et bien remplies, triées */
@@ -8352,6 +8352,23 @@ const TEXTES={
 ["Luxueuse","Tissus rares et coûteux, signes de richesse."],
 ["Peu vêtue, très parée","Peu de tissu ; bijoux, peintures ou tatouages."]
 ],
+"ex_c7": [
+["Chantée, sans instruments","La voix seule, parfois avec des battements de mains."],
+["Rythmée","Les tambours et les percussions dominent."],
+["Douce et lente","Volume faible, tempo lent."],
+["Joyeuse et rapide","Tempo vif, faite pour danser ensemble."],
+["Grave et solennelle","Sons bas et tempo lent, pour les cérémonies."],
+["Guerrière","Marches, chants de combat et sonneries."],
+["Savante","Des règles enseignées et de longues études."],
+["Presque absente","La musique est rare, ou mal vue."],
+["","Des mélodies différentes, chantées en même temps."],
+["","Des airs lents sur la perte, l'absence ou l'exil."],
+["","Un motif répété et accéléré, parfois jusqu'à la transe."],
+["","Cris modulés, sifflements, cors : elle s'entend à des kilomètres."],
+["Portée par les cordes","Harpe, lyre, luth ou vièle."],
+["Portée par les vents","Flûtes, cors, trompes ou cornemuse."],
+["Portée par le métal","Cloches, gongs, enclumes ou lames frappées."]
+],
 "ex_d5": [
 ["Banquet","Le repas collectif est l'activité principale."],
 ["Danse et musique","Danse prolongée, forte participation, bruit."],
@@ -8772,6 +8789,9 @@ risque=1 x gu_a4=5|on refuse tout risque, mais on vit de la conquête
 gu_b7=11 x ethos1=18|on protège le milieu, mais on détruit champs et réserves
 gu_b7=11 x meprise=5|on méprise le gaspillage, mais on détruit champs et réserves
 ec_c1=4 x ec_c1=8|le troc se fait sans monnaie, mais l'impôt se paie en monnaie
+ex_c7=1 x ex_c7=2,13,14,15|une musique sans instruments exclut les instruments
+ex_c7=1 x ex_c6=13|une musique sans instruments, mais ils excellent aux instruments
+ex_c7=8 x ex_c6=13|presque pas de musique, mais ils y excellent
 qu_c5=1 x qu_c5=8|l'allure est sobre, mais très parée
 gu_b7=6 x na_h1=7|on attaque par bateau, mais on évite l'eau
 gu_b8=8 x na_h1=7|on se défend avec une flotte, mais on évite l'eau
@@ -9073,7 +9093,7 @@ for(const g in PORTES)PORTES[g].forEach((k,i)=>{CH[k].si=g+':'+(i+1);PORTE_DE[k]
 for(const[t,g]of[['culture','pt_e1'],['religion','pr_e1']])ORD[t]=[...ORD[t].filter(k=>k!=g&&PORTE_DE[k]!=g),g,...PORTES[g]];
 {const F_=['Vie ensemble','Quotidien','Nature','Savoirs et arts','Passages de la vie'];CH.pt_e1.fam=F_;CH.pt_e1.ops.forEach((o,i)=>o.g=F_[i<8?0:i<13?1:i<16?2:i<22?3:4])}
 /* le parcours resserré (29/12, 0 h 42) : ce qui donne son caractère au peuple, et ce qui pèsera dans la simulation. Toute autre question sort du parcours ; la vue par listes les montre encore */
-const COEUR=new Set('ec_m1 ec_m2 gu_b7 gu_b8 gu_e1 gu_e2 fa_b4 fa_d1 ec_e1 gu_b1 gu_c2 au_c4 na_a1 ex_a3 or_b5 or_b1 di_a4 so_f1 so_f2 fa_f1 ec_f1 qu_f1 na_h1 co_d1 co_d2 co_d3 ethos1 ethos2 admire meprise groupe risque regles so_a1 so_a2 so_b1 so_b5 po_b1 po_b2 po_b3 po_d1 po_e1 ju_b1 fa_a1 fa_b1 fa_c1 fa_e1 ec_a1 ec_c1 gu_a1 gu_a4 gu_a2 au_a1 au_b2 au_c2 au_c7 qu_a7 qu_b6 qu_c5 na_a2 na_e1 na_f1 na_c4 na_c5 na_c6 na_c7 na_e2 na_e3 na_e4 na_e5 na_f2 na_f3 na_f4 na_f5 na_f6 na_f7 na_f8 na_f9 ex_a4 ex_c6 ex_d5 pa_d6 pt_e1 di_a1 puissances origine especes_o mo_b1 mo_b2 mo_b3 mo_b4 mo_c1 co_b1 principes or_a1 specialistes re_n1 or_d2 pr_a4 pr_e1'.split(' ')),
+const COEUR=new Set('ec_m1 ec_m2 gu_b7 gu_b8 gu_e1 gu_e2 fa_b4 fa_d1 ec_e1 gu_b1 gu_c2 au_c4 na_a1 ex_a3 or_b5 or_b1 di_a4 so_f1 so_f2 fa_f1 ec_f1 qu_f1 na_h1 co_d1 co_d2 co_d3 ethos1 ethos2 admire meprise groupe risque regles so_a1 so_a2 so_b1 so_b5 po_b1 po_b2 po_b3 po_d1 po_e1 ju_b1 fa_a1 fa_b1 fa_c1 fa_e1 ec_a1 ec_c1 gu_a1 gu_a4 gu_a2 au_a1 au_b2 au_c2 au_c7 qu_a7 qu_b6 qu_c5 na_a2 na_e1 na_f1 na_c4 na_c5 na_c6 na_c7 na_e2 na_e3 na_e4 na_e5 na_f2 na_f3 na_f4 na_f5 na_f6 na_f7 na_f8 na_f9 ex_a4 ex_c6 ex_c7 ex_d5 pa_d6 pt_e1 di_a1 puissances origine especes_o mo_b1 mo_b2 mo_b3 mo_b4 mo_c1 co_b1 principes or_a1 specialistes re_n1 or_d2 pr_a4 pr_e1'.split(' ')),
  RETQ=new Set([...ORD.culture,...ORD.religion].filter(k=>!COEUR.has(k)&&!PORTE_DE[k]));
 /* questions facultatives (29/12, effets.js) : après les autres, jamais réclamées */
 const FAC=new Set;for(const t in FACUL){const l=[...FACUL[t],...PORTES[t=='religion'?'pr_e1':'pt_e1']];l.forEach(k=>FAC.add(k));ORD[t]=[...ORD[t].filter(k=>!l.includes(k)),...l]}
@@ -9105,7 +9125,7 @@ for(const k in TEXTES)TEXTES[k].forEach(([n,d],i)=>{const o=CH[CH[k].src].ops[i]
 /* règle (Romain, 30/12, 14 h 22) : une seule réponse quand elles s'excluent (degrés, une seule façon à la fois), trois au plus sinon */
 for(const k of ['ex_a4','au_c4','au_a1','au_c7','gu_a4','so_b5','gu_e1','re_n1','fa_a1','fa_c1','na_a2'])CH[k].max=1;for(const k of ['qu_f1','co_d2'])CH[k].max=3;
 /* réponses qui veulent dire « rien de tout cela » : elles vont seules Par numéro de réponse */
-const VASEUL={fa_b4:[1],ec_c1:[1],ec_f1:[1],ec_a1:[1],na_h1:[7],po_e1:[1],co_b1:[1],mo_b1:[1,8],mo_b4:[1],pr_a4:[1],or_d2:[1,12],co_d1:[6],co_d2:[5],di_a1:[12],na_e1:[9],na_f1:[9],specialistes:[1]};
+const VASEUL={fa_b4:[1],ec_c1:[1],ec_f1:[1],ec_a1:[1],na_h1:[7],po_e1:[1],co_b1:[1],mo_b1:[1,8],mo_b4:[1],pr_a4:[1],or_d2:[1,12],co_d1:[6],co_d2:[5],di_a1:[12],na_e1:[9],na_f1:[9],ex_c7:[8],specialistes:[1]};
 const numO=(k,id)=>CH[CH[k].src].ops.findIndex(o=>o.id==id)+1,vaSeul=(k,id)=>!!VASEUL[k]?.includes(numO(k,id));
 const mx=(f,k)=>P_(f)?CH[k].max:Math.min(CH[k].max,BQ.includes(k)?2:3);
 /* ---- les bêtes (28/12) : d'abord la place qu'on leur donne (na_e1, na_f1), puis une question par rôle choisi, remplie par le bestiaire et la flore (betes.js) selon la zone */
