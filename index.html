@@ -65,7 +65,7 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 </style></head><body>
 <main id="home"><svg class="weave" id="tissu" height="190" aria-hidden="true"></svg><div class="wrap">
 <h1>Cultures et religions</h1><button class="pri grand" data-a="new" data-v="culture">Créer une culture</button><button class="grand rel2" data-a="new" data-v="religion">Créer une religion</button><div class="two hzh"><button data-a="hznew" data-v="culture">Culture au hasard</button><button data-a="hznew" data-v="religion">Religion au hasard</button></div><button class="grand exi" data-a="exist">Partir d'une culture ou d'une religion existante</button>
-<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p><details class="part autres"><summary><b>Autres outils</b></summary><div class="two"><button data-a="cher0">Chercher</button><button data-a="creer0">Hasard et pièces</button></div><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Validée</option></select></div><button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button></details><p class="soft" id="ver">Version du 1er janvier, 3 h 00</p></div></main>
+<p id="tel" class="take" role="status" hidden></p><p id="att" class="take" role="status" hidden></p><div id="cards" class="cards"><p class="soft">Ouverture de la réserve…</p></div><p><button class="lnk" data-a="sauver">Envoyer et recevoir</button></p><details class="part autres"><summary><b>Autres outils</b></summary><div class="two"><button data-a="cher0">Chercher</button><button data-a="creer0">Hasard et pièces</button></div><div class="filt" id="filt"><input id="q" type="search" placeholder="Chercher dans la réserve" aria-label="Chercher dans la réserve"><select id="ft" aria-label="Type"><option value="">Tout</option><option value="culture">Cultures</option><option value="religion">Religions</option><option value="piece">Pièces</option></select><select id="fe" aria-label="État"><option value="">Tous les états</option><option value="brouillon">Brouillon</option><option value="discuter">À discuter</option><option value="prete">Validée</option></select></div><button class="lnk" id="menb" data-a="menage" style="margin-top:10px" hidden></button></details><p class="soft" id="ver">Version du 1er janvier, 14 h 30</p></div></main>
 <main id="ed" hidden></main><dialog id="dlg"></dialog><div id="msg" role="status" popover="manual"></div>
 <script>
 /* Listes de base (Claude, 25/12/2026). Une ligne = Nom|phrase|conditions.
@@ -1914,6 +1914,10 @@ Arbre habité|Le tronc creux d'un géant abrite une famille.|+savane,temp|Baobab
 Îles de roseaux|On en remet une couche tous les mois.|+eau,marais|Lac Titicaca, marais d'Irak
 Tente noire en poil|La pluie la resserre, le soleil l'ouvre.|+aride,past =elevage,tissage|Bédouins
 Maison de feutre|Ronde, chaude, démontée en une heure.|+past,prairie =elevage|Asie centrale, yourte
+Chariot habité|La maison roule derrière les bœufs.|+past,prairie =elevage|Scythes
+Camp en cercle|Les tentes dehors, les bêtes au milieu.|+past,tribu,chef =elevage|Mongols, camps du Moyen Âge
+Grande tente du chef|Au centre du camp, on la voit de partout.|+past,chef =elevage|Asie centrale
+Paravent de branches|Dressé le soir contre le vent, oublié au matin.|+chasse,aride,bande|San, Aborigènes
 Maison orientée|La porte à l'est, toujours, et chaque chose a son côté.|+past,cult|Navajo, Mongolie
 Tours de guet familiales|Plus la famille a d'ennemis, plus la tour est haute.|+mont,cult =village|Caucase, Maniot
 Greniers plus beaux que les maisons|C'est là que dort la richesse.|+cult,savane =agri|Dogon, Batammariba
@@ -3736,7 +3740,7 @@ Personne ; Le plus âgé {+N,E,G} ; Les enfants {+B} ; L'invité {+past} ; Le ch
 On ne la connaît pas ; Dans les rites seulement ; Aux fêtes ; Un peu tous les jours {=ferment} ; On la refuse
 %Habiter
 @b6|Quelle ambiance donnent les bâtiments ?|99|Habitat
-Sobre : Rien de trop, rien qui dépasse. ; Monumentale : Tout rend petit celui qui entre. {+etat} ; Chaleureuse et serrée : On vit les uns contre les autres, autour du feu. {+tribu,bande} ; Colorée et décorée : Aucun mur n'est laissé nu. ; Légère et ouverte : L'air et la lumière passent partout. {+trop,ile} ; Massive et fermée : Murs épais, petites ouvertures. {+mont,aride,N} ; Fondue dans le paysage : De loin, on la voit à peine. {+chasse,E} ; Ordonnée : Lignes droites, mêmes mesures partout. {+etat,urb} ; Foisonnante : Des ajouts sur des ajouts, jamais finis. {+cite,B}
+Sobre : Rien de trop, rien qui dépasse. ; Monumentale : Tout rend petit celui qui entre. {+etat} ; Chaleureuse et serrée : On vit les uns contre les autres, autour du feu. {+tribu,bande} ; Colorée et décorée : Aucun mur n'est laissé nu. ; Légère et ouverte : L'air et la lumière passent partout. {+trop,ile} ; Massive et fermée : Murs épais, petites ouvertures. {+mont,aride,N} ; Fondue dans le paysage : De loin, on la voit à peine. {+chasse,E} ; Ordonnée : Lignes droites, mêmes mesures partout. {+etat,urb} ; Foisonnante : Des ajouts sur des ajouts, jamais finis. {+cite,B} ; Démontable {+past,chasse} ; En cercle {+past,tribu,chef} ; Tendue de tissus {+past,aride} ; Provisoire {+chasse,bande,trop} ; Roulante {+past,prairie}
 @b7|Bâtit-on pour durer ?|1|Habitat
 Non, on démonte et on repart {+chasse,past !cult/urb/marc/cite/etat(des bâtiments qu'on démonte chez un peuple installé)} ; Pour quelques saisons {+semi,trop,peche} ; Pour une ou deux vies {+cult} ; Pour toujours {+etat,N} ; On rebâtit toujours à l'identique
 @b1|Reste-t-on au même endroit ?|1|Habitat
@@ -7083,7 +7087,7 @@ risque|La prudence ou le risque ?
 regles|Des règles strictes ou souples ?
 cuisine|Quels plats ou habitudes à table les distinguent ?
 qu_b3|En quoi bâtit-on ?
-habitat|Quelles constructions les distinguent ?
+habitat|Quelles habitations ou constructions les distinguent ?
 parure|Quels vêtements et quelles parures les distinguent ?
 qu_d1|Porte-t-on des marques durables sur le corps ?
 ex_c4|Qui fait la musique ?
@@ -7250,9 +7254,9 @@ une société d'égaux||qu_a7=2 qu_b6=3 ex_c7=9,4
 la naissance décide||qu_a7=6 qu_b6=2
 un État qui organise||qu_a7=4,6 qu_b6=2,8 qu_b7=4
 un souverain au-dessus des hommes||qu_b6=2 qu_b7=4
-la vie de chasse et de marche||qu_a7=1 qu_a8=1,3 qu_b6=3,7 qu_b7=1
+la vie de chasse et de marche||qu_a7=1 qu_a8=1,3 qu_b6=13,10,3,7 qu_b7=1
 la vie aux champs||qu_a7=2 qu_a8=1 qu_b7=3
-la vie des troupeaux||qu_a8=4,8 qu_b6=3,5 qu_b7=1 ex_c7=13,12
+la vie des troupeaux||qu_a8=4,8 qu_b6=10,11,12,5 qu_b7=1 ex_c7=13,12
 le commerce||qu_a7=3,4 qu_a8=2 qu_b6=4,9
 le sacré au centre||qu_a7=5 qu_b6=2 qu_b7=4 ex_c7=5,9
 l'honneur des armes||qu_a7=1 qu_b6=6 ex_c7=6,2
@@ -8276,7 +8280,7 @@ const TEXTES={
 ["La guerre","Tactiques, règles ou rituels de combat."],
 ["Les relations extérieures","Accueil, traités, frontières."],
 ["L'alimentation","Plats et règles de repas."],
-["L'habitat","Formes et matériaux des bâtiments."],
+["L'habitat","Formes et matériaux des habitations."],
 ["Le vêtement","Habits, coiffures, bijoux."],
 ["Le corps","Tatouages, scarifications, soins, gestes."],
 ["Les habitudes quotidiennes","Usages courants qui étonnent les voisins."],
@@ -8338,12 +8342,17 @@ const TEXTES={
 ["","Peu de décor, volumes simples."],
 ["","De très grandes dimensions, destinées à impressionner."],
 ["Compacte","Petits espaces partagés autour d'un foyer."],
-["Décorée","Murs peints, sculptés ou couverts de motifs."],
+["Décorée","Surfaces peintes, sculptées ou couvertes de motifs."],
 ["","Structures légères, nombreuses ouvertures."],
 ["","Murs épais, peu d'ouvertures (climat ou défense)."],
-["Intégrée au terrain","Bâtiments semi-enterrés, troglodytiques ou faits de matériaux locaux."],
+["Intégrée au terrain","Habitations semi-enterrées, troglodytiques ou faites de matériaux locaux."],
 ["Géométrique","Plan régulier, mesures standardisées."],
-["Irrégulière","Agrandissements successifs, sans plan d'ensemble."]
+["Irrégulière","Agrandissements successifs, sans plan d'ensemble."],
+["","Tentes ou abris montés et démontés en quelques heures."],
+["Disposée en cercle","Les tentes entourent le bétail, le feu ou le chef."],
+["","L'extérieur est simple ; tapis, feutres et tentures couvrent l'intérieur."],
+["","Abris de branches, de peaux ou de neige, laissés sur place au départ."],
+["","On vit dans des chariots ou sur des traîneaux."]
 ],
 "qu_c5": [
 ["","Vêtements simples et discrets."],
@@ -8792,6 +8801,10 @@ risque=1 x gu_a4=5|on refuse tout risque, mais on vit de la conquête
 gu_b7=11 x ethos1=18|on protège le milieu, mais on détruit champs et réserves
 gu_b7=11 x meprise=5|on méprise le gaspillage, mais on détruit champs et réserves
 ec_c1=4 x ec_c1=8|le troc se fait sans monnaie, mais l'impôt se paie en monnaie
+qu_b6=2,6,9 x so_f1=6,7|on se déplace sans cesse, on ne bâtit rien de durable
+qu_b6=2,6,9 x @mode=chasse|on se déplace sans cesse, on ne bâtit rien de durable
+qu_b6=10,11,12,13,14 x so_f1=1,2,3,4|on vit dans des maisons fixes, pas dans des campements
+qu_b6=13 x qu_b6=2,6,14|un abri laissé sur place n'est ni durable ni transporté
 ex_c7=1 x ex_c7=2,13,14,15|une musique sans instruments exclut les instruments
 ex_c7=1 x ex_c6=13|une musique sans instruments, mais ils excellent aux instruments
 ex_c7=8 x ex_c6=13|presque pas de musique, mais ils y excellent
@@ -8996,6 +9009,9 @@ na_a2=5 x so_f1=4|une ville ne se déplace pas quand le milieu est épuisé
 di_a1=13 x di_a4=2,3,4,5|on ne peut pas savoir, mais on affirme que les puissances agissent
 di_a1=13 x pr_a4=2,3,4,5,8|on ne peut pas savoir, mais on fait des offrandes
 mo_b1=1 x principes=25,34,139,140,165|il n'y a rien après la mort, mais ce principe suppose une survie`;
+
+/* habitations et constructions qui supposent de rester au même endroit : fermées aux peuples toujours en route (Romain, 1/1, 14 h 04) */
+const FIXES="Maison longue;Maison de terre;Maison de pierre;Maisons serrées, entrée par le toit;Cour intérieure;Ville fortifiée;Ferme isolée;Longue maison avec les bêtes;Maison-tour;Immeuble de rapport;Maison à boutique;Palais;Château;Demeure à jardins;Ville en damier;Ville enroulée;Bains publics;Rues couvertes;Fenêtres de verre;Cité souterraine;Village circulaire à place vide;Maisons de falaise;Maisons creusées au ras du sol;Tours de guet familiales;Greniers plus beaux que les maisons;Maison à toit en bateau;Fort de hauteur;Maison ronde à toit de chaume;Tour de pierre sèche;Villa de plaisance;Maison à loggia;Égout sous chaque rue;Palais-labyrinthe;Village en anneaux;Village avant les champs;Sanctuaire de terre refait chaque année;Mur qui ne défend rien;Citadelle à l'entrée en entonnoir;Maison de corail;Maison de rondins autour du poêle;Sol chauffé par-dessous;Île bâtie de colonnes noires;Appartements autour d'une cour à autel".split(';');
 
 </script><script>
 /* version téléphone : la réserve vit dans la base du téléphone (IndexedDB), sans réseau ni compte.
@@ -9216,12 +9232,15 @@ ORD.ensemble=[...ORD.trait,...ORD.culture,...ORD.religion];
 const ord=f=>ORD[f.type=='piece'?f.nature:f.type],P_=f=>f.type=='piece',TYP=f=>P_(f)?(f.nature=='trait'?'Trait':'Ensemble'):f.type=='religion'?'Religion':'Culture',CL=f=>P_(f)?'pce':f.type=='religion'?'rel':'';
 /* vue essentielle : une dizaine de listes ; une liste déjà remplie reste toujours visible */
 const ESS={culture:['ethos1','admire','so_a1','so_c1','po_a1','po_b1','po_b2','po_b3','po_d1','po_e1','po_f1','ju_b1','fa_a1','fa_b1','fa_c1','ec_c1','gu_a1','au_a1','na_a1','pt_e1','cuisine','habitat','deuil'],religion:['di_a1','puissances','di_a4','origine','mo_b1','mo_c1','co_a1','co_b1','or_a1','specialistes','or_b1','pr_e1','rites','interdits','principes']};
-const ess=f=>!P_(f)&&f.vue!='tout',possibles=f=>ess(f)?ord(f).filter(k=>ESS[f.type].includes(k)||f.choix[k]?.length):ord(f),ouvertes=(f,l)=>l.filter(k=>pose(f,k)||f.choix[k]?.length&&!(RETQ.has(k)&&fermee(f,k)&&f.choix[k].every(s=>s.mo))),visibles=f=>ouvertes(f,possibles(f)),dansT=(f,s)=>s=='Essentiel'?possibles(f):ord(f).filter(k=>CH[k].sec==s),dans=(f,s)=>ouvertes(f,dansT(f,s));
+/* question qui a une réponse mais ne se pose plus (guerre évitée…) : cachée, réponse gardée (Romain, 1/1, 14 h 04) */
+const sansObjet=(f,k)=>{if(P_(f)||CLASS||!COEUR.has(k)||FAC.has(k)||PORTE_DE[k]||pose(f,k))return false;const s=CH[k].si,p=s?[...s.matchAll(/(?:^|[\/&])\s*(?:([a-z]{2})_)?(\w+):/g)].map(m=>(m[1]||k.slice(0,2))+'_'+m[2]):/^po_b[23]$/.test(k)?['po_b1']:[];return p.length>0&&p.every(q=>f.choix[q]?.length)};
+const ess=f=>!P_(f)&&f.vue!='tout',possibles=f=>ess(f)?ord(f).filter(k=>ESS[f.type].includes(k)||f.choix[k]?.length):ord(f),ouvertes=(f,l)=>l.filter(k=>pose(f,k)||f.choix[k]?.length&&!sansObjet(f,k)&&!(RETQ.has(k)&&fermee(f,k)&&f.choix[k].every(s=>s.mo))),visibles=f=>ouvertes(f,possibles(f)),dansT=(f,s)=>s=='Essentiel'?possibles(f):ord(f).filter(k=>CH[k].sec==s),dans=(f,s)=>ouvertes(f,dansT(f,s));
 const secs=f=>['Cadre',...ess(f)?['Essentiel']:new Set(ord(f).map(k=>CH[k].sec)),'Bilan'];
 /* code de la fiche : tiré de son identifiant, il ne change jamais et ne sert qu'une fois */
 const code=f=>{let h=2166136261,g=5381;for(const c of f.souche||f.id){h=Math.imul(h^c.charCodeAt(0),16777619);g=Math.imul(g,33)^c.charCodeAt(0)}h=(h^h>>>13)>>>0;g>>>=0;const A='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';let t='';for(let i=0;i<5;i++)t+=A[(i<3?h>>>i*5:g>>>i*5)&31];return(P_(f)?'P':f.type=='religion'?'R':'C')+'-'+t};
 const KC={};for(const[a,b,r]of CONTRAIRES){const c=x=>{const i=x.indexOf(':');return x.slice(0,i)+':'+slug(x.slice(i+1))};(KC[c(a)]??=[]).push([c(b),r]);(KC[c(b)]??=[]).push([c(a),r])}
 for(const l of BLOCS.split('\n')){const[p,r,sauf]=l.split('|'),[A,B]=p.split(' x ').map(x=>{const[k,v]=x.split('=');return v.split(',').map(n=>k+':'+(k[0]=='@'?n:CH[CH[k].src].ops[n-1].id))});for(const x of A)for(const y of B){(KC[x]??=[]).push([y,r,sauf]);(KC[y]??=[]).push([x,r,sauf])}}
+for(const n of FIXES){const x='habitat:'+CH.habitat.ops.find(o=>o.n==n).id;for(const y of[6,7].map(i=>'so_f1:'+CH.so_f1.ops[i-1].id).concat('@mode:chasse')){(KC[x]??=[]).push([y,'on se déplace sans cesse, on ne bâtit rien de durable']);(KC[y]??=[]).push([x,'on se déplace sans cesse, on ne bâtit rien de durable'])}}
 /* ce qui interdit une réponse ; pour une question à réponse unique, on remplace : seules les autres questions comptent */
 /* seule une réponse validée bloque (Romain, 30/12, 20 h 19) : une réponse proposée par un modèle ou par le hasard cède la place, et sa question passe « à revoir ». « tout » : compter aussi les proposées */
 const sol=s=>garde(s)&&!s.mo;
@@ -9389,7 +9408,7 @@ function bilan(f){const al=[];for(const k of ord(f))for(const s of f.choix[k]||[
  return h+`<div class="bil"><h3>Notes libres</h3><textarea id="notes" aria-label="Notes libres" placeholder="Noms, histoire, idées à garder">${E(f.notes)}</textarea></div><p style="padding-top:18px"><button class="pri" data-a="copy">Copier la fiche en texte</button></p>`}
 /* statistiques en texte, pour la copie */
 const statT=f=>{if(P_(f))return'';const P=profil(f).o,L=Object.keys(P).filter(s=>P[s].e||P[s].c||P[s].d);return L.length?'\nStatistiques :\n'+L.map(s=>`- ${STAT[s].n} : ${P[s].t?pc(P[s].t):'0 %'}${NIV[P[s].p]?', '+NIV[P[s].p].toLowerCase():''} (${[P[s].e&&'espèce '+pc(P[s].e),P[s].c&&TYP(f).toLowerCase()+' '+pc(P[s].c),P[s].d&&'religion '+pc(P[s].d)].filter(Boolean).join(', ')})`).join('\n')+Object.keys(CIRC).map(k=>{const M=Object.keys(P).filter(s=>P[s].o[k]);return M.length?`\n${CIRC[k][0]} : `+M.map(s=>STAT[s].n+' '+(P[s].o[k].t?pc(P[s].o[k].t):'0 %')).join(', '):''}).join(''):''};
-function texte(f){const c=f.cadre;return[`${TYP(f)}${P_(f)&&f.nature=='trait'?' ('+CH[f.liste].lab+')':''} : ${f.nom||'Sans nom'} (${ETATS[f.etat]}) ${code(f)}${f.sim?' = '+f.sim:''}${f.date?', an '+f.date:''}`,f.resume,'Cadre : '+([ESP[c.espece],REG[c.region],c.lieu&&'foyer quelque part dans : '+c.lieu.d,PER[c.periode]?.[0],modes(c).map(x=>MOD[x]).join(' + '),TAI[c.taille],...liste(c.milieux),...(c.precis?liste(c.acquis):[])].filter(Boolean).join(', ')||'libre'),'',...ord(f).filter(k=>f.choix[k]?.length).flatMap(k=>[(P_(f)?CH[k].lab:labQ(f,k))+(/[?]$/.test(P_(f)?CH[k].lab:labQ(f,k))?'':' :'),...f.choix[k].map(s=>`- ${s.n}${brut(k,s.id)?.d?' : '+brut(k,s.id).d:''}${s.det?' ['+s.det.replace(/\n/g,' ; ')+']':''}${s.note?' [Ma version : '+s.note+']':''}${s.disc?' [à discuter]':''}`)]),f.quoi&&'\nCe que c\'est : '+f.quoi,f.variantes&&'Variantes : '+f.variantes,f.exige?.length&&'Demande : '+liste(f.exige).join(', '),f.exclut&&'Exclut : '+f.exclut,statT(f),f.notes&&'\nNotes : '+f.notes].filter(x=>x!=null&&x!==false&&x!==0).join('\n')}
+function texte(f){const c=f.cadre;return[`${TYP(f)}${P_(f)&&f.nature=='trait'?' ('+CH[f.liste].lab+')':''} : ${f.nom||'Sans nom'} (${ETATS[f.etat]}) ${code(f)}${f.sim?' = '+f.sim:''}${f.date?', an '+f.date:''}`,f.resume,'Cadre : '+([ESP[c.espece],REG[c.region],c.lieu&&'foyer quelque part dans : '+c.lieu.d,PER[c.periode]?.[0],modes(c).map(x=>MOD[x]).join(' + '),TAI[c.taille],...liste(c.milieux),...(c.precis?liste(c.acquis):[])].filter(Boolean).join(', ')||'libre'),'',...ord(f).filter(k=>f.choix[k]?.length&&!sansObjet(f,k)).flatMap(k=>[(P_(f)?CH[k].lab:labQ(f,k))+(/[?]$/.test(P_(f)?CH[k].lab:labQ(f,k))?'':' :'),...f.choix[k].map(s=>`- ${s.n}${brut(k,s.id)?.d?' : '+brut(k,s.id).d:''}${s.det?' ['+s.det.replace(/\n/g,' ; ')+']':''}${s.note?' [Ma version : '+s.note+']':''}${s.disc?' [à discuter]':''}`)]),f.quoi&&'\nCe que c\'est : '+f.quoi,f.variantes&&'Variantes : '+f.variantes,f.exige?.length&&'Demande : '+liste(f.exige).join(', '),f.exclut&&'Exclut : '+f.exclut,statT(f),f.notes&&'\nNotes : '+f.notes].filter(x=>x!=null&&x!==false&&x!==0).join('\n')}
 /* ---- feuille de choix */
 const D=$('dlg');let P=null;const ouvreF=e=>{const g=e.dataset.f;if(P?.ouv&&g!=null)e.open?P.ouv.add(g):P.ouv.delete(g)};
 /* longues listes : familles repliées */
@@ -9680,7 +9699,9 @@ document.addEventListener('change',e=>{const t=e.target,f=F[cur];if(t.id=='ft'||
 /* CLASS : l'ancienne vue par listes, gardée pour les pièces et dans « Autres actions » */
 const parc=()=>{const f=F[cur];return!!f&&!P_(f)&&!CLASS};
 const CAD={'§nom':'Comment s\'appelle-t-elle ?','§espece':'Quelle espèce ?','§region':'Où vit-elle ?','§milieux':'Dans quels milieux ?','§monde':'À quoi ressemble leur monde ?','§periode':'À quel niveau de développement ?','§mode':'De quoi vivent ses habitants ?','§taille':'Quelle est la taille de la société ?','§foi':'Quelle religion suit-elle ?','§peuple':'Quel peuple la suit ?'},CADT={'§region':'Où est-elle née ?','§milieux':'Dans quels milieux vivent ses fidèles ?','§monde':'Dans quel monde est-elle née ?','§periode':'À quel niveau de développement est-elle née ?','§mode':'De quoi vivent ses fidèles ?','§taille':'Quelle est la taille de leur société ?'};
-const labQ=(f,k)=>f.type=='religion'&&CADT[k]||CAD[k]||TITRES[k]||(k.endsWith('_sp')?'Qu\'est-ce qui les rend reconnaissables ?':CH[k].lab),secQ=k=>CAD[k]?'Le cadre':FAC.has(k)?'Facultatif':CH[k].sec;
+/* en route toute l'année : on parle de campements, pas de bâtiments */
+const enRoute=f=>{const n=NUM(f,'so_f1')[0],m=f.cadre?.mode;return n?n==6||n==7||n==5&&['chasse','past'].includes(m):['chasse','past'].includes(m)};
+const labQ=(f,k)=>k=='qu_b6'&&f.type=='culture'&&enRoute(f)?'Quelle ambiance donnent les campements\u00a0?':k=='qu_b6'&&NUM(f,'so_f1')[0]==8?'Quelle ambiance donnent les maisons et les campements\u00a0?':k=='habitat'&&f.type=='culture'&&enRoute(f)?'Quels abris ou campements les distinguent\u00a0?':f.type=='religion'&&CADT[k]||CAD[k]||TITRES[k]||(k.endsWith('_sp')?'Qu\'est-ce qui les rend reconnaissables ?':CH[k].lab),secQ=k=>CAD[k]?'Le cadre':FAC.has(k)?'Facultatif':CH[k].sec;
 const etapes=f=>[...(f.type=='religion'?['§nom','§peuple','§espece','§region','§milieux','§monde']:['§nom','§espece','§region','§milieux','§monde','§foi']).filter(k=>k=='§foi'?(f.liens||[]).length||Object.values(F).some(x=>x.type=='religion'):k!='§peuple'||Object.values(F).some(x=>x.type=='culture')),...ouvertes(f,ord(f))];
 const cadV=(f,k)=>{const c=f.cadre;return k=='§nom'?f.nom?[f.nom]:[]:k=='§espece'?[ESP[c.espece]]:k=='§region'?[c.lieu?c.lieu.d:REG[c.region]]:k=='§milieux'?c.milieux.map(x=>MIL[x]):k=='§monde'?[MONDES[mondeDe(c)]?.[0]]:k=='§periode'?[PER[c.periode]?.[0]]:k=='§mode'?modes(c).map(x=>MOD[x]):k=='§taille'?[TAI[c.taille]]:k=='§peuple'?lies(f).map(nomV):(f.liens||[]).map(i=>F[i]&&nomV(F[i]))};
 const repQ=(f,k)=>(CAD[k]?cadV(f,k):(f.choix[k]||[]).map(s=>s.n)).filter(Boolean);
